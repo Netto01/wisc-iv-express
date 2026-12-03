@@ -3,8 +3,8 @@
 Página de vendas da **WISC-IV Express**, planilha em Excel da NeuroAcervo para correção do WISC-IV com as normas atualizadas aprovadas pelo CFP em 13/09/2025.
 
 - Site: https://netto01.github.io/wisc-iv-express/
-- Checkout: https://pay.cakto.com.br/32b8qa8_1407339
-- Programa de afiliados: https://app.cakto.com.br/affiliate/invite/587fd41a-74a4-4b2a-9642-73f9fae3aceb
+- Checkout: https://pay.cakto.com.br/3f7czkh_1408412
+- Programa de afiliados: https://app.cakto.com.br/affiliate/invite/087d5e52-cf78-4bb0-b36d-3b41dce808d9
 
 ## Arquivos
 

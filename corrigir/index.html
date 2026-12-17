@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Correção online · WISC-IV Express</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#efe7d2;--bone:#f7f1de;--ink:#15140f;--mute:#5a5448;--faint:#8b8676;--g:#2f6b31;--gd:#24552a;--pop:#dafeaa;--line:rgba(21,20,15,.14);--err:#b3261e;
+--sans:"Inter Tight","Inter",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--serif:"Playfair Display",serif;--mono:"JetBrains Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+.c{max-width:1080px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header{border-bottom:1px solid var(--line);padding:18px 0}
+header .c{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font:800 18px var(--sans);letter-spacing:-.02em}.brand em{font:italic 500 18px var(--serif);color:var(--g)}
+.who{font:500 13px var(--sans);color:var(--mute);display:flex;gap:12px;align-items:center}
+h1{font:800 clamp(30px,4.5vw,46px)/1.02 var(--sans);letter-spacing:-.03em;margin:40px 0 10px}h1 em{font:italic 500 1em var(--serif);color:var(--g)}
+.lead{color:var(--mute);max-width:620px}
+.label{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--g);display:block;margin-bottom:10px}
+.card{background:var(--bone);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);margin:22px 0;box-shadow:0 20px 40px -30px rgba(21,20,15,.25)}
+label.f{display:block;font:600 13px var(--sans);margin-bottom:14px}
+label.f span{display:block;margin-bottom:6px}
+input{width:100%;font:15px var(--body);padding:11px 13px;border:1px solid rgba(21,20,15,.22);border-radius:10px;background:#fffdf6;color:var(--ink)}
+input:focus{outline:2px solid var(--g);outline-offset:1px;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 18px}
+.sub{display:flex;align-items:center;gap:10px;font:500 14px var(--sans)}
+.sub input{width:86px;text-align:center}.sub b{font:500 11px var(--mono);color:var(--faint);width:34px}.sub span{flex:1}
+details{margin-top:14px}summary{cursor:pointer;font:600 13px var(--sans);color:var(--g)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:12px 22px;border-radius:999px;font:600 15px var(--sans);border:1px solid transparent;cursor:pointer;background:var(--g);color:#fff}
+.btn:hover{background:var(--gd)}.btn.ghost{background:transparent;color:var(--ink);border-color:rgba(21,20,15,.22)}.btn.ghost:hover{background:rgba(21,20,15,.04)}
+.btn:disabled{opacity:.6;cursor:wait}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.msg{margin-top:12px;font:500 14px var(--sans);color:var(--err);min-height:1em}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}td.n{font:500 14px var(--mono);text-align:center}th.n{text-align:center}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font:600 12px var(--sans);background:var(--pop);color:var(--gd)}.pill.no{background:#f6d9d4;color:var(--err)}
+.res-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.meta{font:500 13px var(--sans);color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}@media(max-width:820px){.two{grid-template-columns:1fr}}
+.texto{white-space:pre-wrap;background:#fffdf6;border:1px solid var(--line);border-radius:12px;padding:18px;font-size:14.5px;line-height:1.65}
+svg text{font-family:var(--sans)}
+.note{font-size:12.5px;color:var(--faint);margin:26px 0 50px}
+.hide{display:none!important}
+@media print{header .who,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="c"><div class="brand">WISC-IV <em>Express</em></div><div class="who hide" id="who"><span id="whoName"></span><button class="btn ghost" style="min-height:34px;padding:6px 14px;font-size:13px" id="sair">Sair</button></div></div></header>
+
+<main class="c">
+<section id="login">
+  <h1>Correção online, <em>nas normas novas.</em></h1>
+  <p class="lead">Entre com o e-mail e o CPF usados na compra do WISC-IV Express.</p>
+  <div class="card" style="max-width:460px">
+    <form id="fLogin" novalidate>
+      <label class="f"><span>E-mail da compra</span><input type="email" id="email" autocomplete="email" required></label>
+      <label class="f"><span>CPF</span><input inputmode="numeric" id="cpf" placeholder="000.000.000-00" maxlength="14" required></label>
+      <button class="btn" id="bLogin">Entrar</button>
+      <p class="msg" id="mLogin" role="alert"></p>
+    </form>
+  </div>
+  <p class="note">Problemas para entrar? Escreva para netoarlindo389@gmail.com com o e-mail da compra.</p>
+</section>
+
+<section id="app" class="hide">
+  <h1>Nova <em>correção.</em></h1>
+  <p class="lead">Preencha as datas e os pontos brutos. Os subtestes suplementares são opcionais.</p>
+  <form id="fCor" class="card no-print" novalidate>
+    <span class="label">Examinando</span>
+    <div class="grid">
+      <label class="f"><span>Nome (aparece no texto do laudo)</span><input id="pac" maxlength="120" autocomplete="off"></label>
+      <label class="f"><span>Data de nascimento</span><input type="date" id="nasc" required></label>
+      <label class="f"><span>Data de aplicação</span><input type="date" id="apl" required></label>
+    </div>
+    <span class="label" style="margin-top:8px">Pontos brutos</span>
+    <div class="subs" id="core"></div>
+    <details><summary>Subtestes suplementares</summary><div class="subs" id="supl" style="margin-top:12px"></div></details>
+    <div class="row" style="margin-top:20px"><button class="btn" id="bCor">Corrigir</button><button type="button" class="btn ghost" id="bLimpar">Limpar</button></div>
+    <p class="msg" id="mCor" role="alert"></p>
+  </form>
+
+  <div id="res" class="hide">
+    <div class="card">
+      <div class="res-head"><div><span class="label">Resultado</span><div class="meta" id="rMeta"></div></div>
+      <div class="row no-print"><button class="btn ghost" id="bPrint">Imprimir / PDF</button></div></div>
+      <div class="two" style="margin-top:16px">
+        <div><table id="tSub"><thead><tr><th>Subteste</th><th class="n">Bruto</th><th class="n">Ponderado</th><th>Classificação</th></tr></thead><tbody></tbody></table></div>
+        <div>
+          <table id="tInd"><thead><tr><th>Escala</th><th class="n">Soma</th><th class="n">Composto</th><th class="n">Percentil</th><th class="n">IC 95%</th></tr></thead><tbody></tbody></table>
+          <div id="interp" style="margin-top:14px;display:grid;gap:8px"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card"><span class="label">Perfil</span><div id="chart"></div></div>
+    <div class="card" id="cTexto"><div class="res-head"><span class="label">Texto para o laudo</span><button class="btn ghost no-print" id="bCopy">Copiar texto</button></div><div class="texto" id="texto"></div></div>
+  </div>
+  <p class="note">Normas do WISC-IV aprovadas pelo CFP em 13/09/2025. Material de apoio: não substitui o manual oficial nem o julgamento clínico. As substituições de subtestes não são feitas automaticamente. Os dados do examinando não são armazenados.</p>
+</section>
+</main>
+
+<script>
+const API = 'https://nvkwvxdjerbrggbblkow.supabase.co/functions/v1/wisc-corrigir';
+const CORE = [['CB','Cubos',68],['SM','Semelhanças',44],['DG','Dígitos',32],['CN','Conceitos Figurativos',28],['CD','Códigos',119],['VC','Vocabulário',68],['SNL','Seq. de Números e Letras',30],['RM','Raciocínio Matricial',35],['CO','Compreensão',42],['PS','Procurar Símbolos',60]];
+const SUPL = [['CF','Completar Figuras',38],['CA','Cancelamento',136],['IN','Informação',33],['AR','Aritmética',34],['RP','Raciocínio com Palavras',24]];
+const IND = [['ICV','Compreensão Verbal'],['IOP','Organização Perceptual'],['IMO','Memória Operacional'],['IVP','Velocidade de Processamento'],['QIT','QI Total']];
+const $ = id => document.getElementById(id);
+let cred = null;
+const store = { get(){ try { return JSON.parse(sessionStorage.getItem('wiscx') || 'null'); } catch { return null; } },
+  set(v){ try { v ? sessionStorage.setItem('wiscx', JSON.stringify(v)) : sessionStorage.removeItem('wiscx'); } catch {} } };
+
+function campos(el, list){ el.innerHTML = list.map(([s,n,m]) => `<label class="sub"><b>${s}</b><span>${n}</span><input type="number" min="0" max="${m}" step="1" inputmode="numeric" data-s="${s}" aria-label="${n}, ponto bruto (0 a ${m})"></label>`).join(''); }
+campos($('core'), CORE); campos($('supl'), SUPL);
+$('apl').value = new Date(Date.now() - new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+
+$('cpf').addEventListener('input', e => { let d = e.target.value.replace(/\D/g,'').slice(0,11);
+  e.target.value = d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d{1,2})$/,'.$1-$2'); });
+
+async function api(body){
+  const r = await fetch(API, { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ ...cred, ...body }) });
+  return r.json().catch(() => ({ ok:false, erro:'Falha de conexão.' }));
+}
+function entrar(nome){ $('login').classList.add('hide'); $('app').classList.remove('hide'); $('who').classList.remove('hide'); $('whoName').textContent = nome || cred.email; }
+
+$('fLogin').addEventListener('submit', async e => {
+  e.preventDefault(); $('mLogin').textContent = '';
+  cred = { email: $('email').value.trim(), cpf: $('cpf').value.replace(/\D/g,'') };
+  if (!cred.email.includes('@') || cred.cpf.length !== 11) { $('mLogin').textContent = 'Confira o e-mail e o CPF.'; return; }
+  $('bLogin').disabled = true;
+  try { const r = await api({ acao:'login' }); if (r.ok) { store.set({ ...cred, nome: r.nome }); entrar(r.nome); } else $('mLogin').textContent = r.erro; }
+  catch { $('mLogin').textContent = 'Falha de conexão. Tente de novo.'; }
+  $('bLogin').disabled = false;
+});
+$('sair').onclick = () => { store.set(null); location.reload(); };
+const s0 = store.get(); if (s0) { cred = { email: s0.email, cpf: s0.cpf }; entrar(s0.nome); }
+
+$('bLimpar').onclick = () => { $('fCor').querySelectorAll('input[data-s]').forEach(i => i.value=''); $('pac').value=''; $('nasc').value=''; $('res').classList.add('hide'); $('mCor').textContent=''; };
+
+$('fCor').addEventListener('submit', async e => {
+  e.preventDefault(); $('mCor').textContent = '';
+  const brutos = {}; $('fCor').querySelectorAll('input[data-s]').forEach(i => { if (i.value !== '') brutos[i.dataset.s] = Number(i.value); });
+  if (!$('nasc').value || !$('apl').value) { $('mCor').textContent = 'Preencha as duas datas.'; return; }
+  $('bCor').disabled = true;
+  try {
+    const r = await api({ paciente: $('pac').value.trim(), nascimento: $('nasc').value, aplicacao: $('apl').value, brutos });
+    if (!r.ok) { $('mCor').textContent = r.erro; if (r.erro && r.erro.startsWith('Não encontramos')) { store.set(null); } }
+    else mostrar(r);
+  } catch { $('mCor').textContent = 'Falha de conexão. Tente de novo.'; }
+  $('bCor').disabled = false;
+});
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const v = x => x === null || x === undefined ? '—' : esc(x);
+function mostrar(r){
+  $('rMeta').textContent = `${$('pac').value.trim() || 'Examinando'} · ${r.idade} · faixa ${r.faixa} · normas ${r.normas}`;
+  $('tSub').tBodies[0].innerHTML = r.subtestes.map(s => `<tr><td>${esc(s.nome)} <span style="color:var(--faint);font-size:12px">(${s.sigla})</span></td><td class="n">${s.bruto}</td><td class="n"><b>${s.ponderado}</b></td><td>${esc(s.classificacao)}</td></tr>`).join('');
+  $('tInd').tBodies[0].innerHTML = IND.map(([k,n]) => { const x = r.indices[k]; return `<tr><td>${n}<br><span style="color:var(--faint);font-size:12px">${x ? esc(x.classificacao) : 'incompleto'}</span></td><td class="n">${v(x?.soma)}</td><td class="n"><b>${v(x?.escore)}</b></td><td class="n">${v(x?.percentil)}</td><td class="n">${v(x?.ic95)}</td></tr>`; }).join('');
+  const p = (ok, a, b) => ok === null ? '' : `<div><span class="pill ${ok ? '' : 'no'}">${ok ? a : b}</span></div>`;
+  let h = '';
+  if (r.discrepancia !== null) h += `<div class="meta">Maior diferença entre índices: <b>${r.discrepancia}</b> pontos</div>` + p(r.qitInterpretavel, 'QI Total interpretável', 'QI Total não interpretável (diferença ≥ 23): verificar o GAI');
+  if (r.gai) h += `<div class="meta">GAI: <b>${v(r.gai.escore)}</b> · percentil ${v(r.gai.percentil)} · IC 95% ${v(r.gai.ic95)} · ${esc(r.gai.classificacao)}</div>` + p(r.gai.interpretavel, 'GAI interpretável', 'GAI não interpretável');
+  if (r.cpi) h += `<div class="meta">CPI: <b>${v(r.cpi.escore)}</b> · percentil ${v(r.cpi.percentil)} · IC 95% ${v(r.cpi.ic95)} · ${esc(r.cpi.classificacao)}</div>` + p(r.cpi.interpretavel, 'CPI interpretável', 'CPI não interpretável');
+  $('interp').innerHTML = h;
+  grafico(r);
+  $('texto').textContent = r.texto || 'O texto aparece quando os 10 subtestes principais estiverem preenchidos.';
+  $('res').classList.remove('hide'); $('res').scrollIntoView({ behavior:'smooth' });
+}
+function grafico(r){
+  const sub = r.subtestes, W = 900, H = 260, L = 40, B = 40, T = 16;
+  const ind = IND.map(([k]) => [k, r.indices[k]?.escore]).filter(x => typeof x[1] === 'number');
+  const n = sub.length, w1 = (W*0.62 - L) / Math.max(n,1), x0 = W*0.66, w2 = (W - x0 - 10) / Math.max(ind.length,1);
+  const y1 = pp => T + (H - T - B) * (1 - (pp - 1) / 18), y2 = q => T + (H - T - B) * (1 - (q - 40) / 120);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Perfil dos pontos ponderados e índices">`;
+  s += `<rect x="${L}" y="${y1(13)}" width="${W*0.62-L}" height="${y1(7)-y1(13)}" fill="#dafeaa" opacity=".55"/><rect x="${x0}" y="${y2(115)}" width="${W-x0-10}" height="${y2(85)-y2(115)}" fill="#dafeaa" opacity=".55"/>`;
+  [1,4,7,10,13,16,19].forEach(t => s += `<text x="${L-8}" y="${y1(t)+4}" font-size="11" fill="#8b8676" text-anchor="end">${t}</text><line x1="${L}" x2="${W*0.62}" y1="${y1(t)}" y2="${y1(t)}" stroke="rgba(21,20,15,.08)"/>`);
+  [55,70,85,100,115,130,145].forEach(t => s += `<text x="${x0-6}" y="${y2(t)+4}" font-size="11" fill="#8b8676" text-anchor="end">${t}</text><line x1="${x0}" x2="${W-10}" y1="${y2(t)}" y2="${y2(t)}" stroke="rgba(21,20,15,.08)"/>`);
+  const pts = sub.map((x,i) => [L + w1*(i+.5), y1(x.ponderado)]);
+  s += `<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#2f6b31" stroke-width="2.5"/>`;
+  pts.forEach((p,i) => s += `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#2f6b31"/><text x="${p[0]}" y="${p[1]-10}" font-size="11" font-weight="700" text-anchor="middle">${sub[i].ponderado}</text><text x="${p[0]}" y="${H-B+18}" font-size="11" fill="#5a5448" text-anchor="middle">${sub[i].sigla}</text>`);
+  ind.forEach(([k,q],i) => { const x = x0 + w2*i + w2*.2, y = y2(Math.max(40,q)); s += `<rect x="${x}" y="${y}" width="${w2*.6}" height="${H-B-y}" rx="4" fill="${k==='QIT'?'#15140f':'#2f6b31'}"/><text x="${x+w2*.3}" y="${y-6}" font-size="11" font-weight="700" text-anchor="middle">${q}</text><text x="${x+w2*.3}" y="${H-B+18}" font-size="11" fill="#5a5448" text-anchor="middle">${k}</text>`; });
+  $('chart').innerHTML = s + '</svg>';
+}
+$('bCopy').onclick = async () => { try { await navigator.clipboard.writeText($('texto').textContent); $('bCopy').textContent = 'Copiado'; setTimeout(() => $('bCopy').textContent = 'Copiar texto', 1600); } catch { const r = document.createRange(); r.selectNodeContents($('texto')); getSelection().removeAllRanges(); getSelection().addRange(r); } };
+$('bPrint').onclick = () => print();
+</script>
+</body>
+</html>

@@ -53,11 +53,11 @@ svg text{font-family:var(--sans)}
 <main class="c">
 <section id="login">
   <h1>Correção online, <em>nas normas novas.</em></h1>
-  <p class="lead">Entre com o e-mail e o CPF usados na compra do WISC-IV Express.</p>
+  <p class="lead">Entre com o e-mail e o CPF informados no checkout da compra do WISC-IV Express.</p>
   <div class="card" style="max-width:460px">
     <form id="fLogin" novalidate>
       <label class="f"><span>E-mail da compra</span><input type="email" id="email" autocomplete="email" required></label>
-      <label class="f"><span>CPF</span><input inputmode="numeric" id="cpf" placeholder="000.000.000-00" maxlength="14" required></label>
+      <label class="f"><span>CPF (ou CNPJ, se comprou como empresa)</span><input inputmode="numeric" id="cpf" placeholder="000.000.000-00" maxlength="18" required></label>
       <button class="btn" id="bLogin">Entrar</button>
       <p class="msg" id="mLogin" role="alert"></p>
     </form>
@@ -115,8 +115,10 @@ function campos(el, list){ el.innerHTML = list.map(([s,n,m]) => `<label class="s
 campos($('core'), CORE); campos($('supl'), SUPL);
 $('apl').value = new Date(Date.now() - new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
 
-$('cpf').addEventListener('input', e => { let d = e.target.value.replace(/\D/g,'').slice(0,11);
-  e.target.value = d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d{1,2})$/,'.$1-$2'); });
+$('cpf').addEventListener('input', e => { let d = e.target.value.replace(/\D/g,'').slice(0,14);
+  e.target.value = d.length <= 11
+    ? d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d{1,2})$/,'.$1-$2')
+    : d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{0,2}).*/,'$1.$2.$3/$4-$5'); });
 
 async function api(body){
   const r = await fetch(API, { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ ...cred, ...body }) });
@@ -127,7 +129,7 @@ function entrar(nome){ $('login').classList.add('hide'); $('app').classList.remo
 $('fLogin').addEventListener('submit', async e => {
   e.preventDefault(); $('mLogin').textContent = '';
   cred = { email: $('email').value.trim(), cpf: $('cpf').value.replace(/\D/g,'') };
-  if (!cred.email.includes('@') || cred.cpf.length !== 11) { $('mLogin').textContent = 'Confira o e-mail e o CPF.'; return; }
+  if (!cred.email.includes('@') || ![11,14].includes(cred.cpf.length)) { $('mLogin').textContent = 'Confira o e-mail e o CPF.'; return; }
   $('bLogin').disabled = true;
   try { const r = await api({ acao:'login' }); if (r.ok) { store.set({ ...cred, nome: r.nome }); entrar(r.nome); } else $('mLogin').textContent = r.erro; }
   catch { $('mLogin').textContent = 'Falha de conexão. Tente de novo.'; }

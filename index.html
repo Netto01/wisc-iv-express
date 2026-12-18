@@ -99,6 +99,21 @@ fbq('track','ViewContent',{content_name:'WISC-IV Express',content_ids:['wisc-iv-
 @media(max-width:900px){.hg{grid-template-columns:1fr}.art{min-height:440px}}
 @media(max-width:520px){.art{min-height:400px}.idx,.art .annot[style*="bottom"]{display:none}.sheet{left:6%;right:6%;top:16%}.bars{height:80px}}
 </style>
+<style>
+.hv{display:flex;flex-direction:column;gap:14px;align-self:start;margin-top:8px}
+.hv-frame{position:relative;border-radius:16px;overflow:hidden;background:var(--ink);box-shadow:var(--shadow)}
+.hv-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.hv-tag{position:absolute;z-index:2;left:14px;top:12px;font:600 10.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(21,20,15,.72);padding:6px 10px;border-radius:6px;pointer-events:none}
+.hv-play{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;border:0;cursor:pointer;padding:14px 22px 14px 14px;border-radius:999px;background:var(--coral);color:#fff;font:700 16px var(--sans);white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .2s}
+.hv-play span{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--coral);display:grid;place-items:center;font-size:16px;padding-left:3px}
+.hv-play:hover{transform:translate(-50%,-50%) scale(1.04)}
+.hv-frame.on .hv-play,.hv-frame.on .hv-tag{display:none}
+.hv-cap{font-size:14.5px;color:var(--ink-mute);margin:2px 0 0}.hv-cap b{color:var(--ink)}
+.hv-cta{justify-content:center;text-align:center}.hv-cta .l-short{display:none}
+.hv-sub{font:500 12px var(--sans);letter-spacing:.06em;color:var(--ink-faint);text-align:center}
+@media(max-width:900px){.hv{order:-1;margin-top:0}}
+@media(max-width:520px){.hv-play{font-size:14px;padding:10px 16px 10px 10px}.hv-play span{width:34px;height:34px}.hv-cta .l-long{display:none}.hv-cta .l-short{display:inline}}
+</style>
 <header class="hero" id="topo"><div class="c hg">
  <div class="hc">
   <span class="pill-n">● Feita sobre as normas aprovadas em 2025</span>
@@ -114,17 +129,17 @@ fbq('track','ViewContent',{content_name:'WISC-IV Express',content_ids:['wisc-iv-
   </div>
   <div class="hfoot"><span>Para psicólogos e neuropsicólogos</span><span>NeuroAcervo · 2026</span></div>
  </div>
- <div class="art" aria-hidden="true">
-  <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-  <span class="annot" style="top:14px;left:34px">Fig. 01 · Correção</span><span class="annot" style="top:14px;right:34px">6 a 16 anos</span>
-  <div class="orbit"></div><div class="sun"></div><div class="sun2"></div><div class="dots"></div>
-  <div class="sheet">
-   <div class="sh-h"><span>wisc-iv_express.xls</span><b>normas 2025</b></div>
-   <div class="cells"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i></i><i class="p"></i><i></i><i></i><i></i><i></i><i></i><i class="p"></i><i></i><i class="p"></i><i class="p"></i><i></i><i></i><i></i><i></i></div>
-   <div class="bars"><b style="height:64%"></b><b style="height:88%"></b><b style="height:50%"></b><b style="height:72%"></b><b style="height:58%"></b></div>
+ <div class="hv">
+  <div class="hv-frame">
+   <span class="hv-tag">Vídeo · 2min17s</span>
+   <video id="hvVid" playsinline preload="none" poster="media/conferencia-wisc.jpg" width="1920" height="1080">
+    <source src="media/conferencia-wisc.mp4" type="video/mp4">
+   </video>
+   <button class="hv-play" type="button" aria-label="Assistir ao vídeo"><span aria-hidden="true">▶</span>Assista com som</button>
   </div>
-  <div class="idx"><span><span class="n">01</span>Brutos</span><span><span class="n">02</span>Ponderados</span><span class="on"><span class="n">03</span>Índices</span><span><span class="n">04</span>Laudo</span></div>
-  <span class="annot" style="bottom:14px;left:34px">ICV · IOP · IMO · IVP · QIT · GAI · CPI</span><span class="annot" style="bottom:14px;right:34px">CFP 13.09.25</span>
+  <p class="hv-cap"><b>19 conferências, todas iguais à tabela oficial.</b> A planilha lado a lado com as normas atualizadas da editora.</p>
+  <a class="btn btn-primary buy hv-cta" href="#oferta"><span><span class="l-long">Quero corrigir com as normas novas</span><span class="l-short">Quero a planilha</span> · R$ 197,90</span> <span aria-hidden="true">↗</span></a>
+  <span class="hv-sub">12x de R$ 20,44 · 7 dias de garantia · acesso imediato</span>
  </div>
 </div></header>
 
@@ -154,28 +169,7 @@ fbq('track','ViewContent',{content_name:'WISC-IV Express',content_ids:['wisc-iv-
    <li class="on"><span class="y">2040</span><div><strong>Nova vigência</strong><span>As normas atualizadas valem até 13/09/2040.</span></div></li>
   </ol>
  </div>
- <div class="prova">
-  <div class="prova-t">
-   <span class="label">Conferência na prática <span class="ix">· Vídeo</span></span>
-   <h3>19 conferências. <em>Todas</em> iguais à tabela oficial<span class="dot">.</span></h3>
-   <p>Lado a lado: a tabela de normas atualizadas da editora e a WISC-IV Express com os mesmos dados. Cada subteste e cada índice aparece ampliado, com o valor da tabela e o da planilha.</p>
-  </div>
-  <figure class="prova-v">
-   <video controls playsinline preload="none" poster="media/conferencia-wisc.jpg" width="1920" height="1080">
-    <source src="media/conferencia-wisc.mp4" type="video/mp4">
-   </video>
-   <figcaption>2min17s · com narração · ative o som</figcaption>
-  </figure>
- </div>
 </div></section>
-<style>
-.prova{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:72px;padding-top:44px;border-top:1px solid var(--line-soft)}
-.prova h3{font:800 clamp(26px,2.8vw,38px)/1.08 var(--sans);letter-spacing:-.03em;margin:18px 0 14px}.prova h3 em{font:italic 500 1em var(--serif);color:var(--coral)}
-.prova p{font-size:15px;color:var(--ink-mute);max-width:40ch}
-.prova-v{margin:0}.prova-v video{width:100%;height:auto;display:block;border-radius:14px;background:var(--ink);box-shadow:var(--shadow)}
-.prova-v figcaption{margin-top:10px;font:500 10.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint)}
-@media(max-width:900px){.prova{grid-template-columns:1fr}}
-</style>
 
 <style>
 .mh{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:start;margin-bottom:64px}
@@ -373,6 +367,9 @@ details[open] .ft{transform:rotate(45deg);background:var(--ink);color:var(--pape
   a.href = CHECKOUT + QS; a.target = '_blank'; a.rel = 'noopener';
   a.addEventListener('click', () => { if (window.fbq) fbq('trackCustom', 'CliqueComprar', {value: 197.90, currency: 'BRL'}); });
  });
+
+ const hv=document.getElementById('hvVid'), hf=hv && hv.closest('.hv-frame');
+ if(hv){ document.querySelector('.hv-play').addEventListener('click',()=>{hv.play();}); hv.addEventListener('play',()=>{hf.classList.add('on'); hv.controls=true; if(window.fbq) fbq('trackCustom','AssistiuVideo');}); }
  document.querySelectorAll('a.aff').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
  const FAQ = [
   ['Quem pode usar a planilha?', 'Psicólogos e neuropsicólogos. O WISC-IV é um teste de uso restrito ao psicólogo; a planilha é uma ferramenta de apoio para quem aplica o teste com o material oficial.'],

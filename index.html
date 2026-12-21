@@ -63,11 +63,22 @@ fbq('track','ViewContent',{content_name:'WISC-IV Express',content_ids:['wisc-iv-
 .nav .btn{min-height:40px;padding:9px 16px;font-size:13px;background:var(--ink);color:var(--paper)}
 @media(max-width:1180px){.brand-meta{display:none}}@media(max-width:1020px){.nav ul,.topbar .mid{display:none}}.nav ul a{white-space:nowrap}
 @media(max-width:520px){.topbar .r{display:none}}
+.promo{background:var(--ink);color:var(--bone);position:relative;z-index:51}
+.promo a{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;max-width:1280px;margin:0 auto;padding:10px clamp(18px,5vw,64px);color:inherit;text-decoration:none;font:500 14px/1.3 var(--sans)}
+.promo .tag{font:700 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;background:var(--pop);color:var(--ink);border-radius:999px;padding:4px 9px}
+.promo .th{display:flex}.promo .th img{flex:none;width:30px;height:30px;border-radius:7px;border:2px solid var(--ink);margin-left:-8px;object-fit:cover}.promo .th img:first-child{margin-left:0}
+.promo b{font-weight:700}.promo em{font-family:var(--serif);font-style:italic;color:var(--pop)}
+.promo .go{font-weight:700;color:var(--ink);background:var(--bone);border-radius:999px;padding:6px 14px;white-space:nowrap}.promo a:hover .go{background:var(--pop)}
+.promo .s{display:none}
+.nav ul a.novo:after{content:"novo";margin-left:6px;font:700 9px var(--sans);letter-spacing:.12em;text-transform:uppercase;background:var(--pop);color:var(--ink);border-radius:999px;padding:2px 6px;vertical-align:2px}
+@media(max-width:1320px){.brand-meta{display:none}}
+@media(max-width:760px){.promo .l,.promo .th{display:none}.promo .s{display:inline}.promo a{gap:8px;font-size:12.5px;flex-wrap:nowrap;padding:9px 14px}.promo .go{padding:5px 10px}.promo .tag{padding:3px 7px}}
 </style>
+<div class="promo"><a href="#outras" id="promoLink"><span class="tag">Novo</span><span class="th"><img src="media/capa-combo.jpg" alt=""><img src="media/capa-ravlt.jpg" alt=""><img src="media/capa-etdah-cri.jpg" alt=""><img src="media/capa-etdah-pais.jpg" alt=""><img src="media/capa-pacote-tdah.jpg" alt=""></span><span class="l">Também corrigimos <b>WAIS-III, WASI, RAVLT, ETDAH-CRI e ETDAH-PAIS</b>, a partir de <em>R$ 47</em></span><span class="s">Outras planilhas a partir de <em>R$ 47</em></span><span class="go">Ver planilhas →</span></a></div>
 <div class="topbar"><div class="c"><span><span class="pulse"></span><b>Normas atualizadas</b> · CFP 13.09.2025</span><span class="mid">WISC-IV · <span class="co">Planilha de correção</span> · Excel e Google Planilhas</span><span class="r">Vigência até <b>2040</b></span></div></div>
 <nav class="nav"><div class="c">
  <a class="brand" href="#topo"><svg><use href="#logo"/></svg>NeuroAcervo<span class="brand-meta"><b>WISC-IV Express</b>Excel · Google Planilhas</span></a>
- <ul><li><a href="#normas">Normas</a></li><li><a href="#como">Como funciona</a></li><li><a href="#oferta">Oferta</a></li><li><a href="#passo">Como usar</a></li><li><a href="#afiliados">Afiliados</a></li><li><a href="#faq">Dúvidas</a></li></ul>
+ <ul><li><a href="#normas">Normas</a></li><li><a href="#como">Como funciona</a></li><li><a href="#oferta">Oferta</a></li><li><a href="#passo">Como usar</a></li><li><a class="novo" href="#outras">Outras planilhas</a></li><li><a href="#afiliados">Afiliados</a></li><li><a href="#faq">Dúvidas</a></li></ul>
  <a class="btn buy" href="#oferta">Comprar · R$ 197,90</a>
 </div></nav>
 
@@ -424,6 +435,7 @@ details[open] .ft{transform:rotate(45deg);background:var(--ink);color:var(--pape
  });
  const hv=document.getElementById('hvVid'), hf=hv && hv.closest('.hv-frame');
  if(hv){ document.querySelector('.hv-play').addEventListener('click',()=>{hv.play();}); hv.addEventListener('play',()=>{hf.classList.add('on'); hv.controls=true; if(window.fbq) fbq('trackCustom','AssistiuVideo');}); }
+ const pl=document.getElementById('promoLink'); if(pl) pl.addEventListener('click',()=>{ if(window.fbq) fbq('trackCustom','CliqueBarraOutras'); });
  document.querySelectorAll('a.aff').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
  const FAQ = [
   ['Quem pode usar a planilha?', 'Psicólogos e neuropsicólogos. O WISC-IV é um teste de uso restrito ao psicólogo; a planilha é uma ferramenta de apoio para quem aplica o teste com o material oficial.'],

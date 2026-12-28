@@ -43,6 +43,43 @@ th{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color
 .texto{white-space:pre-wrap;background:#fffdf6;border:1px solid var(--line);border-radius:12px;padding:18px;font-size:14.5px;line-height:1.65}
 svg text{font-family:var(--sans)}
 .note{font-size:12.5px;color:var(--faint);margin:26px 0 50px}
+
+.idade{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-2px 0 16px;font:500 14px var(--sans);color:var(--mute)}
+.idade b{font:700 15px var(--sans);color:var(--ink)}.idade .warn{color:var(--err);font-weight:600}
+.lg{width:22px;height:28px;color:var(--g);flex:none}
+/* aviso em tela inteira (teste esgotado) */
+.fim{position:fixed;inset:0;z-index:100;background:var(--paper);overflow:auto;-webkit-overflow-scrolling:touch}
+.fim .in{max-width:1080px;margin:0 auto;padding:clamp(22px,4vw,48px) clamp(16px,4vw,40px) 60px}
+.fim .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.fim .mk{display:flex;align-items:center;gap:10px;font:800 18px var(--sans);letter-spacing:-.02em}
+.fim h2{font:800 clamp(34px,5.4vw,64px)/.98 var(--sans);letter-spacing:-.04em;margin:34px 0 14px;max-width:820px}
+.fim h2 em{font:italic 500 1em var(--serif);color:var(--g)}
+.fim .sub{color:var(--mute);font-size:17px;max-width:640px}
+.hero2{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:center;background:var(--ink);color:var(--bone);border-radius:26px;padding:clamp(20px,3vw,32px);margin:30px 0 40px;box-shadow:0 30px 60px -30px rgba(21,20,15,.35)}
+.hero2 img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block}
+.hero2 .label{color:var(--pop)}.hero2 h3{font:800 clamp(26px,3vw,36px)/1.05 var(--sans);letter-spacing:-.03em;margin:4px 0 10px}
+.hero2 ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:6px;color:rgba(247,241,222,.85);font-size:15px}.hero2 li:before{content:"✓ ";color:var(--pop);font-weight:700}
+.hero2 .pr{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}.hero2 .pr b{font:800 34px var(--sans);letter-spacing:-.02em}.hero2 .pr span{color:rgba(247,241,222,.7);font-size:14px}
+.hero2 .btn{background:var(--pop);color:var(--ink);text-decoration:none}.hero2 .btn:hover{background:#c9f08f}
+.hero2 .btn.ghost{background:transparent;color:var(--bone);border-color:rgba(247,241,222,.3)}
+@media(max-width:760px){.hero2{grid-template-columns:1fr}.hero2 img{max-width:180px}}
+.vitr h3.t{font:800 clamp(22px,2.4vw,28px)/1.1 var(--sans);letter-spacing:-.02em;margin:0 0 6px}.vitr h3.t em{font:italic 500 1em var(--serif);color:var(--g)}
+.vitr .st{color:var(--mute);font-size:14.5px;margin-bottom:18px}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.prod{background:var(--bone);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.prod img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block}
+.prod .pb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.prod h4{font:800 17px/1.15 var(--sans);letter-spacing:-.01em}.prod p{font-size:13.5px;color:var(--mute);line-height:1.45;flex:1}
+.prod .pp{display:flex;justify-content:space-between;align-items:center;gap:10px}.prod .pp b{font:800 18px var(--sans)}
+.prod .pp s{display:block;font:400 12px var(--body);color:var(--faint);white-space:nowrap}
+.prod a.go{white-space:nowrap;flex:none;font:700 14px var(--sans);color:#fff;background:var(--g);text-decoration:none;border-radius:999px;padding:10px 14px;min-height:40px;display:inline-flex;align-items:center}
+.prod a.go:hover{background:var(--gd)}
+@media(max-width:560px){.prod{flex-direction:row}.prod img{width:112px;flex:none;align-self:stretch;aspect-ratio:auto;height:auto;object-fit:cover;object-position:12% 50%}.prod .pb{padding:12px 14px}.prod p{font-size:13px}}
+.prod .tag{align-self:flex-start;font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;background:var(--pop);color:var(--gd);padding:3px 8px;border-radius:999px}
+.fim .x{background:transparent;border:1px solid rgba(21,20,15,.22);border-radius:999px;padding:8px 14px;font:600 13px var(--sans);cursor:pointer;color:var(--ink)}
+.fim .fine{font-size:12.5px;color:var(--faint);margin-top:26px}
+body.lock{overflow:hidden}
+@media print{.fim,#vitrine{display:none!important}}
 .hide{display:none!important}
 .duo{display:grid;grid-template-columns:minmax(0,460px) minmax(0,460px);gap:22px;align-items:start}@media(max-width:900px){.duo{grid-template-columns:1fr}}
 .card.free{background:var(--ink);color:var(--bone);border-color:transparent}
@@ -55,11 +92,12 @@ svg text{font-family:var(--sans)}
 .ck input{width:18px;height:18px;flex:none;margin-top:1px;accent-color:var(--pop)}
 .trial{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--ink);color:var(--bone);border-radius:16px;padding:14px 18px;margin:18px 0 0}
 .trial b{color:var(--pop)}.trial .btn{background:var(--pop);color:var(--ink);min-height:40px;padding:8px 18px;font-size:14px;text-decoration:none}
-.trial.fim{background:var(--g)}
+.trial.acabou{background:var(--g)}
 @media print{header .who,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 1344 1728"><path fill="currentColor" d="M713 1704C707 1702 696 1697 685 1690C682 1688 678 1685 674 1683C671 1681 665 1678 662 1675C658 1672 653 1670 651 1668C649 1668 644 1664 640 1662C635 1659 627 1654 622 1650C616 1647 608 1642 602 1638C598 1635 591 1631 588 1629C570 1619 563 1614 558 1612C553 1608 530 1593 515 1584C486 1567 479 1563 478 1562C477 1561 474 1559 470 1557C467 1555 461 1552 458 1549C454 1546 449 1544 447 1542C445 1542 440 1538 436 1536C431 1533 423 1528 418 1524C412 1521 403 1516 398 1512C394 1509 387 1505 384 1503C367 1493 359 1488 354 1486C348 1481 335 1473 318 1462C309 1458 296 1450 289 1445C282 1440 271 1434 265 1430C260 1427 253 1423 251 1421C248 1420 245 1418 243 1416C241 1416 236 1412 232 1410C227 1407 219 1402 214 1398C208 1395 199 1390 194 1386C190 1383 183 1379 180 1377C162 1367 155 1362 150 1360C144 1355 122 1342 111 1335C102 1330 85 1319 74 1312C71 1310 65 1306 62 1305C51 1299 40 1290 35 1284C33 1281 30 1275 28 1271L24 1264L24 666C24 123 24 69 26 64C30 49 40 37 54 30C59 28 65 26 68 25C75 23 87 24 94 27C100 30 117 39 129 47C134 50 139 54 141 54C143 55 150 60 156 64C162 68 170 73 173 74C184 82 228 110 240 117C247 121 257 128 264 132C270 136 281 143 288 147C294 151 301 156 304 157C306 158 313 163 320 167C326 171 332 175 334 176C345 183 363 194 372 200C378 204 386 209 390 212C395 214 400 218 402 219C404 220 408 223 412 225C415 227 422 231 428 235C453 251 462 257 466 259C468 260 475 265 481 269C507 285 511 288 518 290C527 294 533 294 544 289C553 285 559 279 562 272L564 266L565 168L566 68L568 61C572 51 574 47 583 38C589 33 592 31 599 28C607 25 608 24 619 25C632 25 638 26 648 33C651 35 657 39 661 41C672 48 687 57 698 64C703 68 709 72 711 72C713 73 720 78 726 82C732 86 740 91 743 92C763 105 799 128 805 132C809 134 816 139 820 142C831 148 842 155 858 165C864 169 871 174 873 174C875 175 882 180 888 184C894 188 902 193 904 194C910 198 929 210 940 216C944 219 951 224 956 226C960 229 966 233 970 236C985 245 1000 255 1008 259C1013 262 1018 266 1020 267C1022 268 1027 272 1031 274C1035 276 1044 282 1050 286C1057 290 1066 296 1071 299C1076 302 1088 310 1096 315C1105 321 1114 326 1117 328C1133 338 1139 342 1150 349C1156 353 1165 358 1170 361C1175 364 1180 367 1182 369C1183 370 1189 374 1195 377C1207 384 1219 392 1233 401C1238 404 1249 411 1257 416C1265 421 1274 427 1276 428C1279 430 1284 433 1288 435C1303 445 1310 453 1316 466L1320 474L1320 1069L1320 1664L1316 1672C1306 1695 1285 1707 1260 1704C1252 1704 1242 1699 1225 1689C1218 1684 1207 1678 1201 1674C1196 1670 1187 1665 1182 1662C1177 1659 1169 1654 1165 1652C1160 1649 1153 1644 1148 1641C1143 1638 1137 1634 1134 1633C1126 1628 1114 1620 1103 1613C1098 1610 1089 1605 1084 1602C1079 1598 1069 1592 1063 1588C1056 1584 1046 1578 1041 1575C1035 1572 1028 1567 1025 1565C1022 1563 1017 1560 1014 1558C1010 1556 1006 1553 1003 1552C1000 1550 996 1547 992 1545C989 1543 983 1540 980 1537C976 1534 971 1532 969 1530C967 1530 962 1526 958 1524C953 1521 945 1516 940 1512C934 1509 926 1504 920 1500C916 1497 909 1493 906 1491C888 1481 881 1476 876 1474C870 1470 850 1457 840 1451C828 1444 820 1441 813 1441C805 1442 794 1448 788 1454C779 1463 780 1454 779 1564L778 1660L776 1668C766 1695 742 1709 713 1704Z"/></symbol></svg>
 <header><div class="c"><div class="brand">WISC-IV <em>Express</em></div><div class="who hide" id="who"><span id="whoName"></span><button class="btn ghost" style="min-height:34px;padding:6px 14px;font-size:13px" id="sair">Sair</button></div></div></header>
 
 <main class="c">
@@ -104,6 +142,7 @@ svg text{font-family:var(--sans)}
       <label class="f"><span>Data de nascimento</span><input type="date" id="nasc" required></label>
       <label class="f"><span>Data de aplicação</span><input type="date" id="apl" required></label>
     </div>
+    <div class="idade" id="idade" aria-live="polite"></div>
     <span class="label" style="margin-top:8px">Pontos brutos</span>
     <div class="subs" id="core"></div>
     <details><summary>Subtestes suplementares</summary><div class="subs" id="supl" style="margin-top:12px"></div></details>
@@ -128,7 +167,37 @@ svg text{font-family:var(--sans)}
   </div>
   <p class="note">Normas do WISC-IV aprovadas pelo CFP em 13/09/2025. Material de apoio: não substitui o manual oficial nem o julgamento clínico. As substituições de subtestes não são feitas automaticamente. Os dados do examinando não são armazenados.</p>
 </section>
+<section id="vitrine" class="vitr card hide" aria-label="Outras planilhas">
+  <span class="label">Coleção NeuroAcervo</span>
+  <h3 class="t">Outras planilhas, no mesmo <em>padrão</em>.</h3>
+  <p class="st">Você digita os pontos brutos e recebe percentis, classificação e gráfico, em Excel e Google Planilhas.</p>
+  <div class="prods" id="prodsA"></div>
+</section>
 </main>
+
+<div class="fim hide" id="fim" role="dialog" aria-modal="true" aria-labelledby="fimT">
+ <div class="in">
+  <div class="top"><div class="mk"><svg class="lg"><use href="#logo"/></svg>NeuroAcervo</div><button class="x" id="fimX">Ver o resultado desta correção</button></div>
+  <h2 id="fimT">Suas 2 correções grátis <em>acabaram</em>.</h2>
+  <p class="sub">Gostou do resultado? Com a WISC-IV Express você corrige quantos protocolos quiser, nas normas atualizadas, no Excel ou no Google Planilhas, e continua com acesso a esta correção online.</p>
+  <div class="hero2">
+   <img src="../media/capa-wisc.jpg" alt="Capa da WISC-IV Express" width="640" height="640" onerror="this.style.display='none'">
+   <div>
+    <span class="label">WISC-IV Express</span>
+    <h3>Correção sem limite, nas normas novas.</h3>
+    <ul><li>Ponderados, índices, QI Total, GAI e CPI</li><li>Gráfico do perfil e texto pronto para o laudo</li><li>Excel e Google Planilhas, pagamento único</li><li>7 dias de garantia</li></ul>
+    <div class="pr"><b>R$ 197,90</b><span>ou 12x de R$ 20,44</span></div>
+    <div class="row"><a class="btn" href="https://pay.cakto.com.br/3f7czkh_1408412" target="_blank" rel="noopener">Quero a WISC-IV Express</a><a class="btn ghost" href="https://netto01.github.io/wisc-iv-express/" target="_blank" rel="noopener">Ver a página</a></div>
+   </div>
+  </div>
+  <div class="vitr">
+   <h3 class="t">Outras planilhas da <em>coleção</em>.</h3>
+   <p class="st">O mesmo padrão: pontos brutos dentro, percentis, classificação e gráfico fora.</p>
+   <div class="prods" id="prodsF"></div>
+  </div>
+  <p class="fine">Material de apoio para psicólogos. Não substitui o manual oficial nem o julgamento clínico.</p>
+ </div>
+</div>
 
 <script>
 const API = 'https://nvkwvxdjerbrggbblkow.supabase.co/functions/v1/wisc-corrigir';
@@ -153,12 +222,12 @@ async function api(body){
   const r = await fetch(API, { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ ...cred, ...body }) });
   return r.json().catch(() => ({ ok:false, erro:'Falha de conexão.' }));
 }
-function entrar(nome, restantes){ $('login').classList.add('hide'); $('app').classList.remove('hide'); $('who').classList.remove('hide'); $('whoName').textContent = nome || cred.email; if (cred.modo === 'teste') saldo(restantes); }
+function entrar(nome, restantes){ $('login').classList.add('hide'); $('app').classList.remove('hide'); $('who').classList.remove('hide'); $('whoName').textContent = nome || cred.email; if (cred.modo === 'teste') saldo(restantes); else $('vitrine').classList.remove('hide'); }
 function saldo(n){
   n = Math.max(0, Number(n) || 0); const s0 = store.get(); if (s0) store.set({ ...s0, restantes: n });
-  const t = $('trial'); t.classList.remove('hide'); t.classList.toggle('fim', n === 0);
+  const t = $('trial'); t.classList.remove('hide'); t.classList.toggle('acabou', n === 0);
   $('trialTxt').innerHTML = n > 0 ? `Teste grátis: <b>${n === 1 ? 'resta 1 correção' : 'restam ' + n + ' correções'}</b> de 2.` : 'Você usou as 2 correções grátis. Gostou? Corrija sem limite com a planilha.';
-  $('bCor').disabled = n === 0;
+  return n;
 }
 $('tCrp').addEventListener('input', e => { let v = e.target.value.replace(/[^\d/]/g,''); if (!v.includes('/') && v.length > 2) v = v.slice(0,2) + '/' + v.slice(2); e.target.value = v.slice(0,9); });
 $('fTeste').addEventListener('submit', async e => {
@@ -171,7 +240,7 @@ $('fTeste').addEventListener('submit', async e => {
   $('bTeste').disabled = true;
   cred = { modo: 'teste', email, crp };
   try { const r = await api({ acao: 'teste_cadastro', nome, aceite: true });
-    if (r.ok) { store.set({ ...cred, nome: r.nome, restantes: r.restantes }); entrar(r.nome, r.restantes); } else { cred = null; $('mTeste').textContent = r.erro; } }
+    if (r.ok) { store.set({ ...cred, nome: r.nome, restantes: r.restantes }); entrar(r.nome, r.restantes); if (r.restantes === 0) fim(true); } else { cred = null; $('mTeste').textContent = r.erro; } }
   catch { cred = null; $('mTeste').textContent = 'Falha de conexão. Tente de novo.'; }
   $('bTeste').disabled = false;
 });
@@ -188,19 +257,20 @@ $('fLogin').addEventListener('submit', async e => {
 $('sair').onclick = () => { store.set(null); location.reload(); };
 const s0 = store.get(); if (s0) { cred = s0.modo === 'teste' ? { modo: 'teste', email: s0.email, crp: s0.crp } : { email: s0.email, cpf: s0.cpf }; entrar(s0.nome, s0.restantes); }
 
-$('bLimpar').onclick = () => { $('fCor').querySelectorAll('input[data-s]').forEach(i => i.value=''); $('pac').value=''; $('nasc').value=''; $('res').classList.add('hide'); $('mCor').textContent=''; };
+$('bLimpar').onclick = () => { $('fCor').querySelectorAll('input[data-s]').forEach(i => i.value=''); $('pac').value=''; $('nasc').value=''; calcIdade(); $('res').classList.add('hide'); $('mCor').textContent=''; };
 
 $('fCor').addEventListener('submit', async e => {
   e.preventDefault(); $('mCor').textContent = '';
+  const st0 = store.get(); if (st0 && st0.modo === 'teste' && st0.restantes === 0) { fim(true); return; }
   const brutos = {}; $('fCor').querySelectorAll('input[data-s]').forEach(i => { if (i.value !== '') brutos[i.dataset.s] = Number(i.value); });
   if (!$('nasc').value || !$('apl').value) { $('mCor').textContent = 'Preencha as duas datas.'; return; }
   $('bCor').disabled = true;
   try {
     const r = await api({ paciente: $('pac').value.trim(), nascimento: $('nasc').value, aplicacao: $('apl').value, brutos });
-    if (!r.ok) { $('mCor').textContent = r.erro; if (r.esgotado) saldo(0); if (r.erro && r.erro.startsWith('Não encontramos')) { store.set(null); } }
-    else { mostrar(r); if (r.teste) saldo(r.restantes); }
+    if (!r.ok) { $('mCor').textContent = r.erro; if (r.esgotado) { saldo(0); fim(true); } if (r.erro && r.erro.startsWith('Não encontramos')) { store.set(null); } }
+    else { mostrar(r); if (r.teste && saldo(r.restantes) === 0) setTimeout(() => fim(true), 900); }
   } catch { $('mCor').textContent = 'Falha de conexão. Tente de novo.'; }
-  const st = store.get(); $('bCor').disabled = !!(st && st.modo === 'teste' && st.restantes === 0);
+  $('bCor').disabled = false;
 });
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -236,6 +306,32 @@ function grafico(r){
 }
 $('bCopy').onclick = async () => { try { await navigator.clipboard.writeText($('texto').textContent); $('bCopy').textContent = 'Copiado'; setTimeout(() => $('bCopy').textContent = 'Copiar texto', 1600); } catch { const r = document.createRange(); r.selectNodeContents($('texto')); getSelection().removeAllRanges(); getSelection().addRange(r); } };
 $('bPrint').onclick = () => print();
+const PRODS = [
+  ['Combo WAIS-III + WASI','Adultos (16 a 89 anos) e triagem de 6 a 89 anos: ponderados, QIs, índices, discrepâncias e gráfico.','R$ 97,90','','https://pay.cakto.com.br/ozkatp8_1408423','capa-combo.jpg',''],
+  ['Pacote TDAH','ETDAH-CRI + ETDAH-PAIS: as duas escalas de TDAH, para crianças e adolescentes e para pais.','R$ 77,00','R$ 94,00','https://pay.cakto.com.br/g42ap5s_1522328','capa-pacote-tdah.jpg','Economize R$ 17'],
+  ['RAVLT Express','Aprendizagem Auditivo-Verbal de Rey, 6 a 79 anos: 14 medidas com percentil e curva de aprendizagem.','R$ 47,00','','https://pay.cakto.com.br/ohkdsef_1521005','capa-ravlt.jpg',''],
+  ['ETDAH-CRI Express','TDAH em crianças e adolescentes, 6 a 15 anos: HI, Déficit de Atenção e escore geral.','R$ 47,00','','https://pay.cakto.com.br/pfnwwk6_1521225','capa-etdah-cri.jpg',''],
+  ['ETDAH-PAIS Express','Versão para pais, 2 a 17 anos, com normas por sexo e escore geral.','R$ 47,00','','https://pay.cakto.com.br/35vjayd_1521331','capa-etdah-pais.jpg',''],
+];
+function vitrine(el){ el.innerHTML = PRODS.map(([n,d,p,old,co,img,tag]) => `<article class="prod"><img src="../media/${img}" alt="Capa: ${esc(n)}" loading="lazy" width="640" height="640"><div class="pb">${tag ? `<span class="tag">${tag}</span>` : ''}<h4>${esc(n)}</h4><p>${esc(d)}</p><div class="pp"><div>${old ? `<s>${old}</s>` : ''}<b>${p}</b></div><a class="go" href="${co}" target="_blank" rel="noopener">Comprar ↗</a></div></div></article>`).join(''); }
+vitrine($('prodsA')); vitrine($('prodsF'));
+function fim(on){ $('fim').classList.toggle('hide', !on); document.body.classList.toggle('lock', on); if (on) $('fim').scrollTop = 0; }
+$('fimX').onclick = () => fim(false);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('fim').classList.contains('hide')) fim(false); });
+function calcIdade(){
+  const n = $('nasc').value, a = $('apl').value, el = $('idade');
+  if (!n || !a) { el.innerHTML = ''; return; }
+  const N = new Date(n + 'T12:00:00Z'), A = new Date(a + 'T12:00:00Z');
+  let anos = A.getUTCFullYear() - N.getUTCFullYear(), meses = A.getUTCMonth() - N.getUTCMonth();
+  if (A.getUTCDate() < N.getUTCDate()) meses--;
+  if (meses < 0) { anos--; meses += 12; }
+  if (anos < 0) { el.innerHTML = '<span class="warn">A data de nascimento está depois da data de aplicação.</span>'; return; }
+  const txt = `${anos} ${anos === 1 ? 'ano' : 'anos'} e ${meses} ${meses === 1 ? 'mês' : 'meses'}`;
+  const fora = anos < 6 || anos > 16;
+  el.innerHTML = `<span>Idade na aplicação:</span><b>${txt}</b>` + (fora ? '<span class="warn">Fora da faixa do WISC-IV (6 anos a 16 anos e 11 meses).</span>' : '');
+}
+['input','change'].forEach(ev => { $('nasc').addEventListener(ev, calcIdade); $('apl').addEventListener(ev, calcIdade); });
+
 </script>
 </body>
 </html>

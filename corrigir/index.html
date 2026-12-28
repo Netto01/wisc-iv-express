@@ -277,13 +277,14 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 const v = x => x === null || x === undefined ? '—' : esc(x);
 function mostrar(r){
   $('rMeta').textContent = `${$('pac').value.trim() || 'Examinando'} · ${r.idade} · faixa ${r.faixa} · normas ${r.normas}`;
-  $('tSub').tBodies[0].innerHTML = r.subtestes.map(s => `<tr><td>${esc(s.nome)} <span style="color:var(--faint);font-size:12px">(${s.sigla})</span></td><td class="n">${s.bruto}</td><td class="n"><b>${s.ponderado}</b></td><td>${esc(s.classificacao)}</td></tr>`).join('');
+  $('tSub').tBodies[0].innerHTML = r.subtestes.map(s => `<tr><td>${esc(s.nome)} <span style="color:var(--faint);font-size:12px">(${s.sigla})</span></td><td class="n">${s.bruto}${s.acima ? '<br><span style="font:600 11px var(--sans);color:var(--err)">acima do máx.</span>' : ''}</td><td class="n"><b>${s.ponderado}</b></td><td>${esc(s.classificacao)}</td></tr>`).join('');
   $('tInd').tBodies[0].innerHTML = IND.map(([k,n]) => { const x = r.indices[k]; return `<tr><td>${n}<br><span style="color:var(--faint);font-size:12px">${x ? esc(x.classificacao) : 'incompleto'}</span></td><td class="n">${v(x?.soma)}</td><td class="n"><b>${v(x?.escore)}</b></td><td class="n">${v(x?.percentil)}</td><td class="n">${v(x?.ic95)}</td></tr>`; }).join('');
   const p = (ok, a, b) => ok === null ? '' : `<div><span class="pill ${ok ? '' : 'no'}">${ok ? a : b}</span></div>`;
   let h = '';
   if (r.discrepancia !== null) h += `<div class="meta">Maior diferença entre índices: <b>${r.discrepancia}</b> pontos</div>` + p(r.qitInterpretavel, 'QI Total interpretável', 'QI Total não interpretável (diferença ≥ 23): verificar o GAI');
   if (r.gai) h += `<div class="meta">GAI: <b>${v(r.gai.escore)}</b> · percentil ${v(r.gai.percentil)} · IC 95% ${v(r.gai.ic95)} · ${esc(r.gai.classificacao)}</div>` + p(r.gai.interpretavel, 'GAI interpretável', 'GAI não interpretável');
   if (r.cpi) h += `<div class="meta">CPI: <b>${v(r.cpi.escore)}</b> · percentil ${v(r.cpi.percentil)} · IC 95% ${v(r.cpi.ic95)} · ${esc(r.cpi.classificacao)}</div>` + p(r.cpi.interpretavel, 'CPI interpretável', 'CPI não interpretável');
+  if (r.subtestes.some(x => x.acima)) h = `<div class="meta" style="color:var(--err)">Pontos brutos acima do máximo do subteste foram considerados no máximo (ponderado 19).</div>` + h;
   $('interp').innerHTML = h;
   grafico(r);
   $('texto').textContent = r.texto || 'O texto aparece quando os 10 subtestes principais estiverem preenchidos.';

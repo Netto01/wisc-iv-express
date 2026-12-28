@@ -44,6 +44,18 @@ th{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color
 svg text{font-family:var(--sans)}
 .note{font-size:12.5px;color:var(--faint);margin:26px 0 50px}
 .hide{display:none!important}
+.duo{display:grid;grid-template-columns:minmax(0,460px) minmax(0,460px);gap:22px;align-items:start}@media(max-width:900px){.duo{grid-template-columns:1fr}}
+.card.free{background:var(--ink);color:var(--bone);border-color:transparent}
+.card.free .label{color:var(--pop)}.card.free h2{font:800 24px/1.1 var(--sans);letter-spacing:-.02em;margin-bottom:6px}.card.free h2 em{font:italic 500 1em var(--serif);color:var(--pop)}
+.card.free p.sm{color:rgba(247,241,222,.75);font-size:14px;margin-bottom:16px}
+.card.free input{background:#24221b;border-color:rgba(247,241,222,.22);color:var(--bone)}
+.card.free .btn{background:var(--pop);color:var(--ink)}.card.free .btn:hover{background:#c9f08f}
+.card.free .msg{color:#ffb4a8}
+.ck{display:flex;gap:10px;align-items:flex-start;font:400 12.5px/1.45 var(--body);color:rgba(247,241,222,.72);margin:4px 0 16px}
+.ck input{width:18px;height:18px;flex:none;margin-top:1px;accent-color:var(--pop)}
+.trial{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--ink);color:var(--bone);border-radius:16px;padding:14px 18px;margin:18px 0 0}
+.trial b{color:var(--pop)}.trial .btn{background:var(--pop);color:var(--ink);min-height:40px;padding:8px 18px;font-size:14px;text-decoration:none}
+.trial.fim{background:var(--g)}
 @media print{header .who,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
 </style>
 </head>
@@ -53,8 +65,10 @@ svg text{font-family:var(--sans)}
 <main class="c">
 <section id="login">
   <h1>Correção online, <em>nas normas novas.</em></h1>
-  <p class="lead">Entre com o e-mail e o CPF informados no checkout da compra do WISC-IV Express.</p>
-  <div class="card" style="max-width:460px">
+  <p class="lead">Entre com o e-mail e o CPF informados no checkout da compra do WISC-IV Express. Ainda não comprou? Faça 2 correções grátis.</p>
+  <div class="duo">
+  <div class="card">
+    <span class="label">Já comprei</span>
     <form id="fLogin" novalidate>
       <label class="f"><span>E-mail da compra</span><input type="email" id="email" autocomplete="email" required></label>
       <label class="f"><span>CPF (ou CNPJ, se comprou como empresa)</span><input inputmode="numeric" id="cpf" placeholder="000.000.000-00" maxlength="18" required></label>
@@ -62,12 +76,27 @@ svg text{font-family:var(--sans)}
       <p class="msg" id="mLogin" role="alert"></p>
     </form>
   </div>
+  <div class="card free">
+    <span class="label">Teste grátis</span>
+    <h2>2 correções <em>por nossa conta.</em></h2>
+    <p class="sm">Para psicólogos. Informe seu nome, e-mail e CRP e corrija 2 protocolos completos, com índices, gráfico e texto para o laudo. Já se cadastrou? Use o mesmo e-mail e CRP para voltar.</p>
+    <form id="fTeste" novalidate>
+      <label class="f"><span>Nome</span><input id="tNome" autocomplete="name" maxlength="120" required></label>
+      <label class="f"><span>E-mail</span><input type="email" id="tEmail" autocomplete="email" required></label>
+      <label class="f"><span>CRP</span><input id="tCrp" placeholder="06/123456" maxlength="10" required></label>
+      <label class="ck"><input type="checkbox" id="tAceite"><span>Autorizo o uso desses dados para liberar o teste e para receber contato da NeuroAcervo sobre a WISC-IV Express.</span></label>
+      <button class="btn" id="bTeste">Liberar minhas 2 correções</button>
+      <p class="msg" id="mTeste" role="alert"></p>
+    </form>
+  </div>
+  </div>
   <p class="note">Problemas para entrar? Escreva para netoarlindo389@gmail.com com o e-mail da compra.</p>
 </section>
 
 <section id="app" class="hide">
   <h1>Nova <em>correção.</em></h1>
   <p class="lead">Preencha as datas e os pontos brutos. Os subtestes suplementares são opcionais.</p>
+  <div class="trial no-print hide" id="trial"><span id="trialTxt"></span><a class="btn" href="https://netto01.github.io/wisc-iv-express/#oferta" target="_blank" rel="noopener">Quero a WISC-IV Express</a></div>
   <form id="fCor" class="card no-print" novalidate>
     <span class="label">Examinando</span>
     <div class="grid">
@@ -124,7 +153,28 @@ async function api(body){
   const r = await fetch(API, { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ ...cred, ...body }) });
   return r.json().catch(() => ({ ok:false, erro:'Falha de conexão.' }));
 }
-function entrar(nome){ $('login').classList.add('hide'); $('app').classList.remove('hide'); $('who').classList.remove('hide'); $('whoName').textContent = nome || cred.email; }
+function entrar(nome, restantes){ $('login').classList.add('hide'); $('app').classList.remove('hide'); $('who').classList.remove('hide'); $('whoName').textContent = nome || cred.email; if (cred.modo === 'teste') saldo(restantes); }
+function saldo(n){
+  n = Math.max(0, Number(n) || 0); const s0 = store.get(); if (s0) store.set({ ...s0, restantes: n });
+  const t = $('trial'); t.classList.remove('hide'); t.classList.toggle('fim', n === 0);
+  $('trialTxt').innerHTML = n > 0 ? `Teste grátis: <b>${n === 1 ? 'resta 1 correção' : 'restam ' + n + ' correções'}</b> de 2.` : 'Você usou as 2 correções grátis. Gostou? Corrija sem limite com a planilha.';
+  $('bCor').disabled = n === 0;
+}
+$('tCrp').addEventListener('input', e => { let v = e.target.value.replace(/[^\d/]/g,''); if (!v.includes('/') && v.length > 2) v = v.slice(0,2) + '/' + v.slice(2); e.target.value = v.slice(0,9); });
+$('fTeste').addEventListener('submit', async e => {
+  e.preventDefault(); $('mTeste').textContent = '';
+  const nome = $('tNome').value.trim(), email = $('tEmail').value.trim(), crp = $('tCrp').value.trim();
+  if (nome.length < 3) { $('mTeste').textContent = 'Informe seu nome.'; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('mTeste').textContent = 'Confira o e-mail.'; return; }
+  if (!/^\d{1,2}\/\d{3,6}$/.test(crp)) { $('mTeste').textContent = 'Confira o CRP (ex.: 06/123456).'; return; }
+  if (!$('tAceite').checked) { $('mTeste').textContent = 'Marque a autorização para liberar o teste.'; return; }
+  $('bTeste').disabled = true;
+  cred = { modo: 'teste', email, crp };
+  try { const r = await api({ acao: 'teste_cadastro', nome, aceite: true });
+    if (r.ok) { store.set({ ...cred, nome: r.nome, restantes: r.restantes }); entrar(r.nome, r.restantes); } else { cred = null; $('mTeste').textContent = r.erro; } }
+  catch { cred = null; $('mTeste').textContent = 'Falha de conexão. Tente de novo.'; }
+  $('bTeste').disabled = false;
+});
 
 $('fLogin').addEventListener('submit', async e => {
   e.preventDefault(); $('mLogin').textContent = '';
@@ -136,7 +186,7 @@ $('fLogin').addEventListener('submit', async e => {
   $('bLogin').disabled = false;
 });
 $('sair').onclick = () => { store.set(null); location.reload(); };
-const s0 = store.get(); if (s0) { cred = { email: s0.email, cpf: s0.cpf }; entrar(s0.nome); }
+const s0 = store.get(); if (s0) { cred = s0.modo === 'teste' ? { modo: 'teste', email: s0.email, crp: s0.crp } : { email: s0.email, cpf: s0.cpf }; entrar(s0.nome, s0.restantes); }
 
 $('bLimpar').onclick = () => { $('fCor').querySelectorAll('input[data-s]').forEach(i => i.value=''); $('pac').value=''; $('nasc').value=''; $('res').classList.add('hide'); $('mCor').textContent=''; };
 
@@ -147,10 +197,10 @@ $('fCor').addEventListener('submit', async e => {
   $('bCor').disabled = true;
   try {
     const r = await api({ paciente: $('pac').value.trim(), nascimento: $('nasc').value, aplicacao: $('apl').value, brutos });
-    if (!r.ok) { $('mCor').textContent = r.erro; if (r.erro && r.erro.startsWith('Não encontramos')) { store.set(null); } }
-    else mostrar(r);
+    if (!r.ok) { $('mCor').textContent = r.erro; if (r.esgotado) saldo(0); if (r.erro && r.erro.startsWith('Não encontramos')) { store.set(null); } }
+    else { mostrar(r); if (r.teste) saldo(r.restantes); }
   } catch { $('mCor').textContent = 'Falha de conexão. Tente de novo.'; }
-  $('bCor').disabled = false;
+  const st = store.get(); $('bCor').disabled = !!(st && st.modo === 'teste' && st.restantes === 0);
 });
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

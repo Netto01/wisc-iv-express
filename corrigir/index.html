@@ -111,6 +111,12 @@ body.lock{overflow:hidden}
 .seg button{border:0;background:transparent;color:rgba(247,241,222,.7);border-radius:9px;min-height:40px;font:600 13.5px var(--sans);cursor:pointer}
 .seg button.on{background:var(--bone);color:var(--ink)}
 @media(max-width:420px){.tab{font-size:13.5px;gap:6px}.tab .gr{display:none}}
+.entrada{display:grid;grid-template-columns:minmax(0,520px) minmax(0,300px);gap:clamp(20px,4vw,56px);align-items:start}
+.entrada .acesso{margin:22px 0 0}
+.tut{margin-top:22px}.tut .tt{font:600 14.5px/1.4 var(--sans);color:var(--mute);margin:-2px 0 12px}
+.tut video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:22px;background:var(--ink);box-shadow:0 24px 50px -28px rgba(21,20,15,.45)}
+@media(max-width:860px){.entrada{grid-template-columns:1fr}.tut{max-width:340px}}
+@media print{.tut{display:none!important}}
 .hide{display:none!important}
 .duo{display:grid;grid-template-columns:minmax(0,460px) minmax(0,460px);gap:22px;align-items:start}@media(max-width:900px){.duo{grid-template-columns:1fr}}
 .card.free{background:var(--ink);color:var(--bone);border-color:transparent}
@@ -135,6 +141,7 @@ body.lock{overflow:hidden}
 <section id="login">
   <h1>Correção online, <em>nas normas novas.</em></h1>
   <p class="lead">Comprou a WISC-IV Express? Entre com o e-mail e o CPF da compra. Ainda não comprou? Faça 2 correções grátis.</p>
+  <div class="entrada">
   <div class="acesso">
     <div class="tabs" role="tablist" aria-label="Tipo de acesso">
       <button type="button" role="tab" class="tab on" id="tabC" aria-selected="true" aria-controls="pC">Já comprei</button>
@@ -171,6 +178,12 @@ body.lock{overflow:hidden}
         <p class="msg" id="mVolta" role="alert"></p>
       </form>
     </div>
+  </div>
+  <aside class="tut" aria-label="Vídeo: como fazer o primeiro acesso">
+    <span class="label">Como funciona</span>
+    <p class="tt">Veja em 40 segundos como liberar suas 2 correções grátis.</p>
+    <video src="../media/tutorial-teste-gratis.mp4" poster="../media/tutorial-teste-gratis.jpg" controls playsinline preload="none" width="720" height="1280"></video>
+  </aside>
   </div>
   <p class="note">Problemas para entrar? Escreva para netoarlindo389@gmail.com com o e-mail usado.</p>
 </section>

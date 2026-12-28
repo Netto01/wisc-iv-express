@@ -100,6 +100,17 @@ body.lock{overflow:hidden}
 .nota-fim b{display:block;font:800 17px var(--sans);color:var(--pop)}.nota-fim span{font-size:14px;color:rgba(247,241,222,.8)}
 .nota-fim .btn{background:var(--pop);color:var(--ink)}.nota-fim .btn:hover{background:#c9f08f}
 @media(max-width:600px){.nota-fim .btn{width:100%;justify-content:center}}
+.acesso{max-width:520px;margin:22px 0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(21,20,15,.07);padding:5px;border-radius:999px;margin-bottom:12px}
+.tab{border:0;background:transparent;border-radius:999px;min-height:44px;padding:8px 12px;font:700 14.5px var(--sans);color:var(--mute);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.tab.on{background:var(--ink);color:var(--bone);box-shadow:0 6px 16px -8px rgba(21,20,15,.5)}
+.tab .gr{font:700 10.5px var(--sans);letter-spacing:.04em;background:var(--pop);color:var(--gd);padding:3px 7px;border-radius:999px}
+.acesso .pane{margin:0}
+.sm2{color:var(--mute);font-size:14px;margin-bottom:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#24221b;border-radius:12px;padding:4px;margin-bottom:18px}
+.seg button{border:0;background:transparent;color:rgba(247,241,222,.7);border-radius:9px;min-height:40px;font:600 13.5px var(--sans);cursor:pointer}
+.seg button.on{background:var(--bone);color:var(--ink)}
+@media(max-width:420px){.tab{font-size:13.5px;gap:6px}.tab .gr{display:none}}
 .hide{display:none!important}
 .duo{display:grid;grid-template-columns:minmax(0,460px) minmax(0,460px);gap:22px;align-items:start}@media(max-width:900px){.duo{grid-template-columns:1fr}}
 .card.free{background:var(--ink);color:var(--bone);border-color:transparent}
@@ -123,32 +134,45 @@ body.lock{overflow:hidden}
 <main class="c">
 <section id="login">
   <h1>Correção online, <em>nas normas novas.</em></h1>
-  <p class="lead">Entre com o e-mail e o CPF informados no checkout da compra do WISC-IV Express. Ainda não comprou? Faça 2 correções grátis.</p>
-  <div class="duo">
-  <div class="card">
-    <span class="label">Já comprei</span>
-    <form id="fLogin" novalidate>
-      <label class="f"><span>E-mail da compra</span><input type="email" id="email" autocomplete="email" required></label>
-      <label class="f"><span>CPF (ou CNPJ, se comprou como empresa)</span><input inputmode="numeric" id="cpf" placeholder="000.000.000-00" maxlength="18" required></label>
-      <button class="btn" id="bLogin">Entrar</button>
-      <p class="msg" id="mLogin" role="alert"></p>
-    </form>
+  <p class="lead">Comprou a WISC-IV Express? Entre com o e-mail e o CPF da compra. Ainda não comprou? Faça 2 correções grátis.</p>
+  <div class="acesso">
+    <div class="tabs" role="tablist" aria-label="Tipo de acesso">
+      <button type="button" role="tab" class="tab on" id="tabC" aria-selected="true" aria-controls="pC">Já comprei</button>
+      <button type="button" role="tab" class="tab" id="tabT" aria-selected="false" aria-controls="pT">Teste grátis <span class="gr">2 correções</span></button>
+    </div>
+    <div class="card pane" id="pC" role="tabpanel" aria-labelledby="tabC">
+      <p class="sm2">Use o e-mail e o CPF (ou CNPJ) informados no checkout da compra.</p>
+      <form id="fLogin" novalidate>
+        <label class="f"><span>E-mail da compra</span><input type="email" id="email" autocomplete="email" required></label>
+        <label class="f"><span>CPF (ou CNPJ, se comprou como empresa)</span><input inputmode="numeric" id="cpf" placeholder="000.000.000-00" maxlength="18" required></label>
+        <button class="btn" id="bLogin">Entrar</button>
+        <p class="msg" id="mLogin" role="alert"></p>
+      </form>
+    </div>
+    <div class="card pane free hide" id="pT" role="tabpanel" aria-labelledby="tabT">
+      <h2>2 correções <em>por nossa conta.</em></h2>
+      <p class="sm">Para psicólogos: corrija 2 protocolos completos, com índices, gráfico e texto para o laudo.</p>
+      <div class="seg" role="group" aria-label="Teste grátis">
+        <button type="button" class="on" id="sNovo" aria-pressed="true">Primeiro acesso</button>
+        <button type="button" id="sVolta" aria-pressed="false">Já me cadastrei</button>
+      </div>
+      <form id="fTeste" novalidate>
+        <label class="f"><span>Nome</span><input id="tNome" autocomplete="name" maxlength="120" required></label>
+        <label class="f"><span>E-mail</span><input type="email" id="tEmail" autocomplete="email" required></label>
+        <label class="f"><span>CRP</span><input id="tCrp" class="crp" placeholder="06/123456" maxlength="10" required></label>
+        <label class="ck"><input type="checkbox" id="tAceite"><span>Autorizo o uso desses dados para liberar o teste e para receber contato da NeuroAcervo sobre a WISC-IV Express.</span></label>
+        <button class="btn" id="bTeste">Liberar minhas 2 correções</button>
+        <p class="msg" id="mTeste" role="alert"></p>
+      </form>
+      <form id="fVolta" class="hide" novalidate>
+        <label class="f"><span>E-mail do cadastro</span><input type="email" id="vEmail" autocomplete="email" required></label>
+        <label class="f"><span>CRP do cadastro</span><input id="vCrp" class="crp" placeholder="06/123456" maxlength="10" required></label>
+        <button class="btn" id="bVolta">Entrar no teste grátis</button>
+        <p class="msg" id="mVolta" role="alert"></p>
+      </form>
+    </div>
   </div>
-  <div class="card free">
-    <span class="label">Teste grátis</span>
-    <h2>2 correções <em>por nossa conta.</em></h2>
-    <p class="sm">Para psicólogos. Informe seu nome, e-mail e CRP e corrija 2 protocolos completos, com índices, gráfico e texto para o laudo. Já se cadastrou? Use o mesmo e-mail e CRP para voltar.</p>
-    <form id="fTeste" novalidate>
-      <label class="f"><span>Nome</span><input id="tNome" autocomplete="name" maxlength="120" required></label>
-      <label class="f"><span>E-mail</span><input type="email" id="tEmail" autocomplete="email" required></label>
-      <label class="f"><span>CRP</span><input id="tCrp" placeholder="06/123456" maxlength="10" required></label>
-      <label class="ck"><input type="checkbox" id="tAceite"><span>Autorizo o uso desses dados para liberar o teste e para receber contato da NeuroAcervo sobre a WISC-IV Express.</span></label>
-      <button class="btn" id="bTeste">Liberar minhas 2 correções</button>
-      <p class="msg" id="mTeste" role="alert"></p>
-    </form>
-  </div>
-  </div>
-  <p class="note">Problemas para entrar? Escreva para netoarlindo389@gmail.com com o e-mail da compra.</p>
+  <p class="note">Problemas para entrar? Escreva para netoarlindo389@gmail.com com o e-mail usado.</p>
 </section>
 
 <section id="app" class="hide">
@@ -250,7 +274,25 @@ function saldo(n){
   $('trialTxt').innerHTML = n > 0 ? `Teste grátis: <b>${n === 1 ? 'resta 1 correção' : 'restam ' + n + ' correções'}</b> de 2.` : 'Você usou as 2 correções grátis. Gostou? Corrija sem limite com a planilha.';
   return n;
 }
-$('tCrp').addEventListener('input', e => { let v = e.target.value.replace(/[^\d/]/g,''); if (!v.includes('/') && v.length > 2) v = v.slice(0,2) + '/' + v.slice(2); e.target.value = v.slice(0,9); });
+document.querySelectorAll('input.crp').forEach(el => el.addEventListener('input', e => { let v = e.target.value.replace(/[^\d/]/g,''); if (!v.includes('/') && v.length > 2) v = v.slice(0,2) + '/' + v.slice(2); e.target.value = v.slice(0,9); }));
+const mem = { get(){ try { return JSON.parse(localStorage.getItem('wiscx_teste') || 'null'); } catch { return null; } }, set(v){ try { localStorage.setItem('wiscx_teste', JSON.stringify(v)); } catch {} } };
+function aba(t){ const c = t === 'C'; $('tabC').classList.toggle('on', c); $('tabT').classList.toggle('on', !c); $('tabC').setAttribute('aria-selected', c); $('tabT').setAttribute('aria-selected', !c); $('pC').classList.toggle('hide', !c); $('pT').classList.toggle('hide', c); }
+function seg(volta){ $('sNovo').classList.toggle('on', !volta); $('sVolta').classList.toggle('on', volta); $('sNovo').setAttribute('aria-pressed', !volta); $('sVolta').setAttribute('aria-pressed', volta); $('fTeste').classList.toggle('hide', volta); $('fVolta').classList.toggle('hide', !volta); }
+$('tabC').onclick = () => aba('C'); $('tabT').onclick = () => aba('T');
+$('sNovo').onclick = () => seg(false); $('sVolta').onclick = () => seg(true);
+{ const m0 = mem.get(); if (m0 && m0.email) { $('vEmail').value = m0.email; $('vCrp').value = m0.crp || ''; aba('T'); seg(true); } }
+$('fVolta').addEventListener('submit', async e => {
+  e.preventDefault(); $('mVolta').textContent = '';
+  const email = $('vEmail').value.trim(), crp = $('vCrp').value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('mVolta').textContent = 'Confira o e-mail.'; return; }
+  if (!/^\d{1,2}\/\d{3,6}$/.test(crp)) { $('mVolta').textContent = 'Confira o CRP (ex.: 06/123456).'; return; }
+  $('bVolta').disabled = true; cred = { modo: 'teste', email, crp };
+  try { const r = await api({ acao: 'login' });
+    if (r.ok) { mem.set({ email, crp }); store.set({ ...cred, nome: r.nome, restantes: r.restantes }); entrar(r.nome, r.restantes); if (r.restantes === 0) fim(true); }
+    else { cred = null; $('mVolta').textContent = r.erro && r.erro.startsWith('Não encontramos') ? 'Não encontramos um cadastro com esse e-mail e CRP. Confira os dados ou use "Primeiro acesso".' : r.erro; } }
+  catch { cred = null; $('mVolta').textContent = 'Falha de conexão. Tente de novo.'; }
+  $('bVolta').disabled = false;
+});
 $('fTeste').addEventListener('submit', async e => {
   e.preventDefault(); $('mTeste').textContent = '';
   const nome = $('tNome').value.trim(), email = $('tEmail').value.trim(), crp = $('tCrp').value.trim();
@@ -261,7 +303,7 @@ $('fTeste').addEventListener('submit', async e => {
   $('bTeste').disabled = true;
   cred = { modo: 'teste', email, crp };
   try { const r = await api({ acao: 'teste_cadastro', nome, aceite: true });
-    if (r.ok) { store.set({ ...cred, nome: r.nome, restantes: r.restantes }); entrar(r.nome, r.restantes); if (r.restantes === 0) fim(true); } else { cred = null; $('mTeste').textContent = r.erro; } }
+    if (r.ok) { mem.set({ email, crp }); store.set({ ...cred, nome: r.nome, restantes: r.restantes }); entrar(r.nome, r.restantes); if (r.restantes === 0) fim(true); } else { cred = null; $('mTeste').textContent = r.erro; } }
   catch { cred = null; $('mTeste').textContent = 'Falha de conexão. Tente de novo.'; }
   $('bTeste').disabled = false;
 });

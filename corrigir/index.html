@@ -96,6 +96,10 @@ body.lock{overflow:hidden}
  .duo{gap:16px;margin:18px 0}.duo .card{margin:0}
  .trial{flex-direction:column;align-items:stretch;text-align:left}.trial .btn{justify-content:center}
 }
+.nota-fim{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:var(--ink);color:var(--bone);border-radius:18px;padding:18px 20px;margin:0 0 22px}
+.nota-fim b{display:block;font:800 17px var(--sans);color:var(--pop)}.nota-fim span{font-size:14px;color:rgba(247,241,222,.8)}
+.nota-fim .btn{background:var(--pop);color:var(--ink)}.nota-fim .btn:hover{background:#c9f08f}
+@media(max-width:600px){.nota-fim .btn{width:100%;justify-content:center}}
 .hide{display:none!important}
 .duo{display:grid;grid-template-columns:minmax(0,460px) minmax(0,460px);gap:22px;align-items:start}@media(max-width:900px){.duo{grid-template-columns:1fr}}
 .card.free{background:var(--ink);color:var(--bone);border-color:transparent}
@@ -180,6 +184,7 @@ body.lock{overflow:hidden}
     </div>
     <div class="card"><span class="label">Perfil</span><div id="chart"></div></div>
     <div class="card" id="cTexto"><div class="res-head"><span class="label">Texto para o laudo</span><button class="btn ghost no-print" id="bCopy">Copiar texto</button></div><div class="texto" id="texto"></div></div>
+    <div class="nota-fim no-print hide" id="fimNota"><div><b>Esta foi sua última correção grátis.</b><span>Imprima ou copie o resultado antes de sair. Para corrigir sem limite, conheça a WISC-IV Express.</span></div><button type="button" class="btn" id="fimAbrir">Ver a planilha e os preços</button></div>
   </div>
   <p class="note">Normas do WISC-IV aprovadas pelo CFP em 13/09/2025. Material de apoio: não substitui o manual oficial nem o julgamento clínico. As substituições de subtestes não são feitas automaticamente. Os dados do examinando não são armazenados.</p>
 </section>
@@ -284,7 +289,7 @@ $('fCor').addEventListener('submit', async e => {
   try {
     const r = await api({ paciente: $('pac').value.trim(), nascimento: $('nasc').value, aplicacao: $('apl').value, brutos });
     if (!r.ok) { $('mCor').textContent = r.erro; if (r.esgotado) { saldo(0); fim(true); } if (r.erro && r.erro.startsWith('Não encontramos')) { store.set(null); } }
-    else { mostrar(r); if (r.teste && saldo(r.restantes) === 0) setTimeout(() => fim(true), 900); }
+    else { mostrar(r); $('fimNota').classList.toggle('hide', !(r.teste && saldo(r.restantes) === 0)); }
   } catch { $('mCor').textContent = 'Falha de conexão. Tente de novo.'; }
   $('bCor').disabled = false;
 });
@@ -363,6 +368,7 @@ function vitrine(el){ el.innerHTML = PRODS.map(([n,d,p,old,co,img,tag]) => `<art
 vitrine($('prodsA')); vitrine($('prodsF'));
 function fim(on){ $('fim').classList.toggle('hide', !on); document.body.classList.toggle('lock', on); if (on) $('fim').scrollTop = 0; }
 $('fimX').onclick = () => fim(false);
+$('fimAbrir').onclick = () => fim(true);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('fim').classList.contains('hide')) fim(false); });
 function calcIdade(){
   const n = $('nasc').value, a = $('apl').value, el = $('idade');

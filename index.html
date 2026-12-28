@@ -220,6 +220,50 @@ document.addEventListener('visibilitychange',()=>document.hidden?pause():resume(
 </div></header>
 
 <style>
+.com{padding:8px 0 64px}
+.cbox{background:var(--ink);color:var(--bone);border-radius:28px;padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.cbox .label{color:var(--pop)}.cbox .label .ix{color:rgba(247,241,222,.55)}
+.cbox h2{font:800 clamp(30px,3.6vw,50px)/1.02 var(--sans);letter-spacing:-.035em;margin:20px 0 18px}
+.cbox h2 em{font:italic 500 1.04em var(--serif);color:var(--pop)}
+.cbox p{color:rgba(247,241,222,.82);font-size:16px;max-width:46ch;margin:0 0 12px}
+.cbox .chk{display:inline-flex;align-items:center;gap:10px;margin-top:10px;background:var(--pop);color:var(--ink);font:700 14px var(--sans);padding:10px 16px;border-radius:999px}
+.cbox h3{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(247,241,222,.6);margin-bottom:14px}
+.cbox ul{list-style:none;margin:0;padding:0}
+.cbox li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid rgba(247,241,222,.12);font-size:15px;line-height:1.5;color:rgba(247,241,222,.88)}
+.cbox li:first-child{border-top:0;padding-top:0}
+.cbox li i{font-style:normal;color:var(--pop);font-weight:700}
+.cbox li b{color:var(--bone)}
+.cbox .lk{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cbox .lk a{color:var(--bone);text-decoration:none;border:1px solid rgba(247,241,222,.28);border-radius:999px;padding:10px 16px;font:600 14px var(--sans)}
+.cbox .lk a:hover{background:rgba(247,241,222,.08)}
+.cbox .fine{grid-column:1/-1;max-width:none;font-size:12.5px;line-height:1.5;color:rgba(247,241,222,.55);border-top:1px solid rgba(247,241,222,.12);padding-top:16px;margin:0}
+@media(max-width:900px){.cbox{grid-template-columns:1fr}}
+</style>
+<section id="comunicado" class="com" aria-label="Comunicado sobre as normas do WISC-IV"><div class="c">
+ <div class="cbox">
+  <div>
+   <span class="label">Comunicado <span class="ix">· 28/12/2026</span></span>
+   <h2>A planilha do WISC-IV foi construída com as <em>novas tabelas</em>.</h2>
+   <p>A WISC-IV Express calcula os escores com as normas atualizadas do WISC-IV, aprovadas pelo CFP em 2025. São as tabelas vigentes que a própria editora indica para a correção manual enquanto a correção informatizada está suspensa.</p>
+   <p>Você digita os brutos e a idade, e a planilha faz as conversões e as somas. Assim, a correção manual fica mais rápida e com menos risco de erro de conta.</p>
+   <span class="chk">✓ Feita sobre as normas atualizadas</span>
+  </div>
+  <div>
+   <h3>O que diz a Editora Hogrefe</h3>
+   <ul>
+    <li><i>1</i><span>A correção informatizada do WISC-IV no <b>Q-Web segue suspensa</b>, para testes adicionais antes de liberar a nova versão.</span></li>
+    <li><i>2</i><span>A nova versão fica em <b>testes internos até o fim de dezembro</b>, ainda <b>sem data confirmada</b> para voltar.</span></li>
+    <li><i>3</i><span>As <b>aplicações podem continuar</b> normalmente.</span></li>
+    <li><i>4</i><span>A <b>correção deve ser manual</b>, com as tabelas vigentes do portal Normas Atualizadas.</span></li>
+    <li><i>5</i><span>Resultados emitidos pelo Q-Web entre <b>30/11 e 14/12/2026</b> devem ser desconsiderados e os protocolos corrigidos de novo. Quem corrigiu nesse período pode pedir novas licenças sem custo ao suporte da editora.</span></li>
+   </ul>
+   <div class="lk"><a href="https://comunica.hogrefe.com.br/comunicado/correcao-wisc-iv" target="_blank" rel="noopener">Ler o comunicado ↗</a><a href="https://normasatualizadas.hogrefe.com.br/" target="_blank" rel="noopener">Portal Normas Atualizadas ↗</a></div>
+  </div>
+  <p class="fine">Resumo do comunicado “Correção do WISC-IV” da Editora Hogrefe CETEPP, atualizado pela editora em 18/12/2026. Em caso de dúvida, vale o texto oficial. A NeuroAcervo não tem vínculo com a Editora Hogrefe. A planilha é material de apoio e não substitui o manual oficial do teste.</p>
+ </div>
+</div></section>
+
+<style>
 .ng{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,80px);align-items:start}
 .ng h2{font-size:clamp(38px,4.6vw,64px);margin:26px 0 28px}
 .ng p{color:var(--ink-mute);max-width:56ch;margin-bottom:16px;font-size:16.5px}.ng p b{color:var(--ink)}

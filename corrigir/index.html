@@ -166,8 +166,9 @@ body.lock{overflow:hidden}
       <form id="fTeste" novalidate>
         <label class="f"><span>Nome</span><input id="tNome" autocomplete="name" maxlength="120" required></label>
         <label class="f"><span>E-mail</span><input type="email" id="tEmail" autocomplete="email" required></label>
+        <label class="f"><span>Celular (WhatsApp)</span><input type="tel" id="tCel" inputmode="tel" autocomplete="tel-national" placeholder="(63) 99999-9999" maxlength="16" required></label>
         <label class="f"><span>CRP</span><input id="tCrp" class="crp" placeholder="06/123456" maxlength="10" required></label>
-        <label class="ck"><input type="checkbox" id="tAceite"><span>Autorizo o uso desses dados para liberar o teste e para receber contato da NeuroAcervo sobre a WISC-IV Express.</span></label>
+        <label class="ck"><input type="checkbox" id="tAceite"><span>Autorizo o uso desses dados para liberar o teste e para receber contato da NeuroAcervo, por e-mail ou WhatsApp, sobre a WISC-IV Express.</span></label>
         <button class="btn" id="bTeste">Liberar minhas 2 correções</button>
         <p class="msg" id="mTeste" role="alert"></p>
       </form>
@@ -287,6 +288,7 @@ function saldo(n){
   $('trialTxt').innerHTML = n > 0 ? `Teste grátis: <b>${n === 1 ? 'resta 1 correção' : 'restam ' + n + ' correções'}</b> de 2.` : 'Você usou as 2 correções grátis. Gostou? Corrija sem limite com a planilha.';
   return n;
 }
+$('tCel').addEventListener('input', e => { let d = e.target.value.replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'').slice(0,11); let v = d; if (d.length > 2) v = '(' + d.slice(0,2) + ') ' + d.slice(2); if (d.length > 6) v = '(' + d.slice(0,2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4); e.target.value = v; });
 document.querySelectorAll('input.crp').forEach(el => el.addEventListener('input', e => { let v = e.target.value.replace(/[^\d/]/g,''); if (!v.includes('/') && v.length > 2) v = v.slice(0,2) + '/' + v.slice(2); e.target.value = v.slice(0,9); }));
 const mem = { get(){ try { return JSON.parse(localStorage.getItem('wiscx_teste') || 'null'); } catch { return null; } }, set(v){ try { localStorage.setItem('wiscx_teste', JSON.stringify(v)); } catch {} } };
 function aba(t){ const c = t === 'C'; $('tabC').classList.toggle('on', c); $('tabT').classList.toggle('on', !c); $('tabC').setAttribute('aria-selected', c); $('tabT').setAttribute('aria-selected', !c); $('pC').classList.toggle('hide', !c); $('pT').classList.toggle('hide', c); }
@@ -308,14 +310,15 @@ $('fVolta').addEventListener('submit', async e => {
 });
 $('fTeste').addEventListener('submit', async e => {
   e.preventDefault(); $('mTeste').textContent = '';
-  const nome = $('tNome').value.trim(), email = $('tEmail').value.trim(), crp = $('tCrp').value.trim();
+  const nome = $('tNome').value.trim(), email = $('tEmail').value.trim(), crp = $('tCrp').value.trim(), celular = $('tCel').value.replace(/\D/g,'');
   if (nome.length < 3) { $('mTeste').textContent = 'Informe seu nome.'; return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('mTeste').textContent = 'Confira o e-mail.'; return; }
+  if (!/^[1-9]{2}9?\d{8}$/.test(celular)) { $('mTeste').textContent = 'Informe o celular com DDD (ex.: (63) 99999-9999).'; return; }
   if (!/^\d{1,2}\/\d{3,6}$/.test(crp)) { $('mTeste').textContent = 'Confira o CRP (ex.: 06/123456).'; return; }
   if (!$('tAceite').checked) { $('mTeste').textContent = 'Marque a autorização para liberar o teste.'; return; }
   $('bTeste').disabled = true;
   cred = { modo: 'teste', email, crp };
-  try { const r = await api({ acao: 'teste_cadastro', nome, aceite: true });
+  try { const r = await api({ acao: 'teste_cadastro', nome, celular, aceite: true });
     if (r.ok) { mem.set({ email, crp }); store.set({ ...cred, nome: r.nome, restantes: r.restantes }); entrar(r.nome, r.restantes); if (r.restantes === 0) fim(true); } else { cred = null; $('mTeste').textContent = r.erro; } }
   catch { cred = null; $('mTeste').textContent = 'Falha de conexão. Tente de novo.'; }
   $('bTeste').disabled = false;

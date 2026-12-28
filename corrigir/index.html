@@ -68,18 +68,34 @@ svg text{font-family:var(--sans)}
 .prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
 .prod{background:var(--bone);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .prod img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block}
-.prod .pb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.prod .pb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
 .prod h4{font:800 17px/1.15 var(--sans);letter-spacing:-.01em}.prod p{font-size:13.5px;color:var(--mute);line-height:1.45;flex:1}
 .prod .pp{display:flex;justify-content:space-between;align-items:center;gap:10px}.prod .pp b{font:800 18px var(--sans)}
 .prod .pp s{display:block;font:400 12px var(--body);color:var(--faint);white-space:nowrap}
 .prod a.go{white-space:nowrap;flex:none;font:700 14px var(--sans);color:#fff;background:var(--g);text-decoration:none;border-radius:999px;padding:10px 14px;min-height:40px;display:inline-flex;align-items:center}
 .prod a.go:hover{background:var(--gd)}
-@media(max-width:560px){.prod{flex-direction:row}.prod img{width:112px;flex:none;align-self:stretch;aspect-ratio:auto;height:auto;object-fit:cover;object-position:12% 50%}.prod .pb{padding:12px 14px}.prod p{font-size:13px}}
+@media(max-width:560px){.prod{flex-direction:row}.prod .pp{flex-wrap:wrap}.prod img{width:104px;flex:none;align-self:stretch;aspect-ratio:auto;height:auto;object-fit:cover;object-position:12% 50%}.prod .pb{padding:12px 14px}.prod p{font-size:13px}}
 .prod .tag{align-self:flex-start;font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;background:var(--pop);color:var(--gd);padding:3px 8px;border-radius:999px}
 .fim .x{background:transparent;border:1px solid rgba(21,20,15,.22);border-radius:999px;padding:8px 14px;font:600 13px var(--sans);cursor:pointer;color:var(--ink)}
 .fim .fine{font-size:12.5px;color:var(--faint);margin-top:26px}
 body.lock{overflow:hidden}
 @media print{.fim,#vitrine{display:none!important}}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}.two>div{min-width:0}.smt{display:none}
+@media(max-width:600px){
+ h1{margin-top:26px}
+ table{font-size:13px}th,td{padding:8px 5px}th{font-size:10px;letter-spacing:.06em}td.n{font-size:13px}
+ #tSub td:first-child span{display:none}
+ .lgt{display:none}.smt{display:inline}
+ #tSub td:nth-child(4){font-size:12.5px}
+ #tInd th:nth-child(2),#tInd td:nth-child(2){display:none}
+ .res-head .row{width:100%}.res-head .row .btn{width:100%;justify-content:center}
+ #cTexto .res-head{align-items:center}
+ .sub{gap:8px}.sub input{width:76px}
+ .card{padding:16px}
+ input{font-size:16px}
+ .duo{gap:16px;margin:18px 0}.duo .card{margin:0}
+ .trial{flex-direction:column;align-items:stretch;text-align:left}.trial .btn{justify-content:center}
+}
 .hide{display:none!important}
 .duo{display:grid;grid-template-columns:minmax(0,460px) minmax(0,460px);gap:22px;align-items:start}@media(max-width:900px){.duo{grid-template-columns:1fr}}
 .card.free{background:var(--ink);color:var(--bone);border-color:transparent}
@@ -155,9 +171,9 @@ body.lock{overflow:hidden}
       <div class="res-head"><div><span class="label">Resultado</span><div class="meta" id="rMeta"></div></div>
       <div class="row no-print"><button class="btn ghost" id="bPrint">Imprimir / PDF</button></div></div>
       <div class="two" style="margin-top:16px">
-        <div><table id="tSub"><thead><tr><th>Subteste</th><th class="n">Bruto</th><th class="n">Ponderado</th><th>Classificação</th></tr></thead><tbody></tbody></table></div>
+        <div class="tw"><table id="tSub"><thead><tr><th>Subteste</th><th class="n">Bruto</th><th class="n"><span class="lgt">Ponderado</span><span class="smt">Pond.</span></th><th><span class="lgt">Classificação</span><span class="smt">Classif.</span></th></tr></thead><tbody></tbody></table></div>
         <div>
-          <table id="tInd"><thead><tr><th>Escala</th><th class="n">Soma</th><th class="n">Composto</th><th class="n">Percentil</th><th class="n">IC 95%</th></tr></thead><tbody></tbody></table>
+          <div class="tw"><table id="tInd"><thead><tr><th>Escala</th><th class="n">Soma</th><th class="n"><span class="lgt">Composto</span><span class="smt">Comp.</span></th><th class="n"><span class="lgt">Percentil</span><span class="smt">Perc.</span></th><th class="n">IC 95%</th></tr></thead><tbody></tbody></table></div>
           <div id="interp" style="margin-top:14px;display:grid;gap:8px"></div>
         </div>
       </div>
@@ -286,11 +302,40 @@ function mostrar(r){
   if (r.cpi) h += `<div class="meta">CPI: <b>${v(r.cpi.escore)}</b> · percentil ${v(r.cpi.percentil)} · IC 95% ${v(r.cpi.ic95)} · ${esc(r.cpi.classificacao)}</div>` + p(r.cpi.interpretavel, 'CPI interpretável', 'CPI não interpretável');
   if (r.subtestes.some(x => x.acima)) h = `<div class="meta" style="color:var(--err)">Pontos brutos acima do máximo do subteste foram considerados no máximo (ponderado 19).</div>` + h;
   $('interp').innerHTML = h;
-  grafico(r);
+  $('res').classList.remove('hide'); grafico(r);
   $('texto').textContent = r.texto || 'O texto aparece quando os 10 subtestes principais estiverem preenchidos.';
   $('res').classList.remove('hide'); $('res').scrollIntoView({ behavior:'smooth' });
 }
+function painelSub(sub, W, H){
+  const L = 30, B = 28, T = 18, R = 6, n = sub.length, w1 = (W - L - R) / Math.max(n,1);
+  const y1 = pp => T + (H - T - B) * (1 - (pp - 1) / 18);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Perfil dos pontos ponderados" style="display:block;margin-bottom:14px"><text x="${L}" y="11" font-size="11" font-weight="700" fill="#5a5448">Ponderados</text>`;
+  s += `<rect x="${L}" y="${y1(13)}" width="${W-L-R}" height="${y1(7)-y1(13)}" fill="#dafeaa" opacity=".55"/>`;
+  [1,4,7,10,13,16,19].forEach(t => s += `<text x="${L-6}" y="${y1(t)+4}" font-size="10" fill="#8b8676" text-anchor="end">${t}</text><line x1="${L}" x2="${W-R}" y1="${y1(t)}" y2="${y1(t)}" stroke="rgba(21,20,15,.08)"/>`);
+  const pts = sub.map((x,i) => [L + w1*(i+.5), y1(x.ponderado)]);
+  s += `<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#2f6b31" stroke-width="2"/>`;
+  pts.forEach((p,i) => s += `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#2f6b31"/><text x="${p[0]}" y="${p[1]-8}" font-size="10" font-weight="700" text-anchor="middle">${sub[i].ponderado}</text><text x="${p[0]}" y="${H-B+16}" font-size="${w1 < 26 ? 8.5 : 10}" fill="#5a5448" text-anchor="middle">${sub[i].sigla}</text>`);
+  return s + '</svg>';
+}
+function painelInd(ind, W, H){
+  const L = 30, B = 28, T = 18, R = 6, w2 = (W - L - R) / Math.max(ind.length,1);
+  const y2 = q => T + (H - T - B) * (1 - (q - 40) / 120);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Índices compostos" style="display:block"><text x="${L}" y="11" font-size="11" font-weight="700" fill="#5a5448">Índices</text>`;
+  s += `<rect x="${L}" y="${y2(115)}" width="${W-L-R}" height="${y2(85)-y2(115)}" fill="#dafeaa" opacity=".55"/>`;
+  [55,70,85,100,115,130,145].forEach(t => s += `<text x="${L-6}" y="${y2(t)+4}" font-size="10" fill="#8b8676" text-anchor="end">${t}</text><line x1="${L}" x2="${W-R}" y1="${y2(t)}" y2="${y2(t)}" stroke="rgba(21,20,15,.08)"/>`);
+  ind.forEach(([k,q],i) => { const x = L + w2*i + w2*.2, y = y2(Math.max(40,q)); s += `<rect x="${x}" y="${y}" width="${w2*.6}" height="${H-B-y}" rx="4" fill="${k==='QIT'?'#15140f':'#2f6b31'}"/><text x="${x+w2*.3}" y="${y-6}" font-size="11" font-weight="700" text-anchor="middle">${q}</text><text x="${x+w2*.3}" y="${H-B+16}" font-size="10" fill="#5a5448" text-anchor="middle">${k}</text>`; });
+  return s + '</svg>';
+}
+let ultimo = null;
+window.addEventListener('resize', () => { if (ultimo && !$('res').classList.contains('hide')) grafico(ultimo); });
 function grafico(r){
+  ultimo = r;
+  const cw = $('chart').clientWidth || 900;
+  if (cw < 600) {
+    const indM = IND.map(([k]) => [k, r.indices[k]?.escore]).filter(x => typeof x[1] === 'number');
+    $('chart').innerHTML = painelSub(r.subtestes, Math.round(cw), 220) + (indM.length ? painelInd(indM, Math.round(cw), 210) : '');
+    return;
+  }
   const sub = r.subtestes, W = 900, H = 260, L = 40, B = 40, T = 16;
   const ind = IND.map(([k]) => [k, r.indices[k]?.escore]).filter(x => typeof x[1] === 'number');
   const n = sub.length, w1 = (W*0.62 - L) / Math.max(n,1), x0 = W*0.66, w2 = (W - x0 - 10) / Math.max(ind.length,1);

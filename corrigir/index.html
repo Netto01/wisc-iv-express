@@ -421,6 +421,7 @@ const PRODS = [
   ['RAVLT Express','Aprendizagem Auditivo-Verbal de Rey, 6 a 79 anos: 14 medidas com percentil e curva de aprendizagem.','R$ 47,00','','https://pay.cakto.com.br/ohkdsef_1521005','capa-ravlt.jpg',''],
   ['ETDAH-CRI Express','TDAH em crianças e adolescentes, 6 a 15 anos: HI, Déficit de Atenção e escore geral.','R$ 47,00','','https://pay.cakto.com.br/pfnwwk6_1521225','capa-etdah-cri.jpg',''],
   ['ETDAH-PAIS Express','Versão para pais, 2 a 17 anos, com normas por sexo e escore geral.','R$ 47,00','','https://pay.cakto.com.br/35vjayd_1521331','capa-etdah-pais.jpg',''],
+  ['BFP Express','Bateria Fatorial de Personalidade: 5 fatores e 17 facetas com percentil, escore Z e texto para o laudo.','R$ 67,00','','https://pay.cakto.com.br/37gvs5n','capa-bfp.jpg','Novo'],
 ];
 function vitrine(el){ el.innerHTML = PRODS.map(([n,d,p,old,co,img,tag]) => `<article class="prod"><img src="../media/${img}" alt="Capa: ${esc(n)}" loading="lazy" width="640" height="640"><div class="pb">${tag ? `<span class="tag">${tag}</span>` : ''}<h4>${esc(n)}</h4><p>${esc(d)}</p><div class="pp"><div>${old ? `<s>${old}</s>` : ''}<b>${p}</b></div><a class="go" href="${co}" target="_blank" rel="noopener">Comprar ↗</a></div></div></article>`).join(''); }
 vitrine($('prodsA')); vitrine($('prodsF'));

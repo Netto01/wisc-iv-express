@@ -49,7 +49,7 @@ ou escreva para <a class="inline" href="mailto:netoarlindo389@gmail.com">netoarl
 (async()=>{const show=id=>document.getElementById(id).hidden=false;
 try{const m=(location.hash+'&'+location.search).match(/[#?&]k=([A-Za-z0-9_-]+)/);if(!m)throw 0;
 const b=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'=='.slice(0,(4-s.length%4)%4)),c=>c.charCodeAt(0));
-const raw=b('KgTKeCpLbA6C2HsKCSrILSY6fChWrstcbFHSmMoIyXxo1BLmfAZb2hZ8bfTYJ4HAETIBCdnORaQ9QyGuBmsaIHgqfPO7WbXAKnKTgwOU6FXIzVhfsljuguOKYG4JWuUpiA/3T3x3uqAq7ln7MTQ2unq1ra9HcUBqVI0uZzypwywJzYixFhvn3XjxOqcefsfV6+C/7T2s811iWFR5lZzhr8bhRcWW4jNG9j+Mbp+B+HDne4d+R12GK3sHXmlmf6H6Gfw6/t/WArQaqfgsvfvuIPYSIyN6xOFagS8JZoz0aOQ1qBjJw426ZK6b9uA=');const key=await crypto.subtle.importKey('raw',b(m[1]),'AES-GCM',false,['decrypt']);
+const raw=b('hAoIQ+WfRJmruWREN0tdIwnK+5a4i4nm2CN9bN+CfjCBt0qUS+33EQS0yXmUAQdhNewfl0QIVDj4QlCDIDTq4k15Kc8phBpOmP0XNgdKCLLHTpJRIbyD1IagxnVzWPxWvbVdDZ2nhiMW5qfFH2RnQOB4WI0doAaQRDpWxU3loha9nAI5MORNaKIPrxPzyTkMu+ITDCo+DV67wpQFDqNwlNVpJcs27raiUfnt7LcG0CYd8OuE0XHn6v3+sXjE8k/ZeVmbMZ54/Jg1t7m0K4qoExV8E11icJdo5+BdFp+QjrSZMFQjfTjQlIFsYvI=');const key=await crypto.subtle.importKey('raw',b(m[1]),'AES-GCM',false,['decrypt']);
 const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12))));
 document.querySelectorAll('[data-x]').forEach(a=>a.href='https://drive.google.com/uc?export=download&id='+d[a.dataset.x]);
 document.querySelectorAll('[data-g]').forEach(a=>a.href='https://docs.google.com/spreadsheets/d/'+d[a.dataset.g]+'/copy');

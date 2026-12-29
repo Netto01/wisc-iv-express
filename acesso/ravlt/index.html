@@ -47,7 +47,7 @@ ou escreva para <a class="inline" href="mailto:netoarlindo389@gmail.com">netoarl
 (async()=>{const show=id=>document.getElementById(id).hidden=false;
 try{const m=(location.hash+'&'+location.search).match(/[#?&]k=([A-Za-z0-9_-]+)/);if(!m)throw 0;
 const b=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'=='.slice(0,(4-s.length%4)%4)),c=>c.charCodeAt(0));
-const raw=b('fgkUpnn0tsA4+6fw8USN8JucP3T/gds7P04TedOeSr5A1uZILOA14GpwIDJy5JjdrM0BhRmhOgshkHA8BqhRoSXKwA5tqhWgsAXMMMdsUPEOCx0/X3YadFi9i49lY/eF2w4DYRtMir3KJAeuVhB5pJViKklLV4143+P2Cysw61P8dv+t1lxF');const key=await crypto.subtle.importKey('raw',b(m[1]),'AES-GCM',false,['decrypt']);
+const raw=b('O4pfWbm3Wi4na0o6uyUR2Zz8oetDiHFEGD23g74ceVmfe7yp2tUooMs3SF5Xtc7MyLWtuw0Sqd9PuuEhFUWUiOsJnqklBx2nSob44DnJYwf5z3VmaTQK8iQXztRo27Y8im77iq64ifhzZXngAmd5vS1GuXyIWJvsOsFu9q3yripRFjJ0v5ck');const key=await crypto.subtle.importKey('raw',b(m[1]),'AES-GCM',false,['decrypt']);
 const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12))));
 document.querySelectorAll('[data-x]').forEach(a=>a.href='https://drive.google.com/uc?export=download&id='+d[a.dataset.x]);
 document.querySelectorAll('[data-g]').forEach(a=>a.href='https://docs.google.com/spreadsheets/d/'+d[a.dataset.g]+'/copy');

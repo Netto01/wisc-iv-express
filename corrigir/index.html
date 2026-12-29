@@ -3,8 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Correção online · WISC-IV Express</title>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<title>Correção do WISC-IV online grátis · Normas CFP 2025 | WISC-IV Express</title>
+<meta name="description" content="Corrija o WISC-IV online com as normas aprovadas pelo CFP em 2025: pontos ponderados, ICV, IOP, IMO, IVP, QI Total, GAI, CPI, gráfico do perfil e texto para o laudo. Faça 2 correções grátis.">
+<link rel="canonical" href="https://netto01.github.io/wisc-iv-express/corrigir/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://netto01.github.io/wisc-iv-express/corrigir/">
+<meta property="og:title" content="Correção do WISC-IV online · Normas CFP 2025">
+<meta property="og:description" content="Do ponto bruto ao QI Total, GAI, CPI e texto para o laudo. Faça 2 correções grátis.">
+<meta property="og:image" content="https://netto01.github.io/wisc-iv-express/thumb.jpg">
+<meta property="og:locale" content="pt_BR">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Correção online do WISC-IV · WISC-IV Express","url":"https://netto01.github.io/wisc-iv-express/corrigir/","applicationCategory":"HealthApplication","operatingSystem":"Navegador (computador e celular)","inLanguage":"pt-BR","description":"Correção online do WISC-IV com as normas brasileiras aprovadas pelo CFP em 13/09/2025: pontos ponderados, índices fatoriais, QI Total, GAI, CPI, gráfico do perfil e texto para o laudo.","offers":[{"@type":"Offer","name":"Teste grátis (2 correções)","price":"0","priceCurrency":"BRL"},{"@type":"Offer","name":"WISC-IV Express (planilha + correção online)","price":"197.90","priceCurrency":"BRL","url":"https://pay.cakto.com.br/3f7czkh_1408412"}],"publisher":{"@type":"Organization","name":"NeuroAcervo"}},{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Como corrigir o WISC-IV online?","acceptedAnswer":{"@type":"Answer","text":"Informe a data de nascimento, a data de aplicação e os pontos brutos dos subtestes. A correção calcula a idade, converte os brutos em pontos ponderados e mostra os índices, o QI Total, o GAI, o CPI, o gráfico do perfil e um texto para o laudo."}},
+{"@type":"Question","name":"A correção usa as normas novas do WISC-IV?","acceptedAnswer":{"@type":"Answer","text":"Sim. A correção usa as normas do WISC-IV aprovadas pelo Conselho Federal de Psicologia em 13/09/2025."}},
+{"@type":"Question","name":"Posso testar a correção do WISC-IV de graça?","acceptedAnswer":{"@type":"Answer","text":"Sim. Psicólogos podem fazer 2 correções completas grátis informando nome, e-mail, celular e CRP."}},
+{"@type":"Question","name":"Os dados do examinando ficam salvos?","acceptedAnswer":{"@type":"Answer","text":"Não. Os dados do examinando não são armazenados: o resultado aparece na tela para imprimir, salvar em PDF ou copiar."}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
@@ -187,6 +200,14 @@ tr.tot th,tr.tot td{border-bottom:0}tr.tot th{font-weight:800}
 .prod .pp{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .prod .pp b{font:800 18px var(--sans);letter-spacing:-.02em;white-space:nowrap}.prod .pp s{display:block;font-size:13px;line-height:1.2;color:var(--faint);white-space:nowrap}
 
+/* Sobre a correção (texto para quem chega pelo Google) */
+.sobre{border-top:1px solid var(--line2);padding:40px 0 56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(32px,5vw,80px)}
+.sobre h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin-bottom:12px}
+.sobre p,.sobre li{color:var(--mute);font-size:15.5px}.sobre p+p,.sobre ul+p{margin-top:10px}.sobre ul{margin:10px 0 0 18px}
+.sobre details{margin:0;border-bottom:1px solid var(--line)}.sobre summary{color:var(--ink);font:700 16px var(--sans);padding:14px 0;width:auto}.sobre details p{padding:0 0 14px}
+@media screen and (max-width:980px){.sobre{grid-template-columns:minmax(0,1fr)}}
+@media print{.sobre{display:none}}
+
 /* Teste esgotado, tela inteira */
 .fim{position:fixed;inset:0;z-index:100;background:var(--paper);overflow:auto;-webkit-overflow-scrolling:touch}
 .fim .top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:68px;border-bottom:1px solid var(--line)}
@@ -317,6 +338,24 @@ tr.tot th,tr.tot td{border-bottom:0}tr.tot th{font-weight:800}
    <table id="tEx"><thead></thead><tbody></tbody></table>
   </div></figure>
  </div>
+
+ <section class="sobre" aria-labelledby="sobreT">
+  <div>
+   <h2 id="sobreT">Correção do WISC-IV <em>online</em></h2>
+   <p>Corrija o WISC-IV (Escala Wechsler de Inteligência para Crianças, 4ª edição) direto no navegador, no computador ou no celular, com as normas brasileiras aprovadas pelo CFP em 13/09/2025. Vale para crianças e adolescentes de 6 anos a 16 anos e 11 meses.</p>
+   <p>Você digita as datas e os pontos brutos e recebe:</p>
+   <ul><li>Pontos ponderados dos subtestes principais e suplementares</li><li>Índices ICV, IOP, IMO e IVP, com percentil e intervalo de confiança</li><li>QI Total, GAI e CPI, com a análise de discrepância entre índices</li><li>Gráfico do perfil e texto pronto para o laudo, para imprimir ou salvar em PDF</li></ul>
+   <p>Para corrigir sem limite, também em Excel e Google Planilhas, conheça a <a href="../" style="color:var(--g)">planilha WISC-IV Express</a>.</p>
+  </div>
+  <div>
+   <h2>Perguntas frequentes</h2>
+   <details><summary>Como corrigir o WISC-IV online?</summary><p>Informe a data de nascimento, a data de aplicação e os pontos brutos. A correção calcula a idade, converte os brutos em ponderados e mostra índices, QI Total, GAI, CPI, gráfico e texto para o laudo.</p></details>
+   <details><summary>A correção usa as normas novas do WISC-IV?</summary><p>Sim, as normas aprovadas pelo Conselho Federal de Psicologia em 13/09/2025.</p></details>
+   <details><summary>Posso testar de graça?</summary><p>Sim. Psicólogos fazem 2 correções completas grátis com nome, e-mail, celular e CRP, na aba "Teste grátis".</p></details>
+   <details><summary>Os dados do examinando ficam salvos?</summary><p>Não. O resultado aparece na tela para imprimir, salvar em PDF ou copiar, e nada do examinando é armazenado.</p></details>
+   <details><summary>Substitui o manual?</summary><p>Não. É material de apoio: não substitui o manual oficial nem o julgamento clínico, e as substituições de subtestes não são feitas automaticamente.</p></details>
+  </div>
+ </section>
 </section>
 
 <section id="app" class="hide">

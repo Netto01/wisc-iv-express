@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WISC-IV Express · Planilha de correção do WISC-IV (normas CFP 2025)</title>
+<meta name="robots" content="noindex,follow">
+<meta name="description" content="Planilha em Excel e Google Planilhas para correção do WISC-IV, com GAI, CPI, discrepâncias e texto para o laudo, construída sobre as normas atualizadas aprovadas pelo CFP em 13/09/2025. R$ 237,00 ou 12x de R$ 24,51.">
+<meta property="og:title" content="WISC-IV Express · Planilha de correção com as normas novas">
+<meta property="og:description" content="Do bruto ao perfil em minutos, com as normas do WISC-IV aprovadas pelo CFP em 2025. Por NeuroAcervo.">
+<meta property="og:image" content="https://netto01.github.io/wisc-iv-express/thumb.jpg">
+<meta property="og:url" content="https://netto01.github.io/wisc-iv-express/hotmart/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: editorial, de colega para colega, sem exagero. IDEA: um caderno técnico impresso em papel granulado (Open Design).
+   PICTURE: colagem com sol coral, a planilha como prancha e anotações de régua. COLOUR: papel, tinta, coral; mostarda em um ponto.
+   TYPE: Inter Tight 800 + Playfair itálico; rótulos em caixa alta com fio coral. LAYOUT: seções abertas por régua com numeral romano. */
+:root{color-scheme:light;--paper:#efe7d2;--paper-dark:#ddd2b6;--bone:#f7f1de;--ink:#15140f;--ink-soft:#2a2620;--ink-mute:#5a5448;--ink-faint:#8b8676;--coral:#2f6b31;--coral-d:#24552a;--mustard:#dafeaa;--pop:#dafeaa;--g2:#488b49;--line:rgba(21,20,15,.16);--line-soft:rgba(21,20,15,.08);--shadow:0 30px 60px -30px rgba(21,20,15,.18);
+--serif:"Playfair Display","Times New Roman",serif;--sans:"Inter Tight","Inter",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",Menlo,monospace}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;background-image:radial-gradient(circle at 12% 18%,rgba(106,92,56,.07) 0,transparent 28%),radial-gradient(circle at 88% 72%,rgba(106,92,56,.06) 0,transparent 32%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.18  0 0 0 0 0.16  0 0 0 0 0.12  0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");background-size:auto,auto,240px 240px;mix-blend-mode:multiply;opacity:.92}
+.c{max-width:1280px;margin:0 auto;padding:0 clamp(18px,5vw,64px)}
+.label{font:600 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--coral);display:inline-flex;align-items:center;gap:12px}.label:before{content:"";width:18px;height:1px;background:currentColor}.label .ix{color:var(--ink-faint);font-weight:500}
+.display{font-family:var(--sans);font-weight:800;letter-spacing:-.028em;line-height:1;text-wrap:balance}.display em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.018em}.dot{color:var(--coral)}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:14px 22px;border-radius:999px;font:500 15px var(--sans);text-decoration:none;border:1px solid transparent;transition:transform .18s,background .18s;white-space:nowrap}
+.btn-primary{background:var(--coral);color:#fff;box-shadow:0 14px 26px -16px var(--coral)}.btn-primary:hover{transform:translateY(-1px);background:var(--coral-d)}
+.btn-ghost{color:var(--ink);border-color:rgba(21,20,15,.2)}.btn-ghost:hover{background:rgba(21,20,15,.04)}
+.btn:focus-visible,summary:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+.sec-rule{border-top:1px solid var(--line);padding-top:16px;margin-bottom:44px;display:flex;justify-content:space-between;gap:16px;font:500 10.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint)}.sec-rule .roman{font:italic 500 15px var(--serif);letter-spacing:.04em;text-transform:none;color:var(--coral)}
+section{padding:clamp(70px,9vw,120px) 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1870550787531976');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'WISC-IV Express',content_ids:['wisc-iv-express'],content_type:'product',value:237.00,currency:'BRL'});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1870550787531976&ev=PageView&noscript=1"/></noscript>
+<!-- /Meta Pixel -->
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 1344 1728"><path fill="currentColor" d="M713 1704C707 1702 696 1697 685 1690C682 1688 678 1685 674 1683C671 1681 665 1678 662 1675C658 1672 653 1670 651 1668C649 1668 644 1664 640 1662C635 1659 627 1654 622 1650C616 1647 608 1642 602 1638C598 1635 591 1631 588 1629C570 1619 563 1614 558 1612C553 1608 530 1593 515 1584C486 1567 479 1563 478 1562C477 1561 474 1559 470 1557C467 1555 461 1552 458 1549C454 1546 449 1544 447 1542C445 1542 440 1538 436 1536C431 1533 423 1528 418 1524C412 1521 403 1516 398 1512C394 1509 387 1505 384 1503C367 1493 359 1488 354 1486C348 1481 335 1473 318 1462C309 1458 296 1450 289 1445C282 1440 271 1434 265 1430C260 1427 253 1423 251 1421C248 1420 245 1418 243 1416C241 1416 236 1412 232 1410C227 1407 219 1402 214 1398C208 1395 199 1390 194 1386C190 1383 183 1379 180 1377C162 1367 155 1362 150 1360C144 1355 122 1342 111 1335C102 1330 85 1319 74 1312C71 1310 65 1306 62 1305C51 1299 40 1290 35 1284C33 1281 30 1275 28 1271L24 1264L24 666C24 123 24 69 26 64C30 49 40 37 54 30C59 28 65 26 68 25C75 23 87 24 94 27C100 30 117 39 129 47C134 50 139 54 141 54C143 55 150 60 156 64C162 68 170 73 173 74C184 82 228 110 240 117C247 121 257 128 264 132C270 136 281 143 288 147C294 151 301 156 304 157C306 158 313 163 320 167C326 171 332 175 334 176C345 183 363 194 372 200C378 204 386 209 390 212C395 214 400 218 402 219C404 220 408 223 412 225C415 227 422 231 428 235C453 251 462 257 466 259C468 260 475 265 481 269C507 285 511 288 518 290C527 294 533 294 544 289C553 285 559 279 562 272L564 266L565 168L566 68L568 61C572 51 574 47 583 38C589 33 592 31 599 28C607 25 608 24 619 25C632 25 638 26 648 33C651 35 657 39 661 41C672 48 687 57 698 64C703 68 709 72 711 72C713 73 720 78 726 82C732 86 740 91 743 92C763 105 799 128 805 132C809 134 816 139 820 142C831 148 842 155 858 165C864 169 871 174 873 174C875 175 882 180 888 184C894 188 902 193 904 194C910 198 929 210 940 216C944 219 951 224 956 226C960 229 966 233 970 236C985 245 1000 255 1008 259C1013 262 1018 266 1020 267C1022 268 1027 272 1031 274C1035 276 1044 282 1050 286C1057 290 1066 296 1071 299C1076 302 1088 310 1096 315C1105 321 1114 326 1117 328C1133 338 1139 342 1150 349C1156 353 1165 358 1170 361C1175 364 1180 367 1182 369C1183 370 1189 374 1195 377C1207 384 1219 392 1233 401C1238 404 1249 411 1257 416C1265 421 1274 427 1276 428C1279 430 1284 433 1288 435C1303 445 1310 453 1316 466L1320 474L1320 1069L1320 1664L1316 1672C1306 1695 1285 1707 1260 1704C1252 1704 1242 1699 1225 1689C1218 1684 1207 1678 1201 1674C1196 1670 1187 1665 1182 1662C1177 1659 1169 1654 1165 1652C1160 1649 1153 1644 1148 1641C1143 1638 1137 1634 1134 1633C1126 1628 1114 1620 1103 1613C1098 1610 1089 1605 1084 1602C1079 1598 1069 1592 1063 1588C1056 1584 1046 1578 1041 1575C1035 1572 1028 1567 1025 1565C1022 1563 1017 1560 1014 1558C1010 1556 1006 1553 1003 1552C1000 1550 996 1547 992 1545C989 1543 983 1540 980 1537C976 1534 971 1532 969 1530C967 1530 962 1526 958 1524C953 1521 945 1516 940 1512C934 1509 926 1504 920 1500C916 1497 909 1493 906 1491C888 1481 881 1476 876 1474C870 1470 850 1457 840 1451C828 1444 820 1441 813 1441C805 1442 794 1448 788 1454C779 1463 780 1454 779 1564L778 1660L776 1668C766 1695 742 1709 713 1704Z"/></symbol></svg>
+
+<style>
+.topbar{border-bottom:1px solid var(--line);padding:10px 0;font:500 10.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint)}
+.topbar .c{display:flex;justify-content:space-between;gap:20px}.topbar b{color:var(--ink);font-weight:600}.topbar .co{color:var(--coral)}
+.pulse{width:6px;height:6px;border-radius:50%;background:var(--coral);display:inline-block;margin-right:8px;vertical-align:1px;animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}
+.nav{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line-soft)}
+.nav .c{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:16px;padding-bottom:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;font:700 18px var(--sans);letter-spacing:-.01em;color:var(--ink);text-decoration:none}.brand svg{width:26px;height:34px}
+.brand-meta{font:500 10px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);border-left:1px solid var(--line);padding-left:14px;margin-left:6px}.brand-meta b{display:block;color:var(--ink);font-weight:600}
+.nav ul{display:flex;gap:34px;list-style:none}.nav ul a{font:500 14px var(--sans);color:var(--ink);text-decoration:none}.nav ul a:hover{color:var(--coral)}
+.nav .btn{min-height:40px;padding:9px 16px;font-size:13px;background:var(--ink);color:var(--paper)}
+@media(max-width:1180px){.brand-meta{display:none}}@media(max-width:1020px){.nav ul,.topbar .mid{display:none}}.nav ul a{white-space:nowrap}
+@media(max-width:520px){.topbar .r{display:none}}
+@media(max-width:1320px){.brand-meta{display:none}}
+</style>
+
+<nav class="nav"><div class="c">
+ <a class="brand" href="#topo"><svg><use href="#logo"/></svg>NeuroAcervo<span class="brand-meta"><b>WISC-IV Express</b>Excel · Google Planilhas</span></a>
+ <ul><li><a href="#normas">Normas</a></li><li><a href="#como">Como funciona</a></li><li><a href="#oferta">Oferta</a></li><li><a href="../corrigir/">Correção online</a></li><li><a class="novo" href="#outras">Outras planilhas</a></li><li><a href="#afiliados">Afiliados</a></li><li><a href="#faq">Dúvidas</a></li></ul>
+ <a class="btn buy" href="#oferta">Comprar · R$ 237,00</a>
+</div></nav>
+<style>
+.vit{background:var(--paper);padding:clamp(18px,2.4vw,30px) 0 clamp(26px,3vw,40px);border-bottom:1px solid var(--line-soft)}
+.vit .c{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:stretch}
+.vs{position:relative;border-radius:28px;overflow:hidden;background:var(--ink);min-height:540px;touch-action:pan-y;isolation:isolate}
+.vsl{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);align-items:center;gap:clamp(16px,3vw,40px);padding:clamp(28px,3.4vw,48px) clamp(30px,4.2vw,64px) 84px;color:var(--bone);background:var(--ink);opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1),visibility 0s .7s}
+.vsl.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.vsl:before{content:"";position:absolute;right:-140px;top:-180px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(218,254,170,.12),transparent 62%);z-index:-1}
+.vsl .k{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font:700 11.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--pop)}
+.vsl h2{font:800 clamp(32px,3.4vw,50px)/1 var(--sans);letter-spacing:-.04em;margin:14px 0 12px;text-wrap:balance}
+.vsl h2 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--pop)}
+.vsl p{font-size:17px;line-height:1.5;color:rgba(247,241,222,.75);max-width:54ch;margin:0}
+.vsl .tg{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.vsl .tg span{font:600 12.5px var(--sans);padding:7px 12px;border-radius:999px;border:1px solid rgba(247,241,222,.22);color:var(--bone)}
+.vsl .bt{display:flex;align-items:center;flex-wrap:wrap;gap:14px 22px;margin-top:22px}@media(max-width:1320px){.vsl .ln{display:none}}
+.vsl .pr{line-height:1.05}.vsl .pr b{display:block;font:800 clamp(30px,3vw,40px) var(--sans);letter-spacing:-.035em}.vsl .pr s{font-size:14px;opacity:.55;margin-right:6px}.vsl .pr span{display:block;font-size:14px;opacity:.72;margin-top:5px}
+.vsl .go{font:700 16px var(--sans);text-decoration:none;border-radius:999px;padding:16px 26px;background:var(--pop);color:var(--ink);white-space:nowrap;transition:transform .15s}.vsl .go:hover{transform:translateY(-2px)}
+.vsl .ln{font:600 14px var(--sans);color:inherit;opacity:.75;text-underline-offset:4px}
+.vsl figure{margin:0;display:grid;place-items:center;position:relative}
+.vsl figure img{width:min(100%,330px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:22px;box-shadow:0 40px 60px -26px rgba(0,0,0,.7);transform:rotate(-4deg)}
+.vsl.w{background:var(--pop);color:var(--ink)}.vsl.w:before{background:radial-gradient(circle,rgba(47,107,49,.2),transparent 62%)}
+.vsl.w .k{color:var(--coral)}.vsl.w h2 em{color:var(--coral)}.vsl.w p{color:var(--ink-soft)}.vsl.w .tg span{border-color:rgba(21,20,15,.2);color:var(--ink)}
+.vsl.w .go{background:var(--ink);color:var(--pop)}.vsl.w figure img{width:min(100%,330px)}
+.vsl.w figure:after{content:"Mais vendida";position:absolute;top:6%;left:6%;transform:rotate(-8deg);background:var(--ink);color:var(--pop);font:800 15px/1 var(--sans);padding:14px 16px;border-radius:999px;box-shadow:0 14px 26px -10px rgba(0,0,0,.5)}
+.vs .vc{position:absolute;left:clamp(30px,4.2vw,64px);right:clamp(30px,4.2vw,64px);bottom:22px;display:flex;align-items:center;gap:12px;z-index:3}
+.vs .vc button.ar{width:38px;height:38px;border-radius:50%;border:1px solid rgba(247,241,222,.3);background:rgba(21,20,15,.25);color:var(--bone);font:600 16px var(--sans);cursor:pointer}
+.vs.isw .vc button.ar{border-color:rgba(21,20,15,.25);background:rgba(255,255,255,.35);color:var(--ink)}
+.vs .vb{flex:1;height:3px;border-radius:3px;background:rgba(247,241,222,.2);overflow:hidden}.vs .vb i{display:block;height:100%;width:0;background:var(--pop)}
+.vs.isw .vb{background:rgba(21,20,15,.15)}.vs.isw .vb i{background:var(--ink)}
+.vs .vn{font:600 12px var(--mono);color:rgba(247,241,222,.7);min-width:44px;text-align:right}.vs.isw .vn{color:var(--ink-mute)}
+.vl{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.vl button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:16px;background:var(--bone);border:1px solid var(--line-soft);position:relative;overflow:hidden;transition:background .2s,border-color .2s,transform .15s}
+.vl button:hover{transform:translateX(-2px)}
+.vl img{width:52px;height:52px;border-radius:11px;object-fit:cover}
+.vl b{display:block;font:700 14.5px/1.15 var(--sans);letter-spacing:-.01em;color:var(--ink)}.vl small{display:block;font-size:12px;color:var(--ink-mute);margin-top:2px}
+.vl em{font:800 14px var(--sans);font-style:normal;color:var(--ink);white-space:nowrap}
+.vl button i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--coral)}
+.vl button.on{border-color:var(--ink);background:#fff8e8}
+.vl li.w button{grid-template-columns:76px 1fr;padding:14px;background:var(--ink);border-color:var(--ink)}
+.vl li.w img{width:76px;height:76px}
+.vl li.w b{color:var(--bone);font-size:17px}.vl li.w small{color:rgba(247,241,222,.7)}.vl li.w em{grid-column:2;color:var(--pop);font-size:18px;margin-top:4px}
+.vl li.w .st{display:inline-block;font:700 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:var(--pop);padding:4px 8px;border-radius:999px;margin-bottom:6px}
+.vl li.w button.on{background:var(--ink);box-shadow:0 0 0 3px var(--pop) inset}.vl li.w button i{background:var(--pop)}
+.vl .vh{font:600 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute);margin:2px 4px 2px}
+@media(max-width:1020px){.vit .c{grid-template-columns:1fr}.vl{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none}.vl::-webkit-scrollbar{display:none}.vl li{flex:0 0 auto;scroll-snap-align:start}.vl button{width:auto;grid-template-columns:40px auto;padding:8px 12px 8px 8px}.vl img{width:40px;height:40px}.vl em{display:none}.vl li.w button{grid-template-columns:40px auto;padding:8px 12px 8px 8px}.vl li.w img{width:40px;height:40px}.vl li.w em,.vl li.w small,.vl small{display:none}.vl li.w .st{display:none}.vl .vh{display:none}}
+@media(max-width:700px){.vs{min-height:640px;border-radius:22px}.vsl{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;padding:24px 22px 70px;gap:4px}.vsl figure{order:-1}.vsl figure img,.vsl.w figure img{width:150px}.vsl.w figure:after{font-size:12px;padding:10px 12px;right:12%}.vsl h2{font-size:31px;margin:12px 0 10px}.vsl p{font-size:15px}.vsl .tg{margin-top:12px}.vsl .tg span{font-size:11.5px;padding:6px 10px}.vsl .bt{margin-top:18px;gap:12px}.vsl .go{padding:14px 20px;font-size:15px}.vsl .ln{display:none}.vs .vc{left:22px;right:22px;bottom:18px}}
+</style>
+<section class="vit" aria-label="Planilhas disponíveis"><div class="c">
+ <div class="vs" id="vs" aria-roledescription="carrossel"><div class="vsl w" data-id="wisc" data-t="9000"><div><span class="k">★ Destaque · Normas CFP 2025</span><h2>WISC-IV <em>Express</em>, do bruto ao laudo</h2><p>Normas atualizadas, vigência até 2040. Digite os pontos brutos e receba índices, QIT, GAI, CPI, discrepâncias, gráfico e texto para o laudo.</p><div class="tg"><span>Excel e Google Planilhas</span><span>7 dias de garantia</span><span>Acesso imediato</span></div><div class="bt"><div class="pr"><b>R$ 237,00</b><span>ou 12x de R$ 24,51</span></div><a class="go buy" href="#oferta">Quero a WISC-IV →</a><a class="ln" href="#como">Ver como funciona</a></div></div><figure><img src="../media/capa-wisc.jpg" alt="Capa WISC-IV Express: do bruto ao laudo em minutos" width="640" height="640" fetchpriority="high"></figure></div><div class="vsl " data-id="combo" data-t="4800"><div><span class="k">Adultos e triagem · 2 em 1</span><h2>Combo <em>WAIS-III + WASI</em></h2><p>De 6 a 89 anos: ponderados, QIs, índices, discrepâncias e gráfico do perfil.</p><div class="tg"><span>16 a 89 anos</span><span>Triagem 6 a 89</span></div><div class="bt"><div class="pr"><b>R$ 117,00</b></div><a class="go xbuy" data-co="#oferta" data-v="117.00" data-n="Combo WAIS-III + WASI" href="#outras">Comprar →</a></div></div><figure><img src="../media/capa-combo.jpg" alt="Capa Combo WAIS-III + WASI" width="640" height="640" loading="lazy"></figure></div><div class="vsl " data-id="ravlt" data-t="4800"><div><span class="k">Memória · 6 a 79 anos</span><h2>RAVLT <em>Express</em></h2><p>14 medidas com percentil, classificação e curva de aprendizagem.</p><div class="tg"><span>14 medidas</span><span>Curva de aprendizagem</span></div><div class="bt"><div class="pr"><b>R$ 57,00</b></div><a class="go xbuy" data-co="#oferta" data-v="57.00" data-n="RAVLT Express" href="#outras">Comprar →</a></div></div><figure><img src="../media/capa-ravlt.jpg" alt="Capa RAVLT Express" width="640" height="640" loading="lazy"></figure></div><div class="vsl w" data-id="wisc2" data-t="7000"><div><span class="k">★ Mais procurada</span><h2>Corrija o WISC-IV com as <em>normas de hoje</em></h2><p>Tabelas antigas geram escores diferentes dos atuais. A WISC-IV Express já vem pronta nas normas aprovadas pelo CFP em 13/09/2025.</p><div class="tg"><span>Normas 2025</span><span>Suporte por e-mail</span></div><div class="bt"><div class="pr"><b>R$ 237,00</b><span>ou 12x de R$ 24,51</span></div><a class="go buy" href="#oferta">Garantir a minha →</a><a class="ln" href="#normas">O que mudou</a></div></div><figure><img src="../media/capa-wisc.jpg" alt="Capa Corrija o WISC-IV com as normas de hoje" width="640" height="640" loading="lazy"></figure></div><div class="vsl " data-id="pac" data-t="4800"><div><span class="k">Pacote · economize R$ 17</span><h2>Pacote <em>TDAH</em>: CRI + PAIS</h2><p>As duas escalas de TDAH no mesmo padrão: crianças e adolescentes (6 a 15 anos) e versão para pais (2 a 17 anos).</p><div class="tg"><span>2 planilhas</span><span>Excel e Google</span></div><div class="bt"><div class="pr"><s>R$ 114,00</s><b>R$ 97,00</b></div><a class="go xbuy" data-co="#oferta" data-v="97.00" data-n="Pacote TDAH" href="#outras">Comprar o pacote →</a></div></div><figure><img src="../media/capa-pacote-tdah.jpg" alt="Capa Pacote TDAH: CRI + PAIS" width="640" height="640" loading="lazy"></figure></div><div class="vsl " data-id="cri" data-t="4800"><div><span class="k">TDAH · 6 a 15 anos</span><h2>ETDAH-CRI <em>Express</em></h2><p>Hiperatividade/Impulsividade, Déficit de Atenção e escore geral, com gráfico.</p><div class="tg"><span>6 a 15 anos</span><span>Gráfico do perfil</span></div><div class="bt"><div class="pr"><b>R$ 57,00</b></div><a class="go xbuy" data-co="#oferta" data-v="57.00" data-n="ETDAH-CRI Express" href="#outras">Comprar →</a></div></div><figure><img src="../media/capa-etdah-cri.jpg" alt="Capa ETDAH-CRI Express" width="640" height="640" loading="lazy"></figure></div><div class="vsl " data-id="pais" data-t="4800"><div><span class="k">TDAH · versão para pais</span><h2>ETDAH-PAIS <em>Express</em></h2><p>2 a 17 anos, normas por sexo: quatro fatores e escore geral, com gráfico.</p><div class="tg"><span>2 a 17 anos</span><span>Normas por sexo</span></div><div class="bt"><div class="pr"><b>R$ 57,00</b></div><a class="go xbuy" data-co="#oferta" data-v="57.00" data-n="ETDAH-PAIS Express" href="#outras">Comprar →</a></div></div><figure><img src="../media/capa-etdah-pais.jpg" alt="Capa ETDAH-PAIS Express" width="640" height="640" loading="lazy"></figure></div><div class="vsl " data-id="bfp" data-t="4800"><div><span class="k">Personalidade · Novo</span><h2>BFP <em>Express</em></h2><p>Bateria Fatorial de Personalidade: 5 fatores e 17 facetas com percentil, classificação, escore Z e texto para o laudo.</p><div class="tg"><span>126 itens</span><span>Síntese pronta</span></div><div class="bt"><div class="pr"><b>R$ 79,90</b></div><a class="go xbuy" data-co="#oferta" data-v="79.90" data-n="BFP Express" href="#outras">Comprar →</a></div></div><figure><img src="../media/capa-bfp.jpg" alt="Capa BFP Express" width="640" height="640" loading="lazy"></figure></div>
+  <div class="vc"><button class="ar p" type="button" aria-label="Anterior">←</button><button class="ar n" type="button" aria-label="Próximo">→</button><div class="vb"><i></i></div><span class="vn">1 / 7</span></div>
+ </div>
+ <ul class="vl"><li class="vh">Planilhas disponíveis</li><li class="w"><button type="button" data-go="wisc"><img src="../media/capa-wisc.jpg" alt="" width="76" height="76"><span><span class=st>★ Destaque</span><b>WISC-IV Express</b><small>Normas CFP 2025</small></span><em>R$ 237,00</em><i></i></button></li><li class=""><button type="button" data-go="combo"><img src="../media/capa-combo.jpg" alt="" width="76" height="76"><span><b>Combo WAIS-III + WASI</b><small>6 a 89 anos</small></span><em>R$ 117,00</em><i></i></button></li><li class=""><button type="button" data-go="ravlt"><img src="../media/capa-ravlt.jpg" alt="" width="76" height="76"><span><b>RAVLT Express</b><small>Memória</small></span><em>R$ 57</em><i></i></button></li><li class=""><button type="button" data-go="pac"><img src="../media/capa-pacote-tdah.jpg" alt="" width="76" height="76"><span><b>Pacote TDAH</b><small>CRI + PAIS</small></span><em>R$ 97</em><i></i></button></li><li class=""><button type="button" data-go="cri"><img src="../media/capa-etdah-cri.jpg" alt="" width="76" height="76"><span><b>ETDAH-CRI Express</b><small>6 a 15 anos</small></span><em>R$ 57</em><i></i></button></li><li class=""><button type="button" data-go="pais"><img src="../media/capa-etdah-pais.jpg" alt="" width="76" height="76"><span><b>ETDAH-PAIS Express</b><small>Versão para pais</small></span><em>R$ 57</em><i></i></button></li><li class=""><button type="button" data-go="bfp"><img src="../media/capa-bfp.jpg" alt="" width="76" height="76"><span><b>BFP Express</b><small>Personalidade</small></span><em>R$ 79,90</em><i></i></button></li></ul>
+</div></section>
+<script>
+(()=>{const V=document.getElementById('vs');if(!V)return;const S=[...V.querySelectorAll('.vsl')],N=S.length,bar=V.querySelector('.vb i'),num=V.querySelector('.vn'),B=[...document.querySelectorAll('.vl button')];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let i=0,t=null,st=0,left=0,paused=false;
+const cur=()=>B.find(b=>b.dataset.go===S[i].dataset.id.replace('wisc2','wisc'));
+function prog(ms,full){[bar,...B.map(b=>b.querySelector('i'))].forEach(x=>{x.style.transition='none';x.style.width='0'});const els=[bar,cur()&&cur().querySelector('i')].filter(Boolean);els.forEach(x=>{x.style.width=(100*(1-ms/full))+'%';x.offsetWidth;x.style.transition=RM?'none':'width '+ms+'ms linear';x.style.width='100%'})}
+function show(k){i=(k+N)%N;S.forEach((s,n)=>s.classList.toggle('on',n===i));V.classList.toggle('isw',S[i].classList.contains('w'));num.textContent=(i+1)+' / '+N;B.forEach(b=>b.classList.toggle('on',b===cur()));const c=cur();if(c&&matchMedia('(max-width:1020px)').matches)c.parentElement.parentElement.scrollTo({left:c.parentElement.offsetLeft-12,behavior:'smooth'});left=+S[i].dataset.t;if(!paused)run(left);else prog(left,left)}
+function run(ms){clearTimeout(t);st=Date.now();left=ms;prog(ms,+S[i].dataset.t);t=setTimeout(()=>show(i+1),ms)}
+function pause(){if(paused)return;paused=true;clearTimeout(t);left-=Date.now()-st;[bar,cur()&&cur().querySelector('i')].filter(Boolean).forEach(x=>{const w=getComputedStyle(x).width;x.style.transition='none';x.style.width=w})}
+function resume(){if(!paused)return;paused=false;run(Math.max(left,800))}
+V.querySelector('.p').onclick=()=>show(i-1);V.querySelector('.n').onclick=()=>show(i+1);
+B.forEach(b=>b.onclick=()=>{const k=S.findIndex(s=>s.dataset.id===b.dataset.go);paused=false;show(k)});
+V.addEventListener('mouseenter',pause);V.addEventListener('mouseleave',resume);
+let x0=null;V.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});V.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null});
+document.addEventListener('visibilitychange',()=>document.hidden?pause():resume());show(0);})();
+</script>
+
+
+<style>
+.hero{border-bottom:1px solid var(--line);padding:clamp(36px,5vw,64px) 0 0}
+.hg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,48px);align-items:stretch}
+.hc{display:flex;flex-direction:column;padding-bottom:28px}
+.pill-n{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;padding:7px 13px;border:1px solid rgba(47,107,49,.3);border-radius:999px;background:rgba(47,107,49,.1);color:var(--coral);font:600 12px var(--sans)}
+.hc h1{font-size:clamp(44px,5.6vw,80px);margin:24px 0 24px}
+.hc .lead{font-size:17px;color:var(--ink-soft);max-width:44ch;margin-bottom:28px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.stats{display:flex;flex-wrap:wrap;gap:22px;margin-bottom:28px}
+.stat{display:inline-flex;align-items:center;gap:10px}.ring{width:38px;height:38px;border-radius:50%;border:1px dashed var(--ink);display:grid;place-items:center;font:700 11px var(--sans);flex:none}.ring.co{border:1px solid var(--coral);color:var(--coral)}
+.stat span{font:500 11px/1.25 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft)}.stat b{display:block;color:var(--ink);font-size:12px;font-weight:700}
+.hfoot{margin-top:auto;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;font:500 10.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint)}
+.art{position:relative;min-height:560px;overflow:hidden}
+.corner{position:absolute;width:22px;height:22px;border:0 solid var(--ink-faint)}.tl{top:0;left:0;border-top-width:1px;border-left-width:1px}.tr{top:0;right:0;border-top-width:1px;border-right-width:1px}.bl{bottom:0;left:0;border-bottom-width:1px;border-left-width:1px}.br{bottom:0;right:0;border-bottom-width:1px;border-right-width:1px}
+.annot{position:absolute;font:500 10.5px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);white-space:nowrap}
+.sun{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;background:var(--coral);left:22%;top:12%}
+.sun2{position:absolute;width:13%;aspect-ratio:1;border-radius:50%;background:var(--mustard);box-shadow:inset 0 0 0 1px rgba(21,20,15,.08);right:10%;bottom:14%}
+.orbit{position:absolute;width:82%;aspect-ratio:1;border-radius:50%;border:1px solid var(--line);left:12%;top:2%}
+.dots{position:absolute;left:7%;top:11%;width:90px;height:60px;background-image:radial-gradient(var(--ink-faint) 1.2px,transparent 1.3px);background-size:10px 10px;opacity:.7}
+.sheet{position:absolute;left:14%;right:16%;top:24%;background:var(--bone);border-radius:18px;padding:22px;box-shadow:var(--shadow),0 2px 0 rgba(21,20,15,.06),inset 0 0 0 1px rgba(21,20,15,.06);transform:rotate(-3deg)}
+.sh-h{display:flex;justify-content:space-between;font:500 10.5px var(--mono);letter-spacing:.06em;color:var(--ink-faint);margin-bottom:14px}.sh-h b{color:var(--coral);font-weight:500}
+.cells{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.cells i{height:22px;border-radius:5px;background:rgba(21,20,15,.06)}.cells i.h{background:var(--ink)}.cells i.p{background:rgba(72,139,73,.35)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:110px;margin-top:16px;padding-top:10px;border-top:1px dashed var(--line)}.bars b{flex:1;background:var(--ink);border-radius:4px 4px 0 0;transform-origin:bottom;animation:up 1s cubic-bezier(.22,.61,.36,1) both}.bars b:nth-child(2){background:var(--coral)}.bars b:nth-child(4){background:var(--g2)}
+@keyframes up{from{transform:scaleY(.08)}}
+.idx{position:absolute;right:12px;top:30%;font:600 10.5px/1.7 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);background:rgba(239,231,210,.8);padding:10px 12px;border:1px solid var(--line-soft);border-radius:6px;backdrop-filter:blur(2px)}.idx span{display:block}.idx .n{color:var(--coral);margin-right:6px}.idx .on{color:var(--ink)}
+@media(max-width:900px){.hg{grid-template-columns:1fr}.art{min-height:440px}}
+@media(max-width:520px){.art{min-height:400px}.idx,.art .annot[style*="bottom"]{display:none}.sheet{left:6%;right:6%;top:16%}.bars{height:80px}}
+</style>
+<style>
+.hv{display:flex;flex-direction:column;gap:14px;align-self:start;margin-top:8px}
+.hv-frame{position:relative;border-radius:16px;overflow:hidden;background:var(--ink);box-shadow:var(--shadow)}
+.hv-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.hv-tag{position:absolute;z-index:2;left:14px;top:12px;font:600 10.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(21,20,15,.72);padding:6px 10px;border-radius:6px;pointer-events:none}
+.hv-play{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;border:0;cursor:pointer;padding:14px 22px 14px 14px;border-radius:999px;background:var(--coral);color:#fff;font:700 16px var(--sans);white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .2s}
+.hv-play span{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--coral);display:grid;place-items:center;font-size:16px;padding-left:3px}
+.hv-play:hover{transform:translate(-50%,-50%) scale(1.04)}
+.hv-frame.on .hv-play,.hv-frame.on .hv-tag{display:none}
+.hv-cap{font-size:14.5px;color:var(--ink-mute);margin:2px 0 0}.hv-cap b{color:var(--ink)}
+.hv-cta{justify-content:center;text-align:center}.hv-cta .l-short{display:none}
+.hv-sub{font:500 12px var(--sans);letter-spacing:.06em;color:var(--ink-faint);text-align:center}
+.hs{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:1000px;margin:0 auto}
+.hs .pill-n{align-self:center}
+.hs h1{font-size:clamp(40px,5.4vw,76px);margin:20px 0 30px;max-width:16ch}
+.hs .hv{width:100%;max-width:880px;align-self:center;margin:0 0 30px;align-items:stretch}
+.hs .hv-cta{align-self:center;min-width:min(100%,460px)}
+.hs .lead{font-size:17px;color:var(--ink-soft);max-width:62ch;margin:0 0 26px}
+.hs .acts,.hs .stats{justify-content:center}.hs .stat{text-align:left}
+.hs .hfoot{width:100%;margin-top:8px;padding-bottom:28px}
+@media(max-width:900px){.hs .hv{order:0}}
+
+@media(max-width:520px){.hv-play{font-size:14px;padding:10px 16px 10px 10px}.hv-play span{width:34px;height:34px}.hv-cta .l-long{display:none}.hv-cta .l-short{display:inline}}
+</style>
+<header class="hero" id="topo"><div class="c hs">
+ <span class="pill-n">● Feita sobre as normas aprovadas em 2025</span>
+ <span class="label">Planilha de correção <span class="ix">· Nº 01</span></span>
+ <h1 class="display"><span style="white-space:nowrap">WISC-IV</span> com as <em>normas novas</em>, corrigido em minutos<span class="dot">.</span></h1>
+ <div class="hv">
+  <div class="hv-frame">
+   <span class="hv-tag">Vídeo · 2min17s</span>
+   <video id="hvVid" playsinline preload="none" poster="../media/conferencia-wisc.jpg" width="1920" height="1080">
+    <source src="../media/conferencia-wisc.mp4" type="video/mp4">
+   </video>
+   <button class="hv-play" type="button" aria-label="Assistir ao vídeo"><span aria-hidden="true">▶</span>Assista com som</button>
+  </div>
+  <p class="hv-cap"><b>19 conferências, todas iguais à tabela oficial.</b> A planilha lado a lado com as normas atualizadas da editora.</p>
+  <a class="btn btn-primary buy hv-cta" href="#oferta"><span><span class="l-long">Quero corrigir com as normas novas</span><span class="l-short">Quero a planilha</span> · R$ 237,00</span> <span aria-hidden="true">↗</span></a>
+  <span class="hv-sub">12x de R$ 24,51 · 7 dias de garantia · acesso imediato</span>
+ </div>
+ <p class="lead">A WISC-IV Express é uma planilha para Excel e Google Planilhas construída sobre as normas atualizadas do WISC-IV. Você digita os pontos brutos e a idade; ela entrega ponderados, índices, QI Total, GAI, CPI, discrepâncias, o perfil em gráfico e um texto pronto para o laudo.</p>
+ <div class="acts"><a class="btn btn-ghost" href="#normas">O que mudou nas normas</a><a class="btn btn-ghost" href="#como">Como funciona</a></div>
+ <div class="stats">
+  <div class="stat"><span class="ring co">12x</span><span><b>R$ 24,51</b>no cartão</span></div>
+  <div class="stat"><span class="ring">7d</span><span><b>Garantia</b>reembolso integral</span></div>
+  <div class="stat"><span class="ring">2</span><span><b>Excel + Sheets</b>acesso imediato</span></div>
+  <div class="stat"><span class="ring">@</span><span><b>Suporte</b>por e-mail</span></div>
+ </div>
+ <div class="hfoot"><span>Para psicólogos e neuropsicólogos</span><span>NeuroAcervo · 2026</span></div>
+</div></header>
+
+<style>
+.com{padding:8px 0 64px}
+.cbox{background:var(--ink);color:var(--bone);border-radius:28px;padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.cbox .label{color:var(--pop)}.cbox .label .ix{color:rgba(247,241,222,.55)}
+.cbox h2{font:800 clamp(30px,3.6vw,50px)/1.02 var(--sans);letter-spacing:-.035em;margin:20px 0 18px}
+.cbox h2 em{font:italic 500 1.04em var(--serif);color:var(--pop)}
+.cbox p{color:rgba(247,241,222,.82);font-size:16px;max-width:46ch;margin:0 0 12px}
+.cbox .chk{display:inline-flex;align-items:center;gap:10px;margin-top:10px;background:var(--pop);color:var(--ink);font:700 14px var(--sans);padding:10px 16px;border-radius:999px}
+.cbox h3{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(247,241,222,.6);margin-bottom:14px}
+.cbox ul{list-style:none;margin:0;padding:0}
+.cbox li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid rgba(247,241,222,.12);font-size:15px;line-height:1.5;color:rgba(247,241,222,.88)}
+.cbox li:first-child{border-top:0;padding-top:0}
+.cbox li i{font-style:normal;color:var(--pop);font-weight:700}
+.cbox li b{color:var(--bone)}
+.cbox .lk{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cbox .lk a{color:var(--bone);text-decoration:none;border:1px solid rgba(247,241,222,.28);border-radius:999px;padding:10px 16px;font:600 14px var(--sans)}
+.cbox .lk a:hover{background:rgba(247,241,222,.08)}
+.cbox .fine{grid-column:1/-1;max-width:none;font-size:12.5px;line-height:1.5;color:rgba(247,241,222,.55);border-top:1px solid rgba(247,241,222,.12);padding-top:16px;margin:0}
+@media(max-width:900px){.cbox{grid-template-columns:1fr}}
+</style>
+<section id="comunicado" class="com" aria-label="Comunicado sobre as normas do WISC-IV"><div class="c">
+ <div class="cbox">
+  <div>
+   <span class="label">Comunicado <span class="ix">· 28/12/2026</span></span>
+   <h2>A planilha do WISC-IV foi construída com as <em>novas tabelas</em>.</h2>
+   <p>A WISC-IV Express calcula os escores com as normas atualizadas do WISC-IV, aprovadas pelo CFP em 2025. São as tabelas vigentes que a própria editora indica para a correção manual enquanto a correção informatizada está suspensa.</p>
+   <p>Você digita os brutos e a idade, e a planilha faz as conversões e as somas. Assim, a correção manual fica mais rápida e com menos risco de erro de conta.</p>
+   <span class="chk">✓ Feita sobre as normas atualizadas</span>
+  </div>
+  <div>
+   <h3>O que diz a Editora Hogrefe</h3>
+   <ul>
+    <li><i>1</i><span>A correção informatizada do WISC-IV no <b>Q-Web segue suspensa</b>, para testes adicionais antes de liberar a nova versão.</span></li>
+    <li><i>2</i><span>A nova versão fica em <b>testes internos até o fim de dezembro</b>, ainda <b>sem data confirmada</b> para voltar.</span></li>
+    <li><i>3</i><span>As <b>aplicações podem continuar</b> normalmente.</span></li>
+    <li><i>4</i><span>A <b>correção deve ser manual</b>, com as tabelas vigentes do portal Normas Atualizadas.</span></li>
+    <li><i>5</i><span>Resultados emitidos pelo Q-Web entre <b>30/11 e 14/12/2026</b> devem ser desconsiderados e os protocolos corrigidos de novo. Quem corrigiu nesse período pode pedir novas licenças sem custo ao suporte da editora.</span></li>
+   </ul>
+   <div class="lk"><a href="https://comunica.hogrefe.com.br/comunicado/correcao-wisc-iv" target="_blank" rel="noopener">Ler o comunicado ↗</a><a href="https://normasatualizadas.hogrefe.com.br/" target="_blank" rel="noopener">Portal Normas Atualizadas ↗</a></div>
+  </div>
+  <p class="fine">Resumo do comunicado “Correção do WISC-IV” da Editora Hogrefe CETEPP, atualizado pela editora em 18/12/2026. Em caso de dúvida, vale o texto oficial. A NeuroAcervo não tem vínculo com a Editora Hogrefe. A planilha é material de apoio e não substitui o manual oficial do teste.</p>
+ </div>
+</div></section>
+
+<style>
+.ng{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,80px);align-items:start}
+.ng h2{font-size:clamp(38px,4.6vw,64px);margin:26px 0 28px}
+.ng p{color:var(--ink-mute);max-width:56ch;margin-bottom:16px;font-size:16.5px}.ng p b{color:var(--ink)}
+.old{text-decoration:line-through;text-decoration-color:#c2412f;text-decoration-thickness:2px}
+.tl-list{list-style:none;border-top:1px solid var(--line)}
+.tl-list li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.tl-list .y{font:italic 500 40px/1 var(--serif);color:var(--ink-faint)}.tl-list li.on .y{color:var(--coral)}
+.tl-list strong{display:block;font:700 18px/1.25 var(--sans);letter-spacing:-.01em}.tl-list span{font-size:14px;color:var(--ink-mute)}
+@media(max-width:900px){.ng{grid-template-columns:1fr}}@media(max-width:520px){.tl-list li{grid-template-columns:72px minmax(0,1fr)}.tl-list .y{font-size:32px}}
+</style>
+<section id="normas"><div class="c">
+ <div class="sec-rule"><span class="roman">i.</span><span>O que mudou</span><span>001 / 008</span></div>
+ <div class="ng">
+  <div>
+   <span class="label">Normas do WISC-IV <span class="ix">· Nº 02</span></span>
+   <h2 class="display">As normas <em>mudaram</em>. A sua correção também precisa mudar<span class="dot">.</span></h2>
+   <p>O CFP aprovou a <b>atualização das normas do WISC-IV na Plenária de 13 de setembro de 2025</b>, com vigência até 13 de setembro de 2040. É a renovação que mantém o teste em uso depois do prazo original dos estudos, que vencia em dezembro de 2026.</p>
+   <p>Corrigir com <span class="old">tabelas antigas</span> pode gerar escores diferentes dos atuais. A WISC-IV Express foi montada já sobre as normas novas, para você saber exatamente qual referência está no laudo.</p>
+  </div>
+  <ol class="tl-list">
+   <li><span class="y">2011</span><div><strong>Parecer favorável no SATEPSI</strong><span>Prazo dos estudos de normatização: dezembro de 2026.</span></div></li>
+   <li class="on"><span class="y">2025</span><div><strong>Normas atualizadas aprovadas</strong><span>Plenária do CFP de 13/09/2025.</span></div></li>
+   <li class="on"><span class="y">2040</span><div><strong>Nova vigência</strong><span>As normas atualizadas valem até 13/09/2040.</span></div></li>
+  </ol>
+ </div>
+</div></section>
+
+<style>
+.mh{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:start;margin-bottom:64px}
+.mh h2{font-size:clamp(40px,5vw,72px);margin-top:26px}.mh .r{display:flex;gap:14px;padding-top:56px}.mh .plus{color:var(--coral);font:24px/1 var(--sans)}.mh .r p{font:14px/1.55 var(--sans);color:var(--ink-soft);max-width:28ch}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,44px);position:relative}
+.steps:before{content:"";position:absolute;top:50px;left:40px;right:40px;height:1px;background:var(--line-soft)}
+.st .num{font:italic 500 clamp(56px,6vw,78px)/.85 var(--serif);color:var(--coral);letter-spacing:-.02em;background:var(--paper);display:inline-block;padding-right:12px;position:relative;margin-bottom:22px}
+.st h3{font:800 clamp(22px,2.2vw,28px)/1.1 var(--sans);letter-spacing:-.022em;margin-bottom:14px}
+.st p{font-size:14.5px;color:var(--ink-mute);max-width:28ch}
+@media(max-width:900px){.mh{grid-template-columns:1fr}.mh .r{padding-top:0}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps:before{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+</style>
+<section id="como" style="padding-top:0"><div class="c">
+ <div class="sec-rule"><span class="roman">ii.</span><span>Como funciona</span><span>002 / 008</span></div>
+ <div class="mh">
+  <div><span class="label">Método <span class="ix">· Nº 03</span></span><h2 class="display">Do bruto ao <em>perfil</em><span class="dot">.</span></h2></div>
+  <div class="r"><span class="plus">+</span><p>Menos tempo com a parte mecânica da correção, mais tempo para o raciocínio clínico.</p></div>
+ </div>
+ <div class="steps">
+  <div class="st"><span class="num">01</span><h3>Identificação</h3><p>Informe a data de nascimento e a data da aplicação. A idade exata é calculada na hora.</p></div>
+  <div class="st"><span class="num">02</span><h3>Pontos brutos</h3><p>Digite o bruto de cada subteste na mesma ordem da folha de registro.</p></div>
+  <div class="st"><span class="num">03</span><h3>Escores</h3><p>Ponderados, ICV, IOP, IMO, IVP, QI Total, GAI, CPI e discrepâncias saem automaticamente, nas normas novas.</p></div>
+  <div class="st"><span class="num">04</span><h3>Laudo</h3><p>O gráfico do perfil e um texto descritivo dos resultados ficam prontos para levar ao laudo.</p></div>
+ </div>
+</div></section>
+
+<style>
+.work{background:var(--ink);color:var(--paper);border-radius:32px;margin:0 clamp(10px,4vw,64px);padding:clamp(48px,7vw,104px) 0;position:relative;overflow:hidden}
+.work .sec-rule{border-color:rgba(247,241,222,.16);color:rgba(247,241,222,.55)}
+.og{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center}
+.work h2{font-size:clamp(42px,5.4vw,80px);color:var(--paper);margin:26px 0 26px}.work .display em{color:var(--pop)}.work .label,.work .dot,.work .sec-rule .roman{color:var(--pop)}.work .btn-primary{background:var(--pop);color:var(--ink);box-shadow:none}.work .btn-primary:hover{background:#c9f08f}
+.work .lead{color:rgba(247,241,222,.75);max-width:44ch;margin-bottom:28px}
+.price{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;margin-bottom:26px}.price b{font:800 clamp(44px,5vw,60px)/1 var(--sans);letter-spacing:-.03em;white-space:nowrap}.price span{font:500 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:rgba(247,241,222,.6);white-space:nowrap}
+.inc{list-style:none;margin-top:8px}.inc li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px dashed var(--line);font:500 15px/1.4 var(--sans)}
+.inc li:before{content:"✓";width:24px;height:24px;border-radius:50%;border:1px solid var(--coral);color:var(--coral);display:grid;place-items:center;font-size:12px}
+.safe{margin-top:22px;font:500 10.5px/1.6 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:rgba(247,241,222,.55)}.safe b{color:var(--pop)}
+@media(max-width:900px){.og{grid-template-columns:1fr}.cardk{transform:none}}
+</style>
+<section id="oferta" style="padding-bottom:0"><div class="work"><div class="c">
+ <div class="sec-rule"><span class="roman">iii.</span><span>Oferta</span><span>003 / 008</span></div>
+ <div class="og">
+  <div>
+   <span class="label">WISC-IV Express <span class="ix" style="color:rgba(247,241,222,.5)">· Nº 04</span></span>
+   <h2 class="display">Normas novas. Correção <em>rápida</em><span class="dot">.</span></h2>
+   <p class="lead">Versões para Excel e Google Planilhas, suporte por e-mail, acesso imediato e 7 dias para testar na sua rotina.</p>
+   <div class="price"><b>R$ 237,00</b><span>ou 12x de R$ 24,51</span></div>
+   <a class="btn btn-primary buy" href="#oferta">Comprar agora <span aria-hidden="true">↗</span></a>
+   <p class="safe"><b>Garantia de 7 dias</b> · reembolso integral dentro do prazo</p>
+  </div>
+  <div class="cardk">
+   <div class="top"><em>o que vem</em><span>Excel · Google Planilhas</span></div>
+   <h3>Tudo para corrigir o WISC-IV</h3>
+   <ul class="inc">
+    <li>Planilha de correção do WISC-IV para Excel e Google Planilhas</li>
+    <li>Baseada nas normas aprovadas pelo CFP em 13/09/2025</li>
+    <li>Idade exata, ponderados, índices e QI Total automáticos</li>
+    <li>GAI, CPI e análise de discrepâncias entre índices</li>
+    <li>Gráfico do perfil e texto descritivo pronto para o laudo</li>
+    <li>Suporte por e-mail: netoarlindo389@gmail.com</li>
+    <li>Acesso imediato após a confirmação do pagamento</li>
+   </ul>
+  </div>
+ </div>
+</div></div></section>
+
+
+<style>
+.uso{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,80px);align-items:start}
+.uso h2{font-size:clamp(38px,4.6vw,64px);margin:26px 0 22px}.uso .intro{color:var(--ink-mute);max-width:40ch;margin-bottom:24px}
+.tip{background:var(--bone);border-radius:18px;padding:22px 24px;box-shadow:var(--shadow),inset 0 0 0 1px rgba(21,20,15,.06);max-width:400px}
+.tip em{font:italic 500 20px var(--serif);color:var(--coral);display:block;margin-bottom:6px}.tip p{font-size:14.5px;color:var(--ink-mute)}
+.pp{list-style:none;counter-reset:p;border-top:1px solid var(--line)}
+.pp li{counter-increment:p;display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.pp li:before{content:counter(p,decimal-leading-zero);font:italic 500 40px/1 var(--serif);color:var(--coral)}
+.pp strong{display:block;font:700 19px/1.25 var(--sans);letter-spacing:-.01em;margin-bottom:4px}.pp span{font-size:15px;color:var(--ink-mute)}
+@media(max-width:900px){.uso{grid-template-columns:1fr}}
+@media(max-width:520px){.pp li{grid-template-columns:48px minmax(0,1fr);gap:12px}.pp li:before{font-size:32px}}
+</style>
+<section id="passo"><div class="c">
+ <div class="sec-rule"><span class="roman">iv.</span><span>Passo a passo</span><span>004 / 008</span></div>
+ <div class="uso">
+  <div>
+   <span class="label">Como usar <span class="ix">· Nº 05</span></span>
+   <h2 class="display">Da compra ao <em>laudo</em><span class="dot">.</span></h2>
+   <p class="intro">Seis passos simples, do e-mail de acesso até o perfil pronto para colar no seu relatório.</p>
+   <div class="tip"><em>dica</em><p>Guarde o arquivo original intacto e salve uma cópia por paciente, com o nome ou código dele no arquivo.</p></div>
+  </div>
+  <ol class="pp">
+   <li><div><strong>Compre e receba o acesso</strong><span>Depois da confirmação do pagamento, a Hotmart envia para o seu e-mail o acesso ao produto, com o arquivo Excel e o manual com os links.</span></div></li>
+   <li><div><strong>Escolha a sua versão</strong><span>Baixe o arquivo para Excel ou abra o link da versão Google Planilhas e faça uma cópia no seu Drive.</span></div></li>
+   <li><div><strong>Abra a planilha</strong><span>No Excel, se aparecer a faixa amarela de "Modo de exibição protegido", clique em "Habilitar edição". No Google Planilhas, é só abrir a sua cópia.</span></div></li>
+   <li><div><strong>Preencha a identificação</strong><span>Digite o nome ou código do paciente, a data de nascimento e a data da aplicação. A idade exata aparece na hora.</span></div></li>
+   <li><div><strong>Lance os pontos brutos</strong><span>Copie da folha de registro o bruto de cada subteste, na mesma ordem. Ponderados, índices, QI Total, GAI, CPI e discrepâncias são calculados automaticamente.</span></div></li>
+   <li><div><strong>Confira e leve ao laudo</strong><span>Revise os resultados com o manual em mãos e leve a tabela de escores, o gráfico do perfil e o texto descritivo para o seu laudo, ajustando o que for preciso.</span></div></li>
+  </ol>
+ </div>
+</div></section>
+
+<style>
+.af{background:var(--coral);color:#fff;border-radius:32px;margin:0 clamp(10px,4vw,64px);padding:clamp(48px,7vw,96px) 0;position:relative;overflow:hidden}
+.af:after{content:"";position:absolute;width:420px;aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.18);right:-120px;top:-140px}
+.af .sec-rule{border-color:rgba(255,255,255,.22);color:rgba(255,255,255,.6)}.af .sec-rule .roman,.af .label,.af .dot,.af .display em{color:var(--pop)}
+.ag{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,64px);align-items:center;position:relative;z-index:1}
+.af h2{font-size:clamp(40px,5.2vw,76px);color:#fff;margin:26px 0 22px}.af .lead{color:rgba(255,255,255,.82);max-width:46ch;margin-bottom:28px}
+.af .btn-primary{background:var(--pop);color:var(--ink);box-shadow:none}.af .btn-primary:hover{background:#c9f08f}
+.earn{background:var(--bone);color:var(--ink);border-radius:18px;padding:28px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);transform:rotate(-1.5deg)}
+.earn .k{font:500 10.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint)}
+.earn .v{font:800 clamp(46px,5vw,64px)/1 var(--sans);letter-spacing:-.03em;margin:8px 0 4px;white-space:nowrap}.earn .v em{font:italic 500 .5em var(--serif);color:var(--coral)}
+.earn .s{font-size:14px;color:var(--ink-mute);margin-bottom:18px}
+.astep{list-style:none;border-top:1px dashed var(--line)}.astep li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);font:500 15px/1.4 var(--sans)}
+.astep b{width:26px;height:26px;border-radius:50%;border:1px solid var(--coral);color:var(--coral);display:grid;place-items:center;font:600 12px var(--sans)}
+.afo{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}.afo span{width:100%;font:600 10.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--pop)}.afo a{font:600 13.5px var(--sans);color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px}.afo a:hover{background:rgba(255,255,255,.12)}
+.af .note{margin-top:18px;font:500 10.5px/1.6 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+@media(max-width:900px){.ag{grid-template-columns:1fr}.earn{transform:none}}
+</style>
+<section id="afiliados" style="padding-top:0"><div class="af"><div class="c">
+ <div class="sec-rule"><span class="roman">v.</span><span>Programa de afiliados</span><span>005 / 008</span></div>
+ <div class="ag">
+  <div>
+   <span class="label">Indique e ganhe <span class="ix" style="color:rgba(255,255,255,.55)">· Nº 06</span></span>
+   <h2 class="display">Gostou? Indique e <em>ganhe</em> com cada venda<span class="dot">.</span></h2>
+   <p class="lead">Seus colegas também corrigem WISC-IV. Torne-se afiliado da WISC-IV Express, divulgue com o seu link e receba 50% de comissão por cada venda feita por ele, direto pela Hotmart.</p>
+   <a class="btn btn-primary aff" href="#afiliados" target="_blank" rel="noopener">Quero ser afiliado <span aria-hidden="true">↗</span></a>
+   <p class="note">Divulgue sem mostrar itens, folhas ou tabelas do teste.</p>
+   <div class="afo"><span>Outras planilhas · 50% por venda</span><a class="aff" href="#afiliados">Combo WAIS-III + WASI ↗</a><a class="aff" href="#afiliados">RAVLT Express ↗</a><a class="aff" href="#afiliados">ETDAH-CRI Express ↗</a><a class="aff" href="#afiliados">ETDAH-PAIS Express ↗</a><a class="aff" href="#afiliados">Pacote TDAH ↗</a></div>
+  </div>
+  <div class="earn">
+   <div class="k">Sua comissão</div>
+   <div class="v">50% <em>por venda</em></div>
+   <div class="s">Sobre o valor líquido de cada venda: cerca de R$&nbsp;106 por WISC-IV Express. Nas outras planilhas, também 50%.</div>
+   <ol class="astep">
+    <li><b>1</b><span>Clique em "Quero ser afiliado" e entre com a sua conta Hotmart (ou crie uma grátis).</span></li>
+    <li><b>2</b><span>Copie o seu link exclusivo de divulgação no painel de afiliado.</span></li>
+    <li><b>3</b><span>Compartilhe com colegas, alunos e no seu Instagram.</span></li>
+    <li><b>4</b><span>Acompanhe as vendas e receba as comissões pela Hotmart.</span></li>
+   </ol>
+  </div>
+ </div>
+</div></div></section>
+
+<style>
+.q{max-width:980px}.q blockquote{font:800 clamp(30px,3.8vw,52px)/1.08 var(--sans);letter-spacing:-.025em;margin:26px 0 30px;text-wrap:balance}.q blockquote em{font-family:var(--serif);font-style:italic;font-weight:500}
+.who{display:flex;align-items:center;gap:14px;margin-bottom:30px}.who .av{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center}.who .av svg{width:16px;height:21px}
+.who b{display:block;font:700 15px var(--sans)}.who span{font-size:13px;color:var(--ink-mute)}
+.q p{color:var(--ink-mute);max-width:62ch;margin-bottom:14px}
+</style>
+<section><div class="c">
+ <div class="sec-rule"><span class="roman">vi.</span><span>Quem fez</span><span>006 / 008</span></div>
+ <div class="q">
+  <span class="label">Autor <span class="ix">· Nº 07</span></span>
+  <blockquote>"Não são 5 semanas, nem 5 meses: <em>são anos</em><span class="dot">.</span>"</blockquote>
+  <div class="who"><span class="av"><svg><use href="#logo"/></svg></span><div><b>Psicólogo, fundador da NeuroAcervo</b><span>ULBRA Palmas · avaliação neuropsicológica</span></div></div>
+  <p>Trabalho com avaliação neuropsicológica desde o 4º período da graduação, quando fui monitor de Avaliação Psicológica e de Psicometria. Há 2 anos atuo na área.</p>
+  <p>Na formação e no consultório, sempre quis ferramentas que tirassem o peso da parte mecânica da correção. A WISC-IV Express é uma delas.</p>
+ </div>
+</div></section>
+
+<style>
+.fh h2{font:600 clamp(36px,5vw,64px)/1.06 var(--serif);letter-spacing:-.022em;margin:22px 0 40px}.fh h2 em{color:var(--coral);font-style:italic}
+.faq{list-style:none;border-top:1px solid var(--line)}.faq li{border-bottom:1px solid var(--line)}
+.faq summary{display:grid;grid-template-columns:48px minmax(0,1fr) 32px;gap:20px;align-items:center;padding:24px 0;cursor:pointer;list-style:none}.faq summary::-webkit-details-marker{display:none}
+.fi{font:11px var(--mono);letter-spacing:.16em;color:var(--ink-faint)}.fq{font:clamp(19px,2.1vw,25px)/1.25 var(--serif)}
+.ft{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .22s,background .22s}
+details[open] .ft{transform:rotate(45deg);background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.fa{margin:0 0 24px;padding-left:68px;max-width:72ch;font:15.5px/1.7 var(--sans);color:var(--ink-mute)}
+@media(max-width:600px){.faq summary{grid-template-columns:30px minmax(0,1fr) 28px;gap:12px}.fa{padding-left:42px}}
+</style>
+<section id="faq" style="padding-top:0"><div class="c">
+ <div class="sec-rule"><span class="roman">vii.</span><span>Dúvidas</span><span>007 / 008</span></div>
+ <div class="fh"><span class="label">Perguntas <span class="ix">· Nº 08</span></span><h2>Antes de <em>comprar</em><span class="dot">.</span></h2></div>
+ <ul class="faq" id="faqList"></ul>
+</div></section>
+
+<style>
+.mais{border-top:1px solid var(--line);padding-top:clamp(40px,6vw,72px)}
+.mais-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:end;margin-bottom:clamp(28px,4vw,44px)}
+.mais-h h2{font-size:clamp(32px,4vw,54px);margin-top:22px}.mais-h p{color:var(--ink-mute);max-width:46ch}
+.prods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}@media(max-width:1240px){.prods{grid-template-columns:repeat(3,minmax(0,1fr))}}.prods .pb p{overflow-wrap:anywhere;hyphens:auto}
+.prod{background:var(--bone);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow),inset 0 0 0 1px rgba(21,20,15,.06)}
+.prod img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.prod .pb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.prod h3{font:700 18px/1.2 var(--sans);letter-spacing:-.01em}.prod p{font-size:14px;line-height:1.45;color:var(--ink-mute);flex:1}
+.prod .pp2{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:6px}
+.prod .pp2 b{font:800 20px var(--sans);letter-spacing:-.02em}
+.pac{margin-top:18px;display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:clamp(18px,3vw,36px);align-items:center;background:var(--ink);color:var(--bone);border-radius:20px;padding:18px clamp(18px,3vw,32px) 18px 18px;box-shadow:var(--shadow)}
+.pac img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:14px}
+.pac .lb{font:600 10.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--pop)}
+.pac h3{font:800 clamp(22px,2.6vw,30px)/1.1 var(--sans);letter-spacing:-.02em;margin:8px 0}.pac p{font-size:14.5px;line-height:1.5;color:rgba(247,241,222,.75);max-width:52ch}
+.pac .pr{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:10px}.pac .pr s{font-size:14px;color:rgba(247,241,222,.55)}.pac .pr b{font:800 30px var(--sans);letter-spacing:-.02em}
+.pac .xbuy{background:var(--pop);color:var(--ink);border-radius:999px;padding:11px 20px;font:700 14px var(--sans);text-decoration:none;white-space:nowrap}
+@media(max-width:760px){.pac{grid-template-columns:1fr;padding:18px}.pac img{max-width:220px}.pac .pr{align-items:flex-start;text-align:left}}
+.prod a{font:600 13px var(--sans);color:var(--coral);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
+.prod a:hover{color:var(--coral-d)}
+@media(max-width:1000px){.prods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.mais-h{grid-template-columns:1fr}}
+@media(max-width:520px){.prods{grid-template-columns:1fr}}
+</style>
+<section id="outras"><div class="c">
+ <div class="sec-rule"><span class="roman">viii.</span><span>Outras planilhas</span><span>008 / 008</span></div>
+ <div class="mais">
+  <div class="mais-h">
+   <div><span class="label">Coleção NeuroAcervo <span class="ix">· Nº 09</span></span><h2 class="display">Mais testes, o mesmo <em>padrão</em><span class="dot">.</span></h2></div>
+   <p>Já usa a WISC-IV Express? As outras planilhas seguem a mesma lógica: você digita os pontos brutos e recebe percentis, classificação e gráfico, em Excel e Google Planilhas.</p>
+  </div>
+  <div class="prods">
+   <article class="prod"><img src="../media/capa-combo.jpg" alt="Capa do Combo WAIS-III + WASI" loading="lazy" width="640" height="640"><div class="pb"><h3>Combo WAIS-III + WASI</h3><p>Adultos (16 a 89 anos) e triagem de 6 a 89 anos: ponderados, QIs, índices, discrepâncias e gráfico do perfil.</p><div class="pp2"><b>R$ 117,00</b><a class="xbuy" data-co="#oferta" data-v="117.00" data-n="Combo WAIS-III + WASI" href="#outras">Comprar ↗</a></div></div></article>
+   <article class="prod"><img src="../media/capa-ravlt.jpg" alt="Capa da RAVLT Express" loading="lazy" width="640" height="640"><div class="pb"><h3>RAVLT Express</h3><p>Teste de Aprendizagem Auditivo-Verbal de Rey, 6 a 79 anos: 14 medidas com percentil, classificação e curva de aprendizagem.</p><div class="pp2"><b>R$ 57,00</b><a class="xbuy" data-co="#oferta" data-v="57.00" data-n="RAVLT Express" href="#outras">Comprar ↗</a></div></div></article>
+   <article class="prod"><img src="../media/capa-etdah-cri.jpg" alt="Capa da ETDAH-CRI Express" loading="lazy" width="640" height="640"><div class="pb"><h3>ETDAH-CRI Express</h3><p>Escala de TDAH para crianças e adolescentes, 6 a 15 anos: Hiperatividade/Impulsividade, Déficit de Atenção e escore geral.</p><div class="pp2"><b>R$ 57,00</b><a class="xbuy" data-co="#oferta" data-v="57.00" data-n="ETDAH-CRI Express" href="#outras">Comprar ↗</a></div></div></article>
+   <article class="prod"><img src="../media/capa-etdah-pais.jpg" alt="Capa da ETDAH-PAIS Express" loading="lazy" width="640" height="640"><div class="pb"><h3>ETDAH-PAIS Express</h3><p>Versão para pais, 2 a 17 anos, normas por sexo: Regulação Emocional, HI, Comportamento Adaptativo, Atenção e escore geral.</p><div class="pp2"><b>R$ 57,00</b><a class="xbuy" data-co="#oferta" data-v="57.00" data-n="ETDAH-PAIS Express" href="#outras">Comprar ↗</a></div></div></article>
+   <article class="prod"><img src="../media/capa-bfp.jpg" alt="Capa da BFP Express" loading="lazy" width="640" height="640"><div class="pb"><h3>BFP Express</h3><p>Bateria Fatorial de Personalidade: 126 itens com inversão automática, 5 fatores e 17 facetas com percentil, classificação, escore Z e texto para o laudo.</p><div class="pp2"><b>R$ 79,90</b><a class="xbuy" data-co="#oferta" data-v="79.90" data-n="BFP Express" href="#outras">Comprar ↗</a></div></div></article>
+  </div>
+  <article class="pac"><img src="../media/capa-pacote-tdah.jpg" alt="Capa do Pacote TDAH" loading="lazy" width="640" height="640"><div><span class="lb">Pacote · economize R$ 17</span><h3>Pacote TDAH: ETDAH-CRI + ETDAH-PAIS</h3><p>As duas escalas de TDAH no mesmo padrão: a versão para crianças e adolescentes (6 a 15 anos) e a versão para pais (2 a 17 anos), em Excel e Google Planilhas.</p></div><div class="pr"><s>R$ 114,00 separadas</s><b>R$ 97,00</b><a class="xbuy" data-co="#oferta" data-v="97.00" data-n="Pacote TDAH" href="#outras">Comprar o pacote ↗</a></div></article>
+ </div>
+</div></section>
+
+<style>
+.cta{padding-top:0}.cta-in{border-top:1px solid var(--line);padding-top:clamp(50px,7vw,90px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:end}
+.cta h2{font-size:clamp(48px,6.6vw,100px)}
+.cta-side p{color:var(--ink-mute);margin-bottom:22px;max-width:36ch}
+.foot{margin-top:70px;padding:22px 0 34px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;font:500 10.5px/1.6 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint)}.foot .co{color:var(--coral)}
+@media(max-width:900px){.cta-in{grid-template-columns:1fr}}
+</style>
+<section class="cta"><div class="c">
+ <div class="cta-in">
+  <h2 class="display">Corrija com as normas <em>de hoje</em><span class="dot">.</span></h2>
+  <div class="cta-side"><p>R$ 237,00 à vista ou 12x de R$ 24,51. Acesso imediato e 7 dias de garantia.</p><a class="btn btn-primary buy" href="#oferta">Garantir minha planilha <span aria-hidden="true">↗</span></a></div>
+ </div>
+ <div class="foot"><span>NeuroAcervo · <span class="co">Para psicólogos e neuropsicólogos</span></span><span>Suporte: netoarlindo389@gmail.com · Material de apoio. Não substitui o manual oficial do WISC-IV nem o julgamento clínico.</span></div>
+</div></section>
+
+<style id="mob">
+/* Ajustes de celular */
+@media(max-width:600px){
+ section{padding:52px 0}
+ .sec-rule{margin-bottom:26px;font-size:11px}
+ .mh{gap:18px;margin-bottom:36px}.mh h2{margin-top:14px}
+ .steps{gap:26px}.st p,.mh .r p{max-width:none}
+ .work h2{margin:16px 0 18px}
+ .tl-list li,.pp li{padding:18px 0}
+ .faq summary{padding:18px 0}
+ .foot{margin-top:40px;font-size:11px}
+ .topbar{font-size:11px}
+ .pac img{max-width:none;width:100%}
+ .pac .xbuy,.pac .pr b{align-self:stretch}
+ .pac .xbuy{text-align:center;padding:14px 20px;font-size:15px}
+ .prods a.xbuy,.prods .xbuy{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+ .vsl h2{font-size:29px}
+ body{padding-bottom:76px}
+}
+.mbar{display:none}
+@media(max-width:700px){
+ .mbar{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;align-items:center;gap:12px;padding:10px 10px 10px 16px;background:var(--ink);color:var(--bone);border-radius:18px;box-shadow:0 12px 30px rgba(21,20,15,.28);transform:translateY(140%);transition:transform .35s ease}
+ .mbar.on{transform:none}
+ .mbar .t{flex:1;min-width:0;line-height:1.15}
+ .mbar .t b{display:block;font:800 17px var(--sans);letter-spacing:-.02em}
+ .mbar .t span{font:500 11.5px var(--sans);color:rgba(247,241,222,.65)}
+ .mbar a{flex:none;background:var(--pop);color:var(--ink);text-decoration:none;font:700 15px var(--sans);padding:13px 18px;border-radius:12px;white-space:nowrap}
+}
+</style>
+<div class="mbar" id="mbar" aria-label="Comprar WISC-IV Express"><div class="t"><b>R$ 237,00</b><span>12x de R$ 24,51 · 7 dias de garantia</span></div><a class="buy" href="#oferta">Quero a WISC-IV</a></div>
+<script>
+{const b=document.getElementById('mbar'),hero=document.getElementById('vs'),hide=[...document.querySelectorAll('#oferta .work,.cta,.foot')];let past=false,vis=new Set();
+const upd=()=>b.classList.toggle('on',past&&vis.size===0);
+if('IntersectionObserver' in window){new IntersectionObserver(e=>{e.forEach(x=>{past=!x.isIntersecting&&x.boundingClientRect.top<0});upd()}).observe(hero);
+const io=new IntersectionObserver(e=>{e.forEach(x=>{x.isIntersecting?vis.add(x.target):vis.delete(x.target)});upd()},{rootMargin:'0px 0px -20% 0px'});hide.forEach(h=>io.observe(h));}}
+</script>
+<script>
+{
+ const CHECKOUT = 'https://pay.hotmart.com/E109285819H';
+ const QS = location.search; // repassa fbclid/UTMs para o checkout (atribuição da venda)
+ document.querySelectorAll('a.buy').forEach(a => {
+  a.href = CHECKOUT + QS; a.target = '_blank'; a.rel = 'noopener';
+  a.addEventListener('click', () => { if (window.fbq) fbq('trackCustom', 'CliqueComprar', {value: 237.00, currency: 'BRL'}); });
+ });
+
+ document.querySelectorAll('a.xbuy').forEach(a => {
+  a.href = a.dataset.co + QS; a.target = '_blank'; a.rel = 'noopener';
+  a.addEventListener('click', () => { if (window.fbq) fbq('trackCustom', 'CliqueOutraPlanilha', {content_name: a.dataset.n, value: parseFloat(a.dataset.v), currency: 'BRL'}); });
+ });
+ const hv=document.getElementById('hvVid'), hf=hv && hv.closest('.hv-frame');
+ if(hv){ document.querySelector('.hv-play').addEventListener('click',()=>{hv.play();}); hv.addEventListener('play',()=>{hf.classList.add('on'); hv.controls=true; if(window.fbq) fbq('trackCustom','AssistiuVideo');}); }
+ document.querySelectorAll('a.aff').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+ const FAQ = [
+  ['Quem pode usar a planilha?', 'Psicólogos e neuropsicólogos. O WISC-IV é um teste de uso restrito ao psicólogo; a planilha é uma ferramenta de apoio para quem aplica o teste com o material oficial.'],
+  ['Preciso ter o manual e o kit do WISC-IV?', 'Sim. A planilha agiliza a correção, mas não substitui o manual oficial, os protocolos nem o julgamento clínico de quem aplica.'],
+  ['Ela usa as normas novas ou as antigas?', 'As novas: a planilha foi construída sobre as normas atualizadas do WISC-IV aprovadas pelo CFP em 13/09/2025, com vigência até 2040.'],
+  ['Em que programa ela abre?', 'Você recebe duas versões: uma para Microsoft Excel e outra para Google Planilhas, que funciona no navegador sem instalar nada.'],
+  ['O texto para o laudo já vem pronto?', 'A planilha gera um texto descritivo dos resultados para servir de base. A interpretação clínica e a redação final do laudo continuam sendo suas.'],
+  ['Tem suporte?', 'Tem. Dúvidas sobre o uso da planilha são atendidas pelo e-mail netoarlindo389@gmail.com.'],
+  ['Como recebo depois de pagar?', 'O acesso chega no seu e-mail logo após a confirmação do pagamento, com o arquivo para download e o manual de acesso.'],
+  ['Posso indicar e ganhar comissão?', 'Pode. Clique em "Quero ser afiliado", entre com a sua conta Hotmart e use o seu link exclusivo. Cada venda feita por ele rende 50% de comissão na WISC-IV Express e nas outras planilhas (Combo WAIS-III + WASI, RAVLT, ETDAH-CRI, ETDAH-PAIS e Pacote TDAH).'],
+  ['E se eu não gostar?', 'Você tem 7 dias de garantia. Dentro desse prazo, é só pedir o reembolso pela plataforma de pagamento.']
+ ];
+ const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ document.getElementById('faqList').innerHTML = FAQ.map(([q, a], i) =>
+  '<li><details><summary><span class="fi">' + String(i + 1).padStart(2, '0') + '</span><span class="fq">' + esc(q) + '</span><span class="ft" aria-hidden="true">+</span></summary><p class="fa">' + esc(a) + '</p></details></li>').join('');
+}
+</script>
+<!-- Cakto UTM: conta visitas da página e leva a campanha até o checkout -->
+<script src="https://api.cakto.com.br/api/product/checkout/tracker.js" async></script>
+</body>
+</html>

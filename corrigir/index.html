@@ -300,7 +300,7 @@ tr.tot th,tr.tot td{border-bottom:0}tr.tot th{font-weight:800}
     <p class="sm">Use o e-mail e o CPF (ou CNPJ) informados no checkout da compra.</p>
     <form id="fLogin" novalidate>
      <label class="f"><span>E-mail da compra</span><input type="email" id="email" autocomplete="email" required></label>
-     <label class="f"><span>CPF (ou CNPJ, se comprou como empresa)</span><input inputmode="numeric" id="cpf" placeholder="000.000.000-00" maxlength="18" required></label>
+     <label class="f"><span>CPF (ou CNPJ). Comprou pela Hotmart? Pode usar o código da compra (HP…)</span><input id="cpf" placeholder="000.000.000-00 ou HP..." maxlength="24" autocapitalize="characters" autocomplete="off" required></label>
      <p class="msg" id="mLogin" role="alert"></p>
      <button class="btn full" id="bLogin">Entrar</button>
     </form>
@@ -454,7 +454,7 @@ function campos(el, list){ el.innerHTML = list.map(([s,n,m]) => `<label class="s
 campos($('core'), CORE); campos($('supl'), SUPL);
 $('apl').value = new Date(Date.now() - new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
 
-$('cpf').addEventListener('input', e => { let d = e.target.value.replace(/\D/g,'').slice(0,14);
+$('cpf').addEventListener('input', e => { if (/^\s*h/i.test(e.target.value)) { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,24); return; } let d = e.target.value.replace(/\D/g,'').slice(0,14);
   e.target.value = d.length <= 11
     ? d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d{1,2})$/,'.$1-$2')
     : d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{0,2}).*/,'$1.$2.$3/$4-$5'); });
@@ -508,8 +508,10 @@ $('fTeste').addEventListener('submit', async e => {
 
 $('fLogin').addEventListener('submit', async e => {
   e.preventDefault(); $('mLogin').textContent = '';
-  cred = { email: $('email').value.trim(), cpf: $('cpf').value.replace(/\D/g,'') };
-  if (!cred.email.includes('@') || ![11,14].includes(cred.cpf.length)) { $('mLogin').textContent = 'Confira o e-mail e o CPF.'; if (!cred.email.includes('@')) marca('email'); if (![11,14].includes(cred.cpf.length)) marca('cpf'); return; }
+  const bruto = $('cpf').value.toUpperCase().replace(/[^A-Z0-9]/g,''); const hp = /^HP\d{6,}$/.test(bruto);
+  cred = { email: $('email').value.trim(), cpf: hp ? bruto : bruto.replace(/\D/g,'') };
+  const docOk = hp || [11,14].includes(cred.cpf.length);
+  if (!cred.email.includes('@') || !docOk) { $('mLogin').textContent = 'Confira o e-mail e o CPF (ou o código HP da Hotmart).'; if (!cred.email.includes('@')) marca('email'); if (!docOk) marca('cpf'); return; }
   $('bLogin').disabled = true;
   try { const r = await api({ acao:'login' }); if (r.ok) { store.set({ ...cred, nome: r.nome }); entrar(r.nome); } else $('mLogin').textContent = r.erro; }
   catch { $('mLogin').textContent = 'Falha de conexão. Tente de novo.'; }

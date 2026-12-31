@@ -130,6 +130,49 @@ body.com-periodo .periodo{display:flex}
 .lucro-box .conta .tot{border-top:1px solid rgba(255,255,255,.35);padding-top:6px;font-weight:800;color:var(--lime)}
 .lucro-box .rod{grid-column:1/-1;font-size:12px;color:rgba(255,255,255,.78);margin:0}
 @media (max-width:620px){.lucro-box{grid-template-columns:1fr}.datas.on{display:grid;grid-template-columns:1fr 1fr;width:100%}.datas label{flex-direction:column;align-items:stretch;gap:3px}.datas input{width:100%;min-width:0}}
+@media (max-width:620px){
+ body{font-size:14.5px}
+ .wrap{padding-left:12px;padding-right:12px;overflow-x:hidden}
+ h1{font-size:30px;margin:10px 0 6px}
+ h2{font-size:18px}
+ .card{padding:14px}
+ .bar{gap:8px}
+ .bar .seg{flex:1;display:flex}.bar .seg button{flex:1;padding:8px 6px}
+ .bar .btn{padding:9px 12px}
+ .vivo{width:100%}
+ .periodo{margin-top:10px}
+ .periodo .seg{width:100%;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+ .per-txt{width:100%}
+ .cards{gap:10px}
+ .card .k{font-size:9.5px;letter-spacing:.1em}
+ .card .sub{font-size:11.5px}
+ .lucro-box{padding:16px;gap:12px}
+ .lucro-box .conta{font-size:13.5px;max-width:none}
+ .tw{overflow:visible}
+ .tw table, .tw tbody, .tw tr, .tw td{display:block;width:100%}
+ .tw thead{display:none}
+ .tw tr{padding:10px 0;border-bottom:1px dashed rgba(21,20,15,.2)}
+ .tw tr:last-child{border-bottom:0}
+ .tw tr.hoje,.tw tr.passado{padding-left:8px;padding-right:8px;border-radius:10px}
+ .tw tr.hoje{background:rgba(218,254,170,.5)}.tw tr.hoje td{background:none}
+ .tw td{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border:0;padding:2px 0;text-align:right;white-space:normal}
+ .tw td::before{content:attr(data-l);font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:left;flex:none}
+ .tw td:first-child{font-family:var(--disp);font-weight:700;font-size:15px;text-align:left;padding-bottom:4px}
+ .tw td:first-child::before{display:none}
+ .tw td.vazio{text-align:left}.tw td.vazio::before{display:none}
+ .tw td.p{font-size:12.5px}
+ .tw td.n{white-space:nowrap}
+ .ci{padding:12px}
+ .ci .bt a{flex:1;text-align:center;padding:9px 12px}
+ .links{grid-template-columns:1fr}
+ .legend{flex-wrap:wrap}
+ .fg input{font-size:16px}
+ .tw td.vz{display:none}
+ #tab-cat .sep{display:none}
+ #tab-cat td:last-child{display:block;text-align:left;padding-top:6px}
+ #tab-cat td:last-child::before{display:block;margin-bottom:6px}
+ #tab-cat td:last-child a{display:inline-block;background:var(--lime);color:var(--ink);text-decoration:none;font-weight:700;font-size:12.5px;border-radius:999px;padding:6px 11px;margin:0 4px 6px 0}
+}
 /* login */
 #login{min-height:100vh;display:grid;place-items:center;padding:20px}
 .lbox{width:100%;max-width:380px;background:var(--card);border-radius:22px;padding:26px 24px;box-shadow:0 4px 0 rgba(21,20,15,.07),0 22px 40px rgba(21,20,15,.12),inset 0 0 0 1px rgba(21,20,15,.05);position:relative}
@@ -526,6 +569,7 @@ function desenhar() {
   desenharLucro();
   desenharContatos();
   desenharCatalogo();
+  rotularTabelas();
   $('rodape').textContent = 'Atualizado às ' + new Intl.DateTimeFormat('pt-BR', {timeZone: TZ, hour: '2-digit', minute: '2-digit'}).format(ultimaCarga || new Date()) + '. Novas vendas entram sozinhas enquanto o painel está aberto.';
 }
 
@@ -552,6 +596,12 @@ function desenharGrafico(vs, hoje) {
 }
 
 
+function rotularTabelas() {
+  document.querySelectorAll('.tw table').forEach((t) => {
+    const ths = [...t.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+    t.querySelectorAll('tbody tr').forEach((tr) => [...tr.children].forEach((td, i) => { if (ths[i] && !td.hasAttribute('colspan')) td.setAttribute('data-l', ths[i]); td.classList.toggle('vz', i > 0 && td.textContent.trim() === '—'); }));
+  });
+}
 /* ---------- início ---------- */
 function desenharInicio(vs, ps, hoje) {
   const fut = new Map(); for (const p of ps) if (p.data >= hoje) fut.set(p.data, (fut.get(p.data) || 0) + p.valor);
@@ -758,7 +808,7 @@ function desenharCatalogo() {
   const tb = $('tab-cat'); tb.replaceChildren();
   for (const c of CATALOGO) {
     const links = el('td', {class: 'p'});
-    [[c.cakto_pagina, 'página'], [c.cakto_checkout, 'checkout Cakto'], [c.hotmart_checkout, 'checkout Hotmart'], [c.hotmart_afiliado, 'afiliados Hotmart']].forEach(([u, t], i) => { const a = lnk(u, t); if (a) { if (links.childNodes.length) links.append(' · '); links.append(a); } });
+    [[c.cakto_pagina, 'página'], [c.cakto_checkout, 'checkout Cakto'], [c.hotmart_checkout, 'checkout Hotmart'], [c.hotmart_afiliado, 'afiliados Hotmart']].forEach(([u, t], i) => { const a = lnk(u, t); if (a) { if (links.childNodes.length) links.append(el('span', {class: 'sep', text: ' · '})); links.append(a); } });
     tb.append(el('tr', null, el('td', {text: curto(c.produto)}), el('td', {class: 'n', text: BRL(c.cakto_preco)}), el('td', {class: 'n', text: BRL(c.hotmart_preco)}), links));
   }
   if (!CATALOGO.length) linhaVazia(tb, 4, 'Catálogo indisponível.');

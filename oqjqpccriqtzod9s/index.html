@@ -85,6 +85,33 @@ tr.passado td{opacity:.55}
 .lk b{display:block;font-family:var(--disp);font-size:15px;letter-spacing:-.01em;margin-top:2px}
 .lk span{display:block;font-size:12.5px;color:var(--mute)}
 .vazio{color:var(--mute);font-size:13.5px;padding:6px 0}
+.nav{display:flex;gap:4px;background:var(--card);border-radius:999px;padding:4px;box-shadow:inset 0 0 0 1px rgba(21,20,15,.12)}
+.nav a{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--mute);font-weight:600;font-size:13.5px;padding:7px 13px;border-radius:999px}
+.nav a svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav a[aria-current="page"]{background:var(--green);color:#fff}
+.pg{display:none}.pg.ativa{display:block;animation:entra .18s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.mais{display:inline-block;margin-top:12px;color:var(--green);font-weight:700;font-size:13.5px;text-decoration:none}
+.big{font-family:var(--disp);font-weight:800;letter-spacing:-.04em;font-size:30px;line-height:1.05}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(21,20,15,.18);font-size:14px}
+.lista li:last-child{border-bottom:0}
+.lista a{font-weight:700;color:var(--ink);text-decoration:none}
+.lista .n{font-family:var(--disp);font-weight:800;color:var(--green)}
+.bar{margin-top:14px}
+@media (max-width:760px){
+ .nav{position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:20;justify-content:space-around;border-radius:20px;padding:6px;box-shadow:0 10px 30px rgba(21,20,15,.22),inset 0 0 0 1px rgba(21,20,15,.1)}
+ .nav a{flex-direction:column;gap:2px;font-size:11px;padding:6px 4px;border-radius:14px;flex:1;justify-content:center}
+ .wrap{padding-bottom:110px}
+}
+.fg{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+.fg label{margin-top:0}.fg .btn{padding:12px 18px}
+.card.lucro-pos .v{color:var(--green)}.card.lucro-neg .v{color:var(--red)}
+.nav{flex-wrap:nowrap}
+@media (max-width:560px){.fg{grid-template-columns:1fr 1fr}.fg .btn{grid-column:1/-1}}
+@media (max-width:760px){.nav a span{font-size:10.5px}}
+#kpis{grid-template-columns:repeat(3,1fr)}
+@media (max-width:560px){#kpis{grid-template-columns:1fr 1fr}}
 /* login */
 #login{min-height:100vh;display:grid;place-items:center;padding:20px}
 .lbox{width:100%;max-width:380px;background:var(--card);border-radius:22px;padding:26px 24px;box-shadow:0 4px 0 rgba(21,20,15,.07),0 22px 40px rgba(21,20,15,.12),inset 0 0 0 1px rgba(21,20,15,.05);position:relative}
@@ -133,10 +160,17 @@ input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--green)}
 <main id="app" class="wrap hide">
   <header class="top">
     <div class="marca"><svg><use href="#logo"/></svg>NeuroAcervo</div>
+    <nav class="nav" id="nav" aria-label="Seções">
+      <a href="#inicio" data-pg="inicio"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></a>
+      <a href="#vendas" data-pg="vendas"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Vendas</span></a>
+      <a href="#lucro" data-pg="lucro"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><span>Lucro</span></a>
+      <a href="#saques" data-pg="saques"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 11h18M7 15h3"/></svg><span>Saques</span></a>
+      <a href="#clientes" data-pg="clientes"><svg viewBox="0 0 24 24"><path d="M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM21 19v-1a4 4 0 0 0-3-3.9M16 3.1a3.5 3.5 0 0 1 0 6.8"/></svg><span>Clientes</span></a>
+      <a href="#produtos" data-pg="produtos"><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg><span>Produtos</span></a>
+    </nav>
     <button class="btn ghost" type="button" id="btn-sair">Sair</button>
   </header>
-  <h1>Painel de <em class="s">vendas</em></h1>
-  <p class="lede" id="lede">Carregando…</p>
+
   <div class="bar">
     <div class="seg" role="group" aria-label="Plataforma" id="filtro">
       <button type="button" data-plat="" aria-pressed="true">Combinado</button>
@@ -147,58 +181,122 @@ input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--green)}
     <span class="vivo" id="vivo"><i></i><span>conectando</span></span>
   </div>
 
-  <p class="kick">Vendas</p>
-  <div class="cards" id="kpis"></div>
-
-  <p class="kick">Quando posso sacar</p>
-  <div class="cards" id="saque"></div>
-  <section class="card bloco">
-    <h2>Agenda de <em class="s">liberação</em></h2>
-    <div class="tw"><table><thead><tr><th>Data</th><th class="n">Cakto</th><th class="n">Hotmart</th><th class="n">Total</th><th>De onde vem</th></tr></thead><tbody id="tab-lib"></tbody></table></div>
-    <p class="nota">Estimativa pelos prazos públicos. Cakto: Pix em 1 dia (10% fica na reserva por 35 dias), boleto em 3 dias, cartão e Pix parcelado em 15 dias (20% na reserva por 35 dias). Hotmart: Pix e boleto em 2 dias, cartão em 30 dias. Se a sua conta tiver outro prazo ou antecipação, o valor exato está em Financeiro na Cakto e em Carteira na Hotmart. Saques já feitos não aparecem aqui.</p>
-  </section>
-
-  <section class="card bloco">
-    <h2>Vendas de <em class="s">cada dia</em></h2>
-    <div class="tw"><table><thead><tr><th>Dia</th><th class="n">Vendas</th><th class="n">Líquido</th><th>O que vendeu</th></tr></thead><tbody id="tab-dia"></tbody></table></div>
-  </section>
-
-  <section class="card bloco">
-    <h2>Receita por dia · <em class="s">30 dias</em></h2>
-    <div class="legend" id="legenda"></div>
-    <div class="chart" id="chart-dia" role="img" aria-label="Barras com a receita líquida de cada dia dos últimos 30 dias"></div>
-  </section>
-
-  <div class="grid2">
-    <section class="card">
-      <h2>Por <em class="s">produto</em></h2>
-      <div class="tw"><table><thead><tr><th>Produto</th><th class="n">Vendas</th><th class="n">Líquido</th></tr></thead><tbody id="tab-prod"></tbody></table></div>
+  <!-- INÍCIO -->
+  <section class="pg" data-pg="inicio">
+    <h1>Olá, <em class="s">Arlindo</em></h1>
+    <p class="lede" id="lede">Carregando…</p>
+    <p class="kick">Vendas</p>
+    <div class="cards" id="kpis"></div>
+    <div class="grid2">
+      <section class="card">
+        <h2>Próximo <em class="s">saque</em></h2>
+        <div id="resumo-saque"></div>
+        <a class="mais" href="#saques">Ver agenda completa →</a>
+      </section>
+      <section class="card">
+        <h2>Precisa de <em class="s">atenção</em></h2>
+        <div id="atencao"></div>
+        <a class="mais" href="#clientes">Ir para clientes →</a>
+      </section>
+    </div>
+    <section class="card bloco">
+      <h2>Últimas <em class="s">vendas</em></h2>
+      <div class="tw"><table><thead><tr><th>Quando</th><th>Produto</th><th>Situação</th><th class="n">Líquido</th></tr></thead><tbody id="tab-ult5"></tbody></table></div>
+      <a class="mais" href="#vendas">Ver todas →</a>
     </section>
-    <section class="card">
-      <h2>De onde <em class="s">vieram</em></h2>
-      <div class="tw"><table><thead><tr><th>Origem</th><th class="n">Vendas</th><th class="n">Líquido</th></tr></thead><tbody id="tab-orig"></tbody></table></div>
+  </section>
+
+  <!-- VENDAS -->
+  <section class="pg" data-pg="vendas">
+    <h1>Vendas</h1>
+    <p class="lede">Dia a dia, por produto e de onde vieram.</p>
+    <section class="card bloco">
+      <h2>Receita por dia · <em class="s">30 dias</em></h2>
+      <div class="legend" id="legenda"></div>
+      <div class="chart" id="chart-dia" role="img" aria-label="Barras com a receita líquida de cada dia dos últimos 30 dias"></div>
     </section>
-  </div>
-
-  <section class="card bloco">
-    <h2>Contatos e <em class="s">mensagens</em></h2>
-    <p class="nota" style="margin:0 0 12px">O botão do WhatsApp abre a conversa com o texto pronto; você confere e envia.</p>
-    <div class="tabs" role="group" aria-label="Situação" id="abas"></div>
-    <div class="ct" id="lista-contatos"></div>
+    <section class="card bloco">
+      <h2>Vendas de <em class="s">cada dia</em></h2>
+      <div class="tw"><table><thead><tr><th>Dia</th><th class="n">Vendas</th><th class="n">Líquido</th><th>O que vendeu</th></tr></thead><tbody id="tab-dia"></tbody></table></div>
+    </section>
+    <div class="grid2">
+      <section class="card">
+        <h2>Por <em class="s">produto</em></h2>
+        <div class="tw"><table><thead><tr><th>Produto</th><th class="n">Vendas</th><th class="n">Líquido</th></tr></thead><tbody id="tab-prod"></tbody></table></div>
+      </section>
+      <section class="card">
+        <h2>De onde <em class="s">vieram</em></h2>
+        <div class="tw"><table><thead><tr><th>Origem</th><th class="n">Vendas</th><th class="n">Líquido</th></tr></thead><tbody id="tab-orig"></tbody></table></div>
+      </section>
+    </div>
+    <section class="card bloco">
+      <h2>Todas as <em class="s">movimentações</em></h2>
+      <p class="nota" style="margin:0 0 8px">Vendas, Pix gerados, carrinhos abandonados, recusas e reembolsos.</p>
+      <div class="tw"><table><thead><tr><th>Quando</th><th>Plataforma</th><th>Produto</th><th>Situação</th><th>Pagamento</th><th class="n">Líquido</th></tr></thead><tbody id="tab-ult"></tbody></table></div>
+    </section>
   </section>
 
-  <section class="card bloco">
-    <h2>Últimas <em class="s">movimentações</em></h2>
-    <div class="tw"><table><thead><tr><th>Quando</th><th>Plataforma</th><th>Produto</th><th>Situação</th><th>Pagamento</th><th class="n">Líquido</th></tr></thead><tbody id="tab-ult"></tbody></table></div>
+  <!-- LUCRO -->
+  <section class="pg" data-pg="lucro">
+    <h1>Lucro <em class="s">real</em></h1>
+    <p class="lede">O que sobra das vendas depois das taxas das plataformas e do que foi gasto no Meta Ads. Considera Cakto e Hotmart juntos.</p>
+    <div class="seg bloco" role="group" aria-label="Período" id="periodo-lucro">
+      <button type="button" data-p="hoje" aria-pressed="false">Hoje</button>
+      <button type="button" data-p="7d" aria-pressed="false">7 dias</button>
+      <button type="button" data-p="30d" aria-pressed="false">30 dias</button>
+      <button type="button" data-p="mes" aria-pressed="true">Este mês</button>
+    </div>
+    <div class="cards bloco" id="lucro-cards"></div>
+    <section class="card bloco">
+      <h2>Dia a <em class="s">dia</em></h2>
+      <div class="tw"><table><thead><tr><th>Dia</th><th class="n">Vendas</th><th class="n">Receita líquida</th><th class="n">Meta Ads</th><th class="n">Lucro</th><th class="n">Retorno</th></tr></thead><tbody id="tab-lucro"></tbody></table></div>
+      <p class="nota">Retorno = receita líquida dividida pelo gasto (2,0x quer dizer que cada R$ 1 em anúncio voltou R$ 2). O gasto vem do relatório do Gerenciador de Anúncios, sem os impostos que o Meta cobra à parte na fatura. O gasto de hoje vai mudando ao longo do dia: atualize abaixo quando quiser.</p>
+    </section>
+    <section class="card bloco">
+      <h2>Registrar <em class="s">gasto</em></h2>
+      <form id="form-gasto" class="fg">
+        <div><label for="g-dia">Dia</label><input id="g-dia" type="date" required></div>
+        <div><label for="g-valor">Valor gasto (R$)</label><input id="g-valor" type="text" inputmode="decimal" placeholder="0,00" required></div>
+        <button class="btn" type="submit">Salvar</button>
+      </form>
+      <p class="nota" id="g-msg">Se o dia já tiver um valor, ele é substituído.</p>
+    </section>
   </section>
 
-  <section class="card bloco">
-    <h2>Produtos e <em class="s">checkouts</em></h2>
-    <div class="tw"><table><thead><tr><th>Produto</th><th class="n">Cakto</th><th class="n">Hotmart</th><th>Links</th></tr></thead><tbody id="tab-cat"></tbody></table></div>
+  <!-- SAQUES -->
+  <section class="pg" data-pg="saques">
+    <h1>Quando posso <em class="s">sacar</em></h1>
+    <p class="lede">Quanto do dinheiro das vendas já está livre e quando o resto libera.</p>
+    <div class="cards bloco" id="saque"></div>
+    <section class="card bloco">
+      <h2>Agenda de <em class="s">liberação</em></h2>
+      <div class="tw"><table><thead><tr><th>Data</th><th class="n">Cakto</th><th class="n">Hotmart</th><th class="n">Total</th><th>De onde vem</th></tr></thead><tbody id="tab-lib"></tbody></table></div>
+      <p class="nota">Estimativa pelos prazos públicos. Cakto: Pix em 1 dia (10% fica na reserva por 35 dias), boleto em 3 dias, cartão e Pix parcelado em 15 dias (20% na reserva por 35 dias). Hotmart: Pix e boleto em 2 dias, cartão em 30 dias. Se a sua conta tiver outro prazo ou antecipação, o valor exato está em Financeiro na Cakto e em Carteira na Hotmart. Saques já feitos não aparecem aqui.</p>
+    </section>
   </section>
 
-  <p class="kick">Atalhos</p>
-  <div class="links" id="links"></div>
+  <!-- CLIENTES -->
+  <section class="pg" data-pg="clientes">
+    <h1>Clientes e <em class="s">mensagens</em></h1>
+    <p class="lede">Cada pessoa com a mensagem pronta para a situação dela. O WhatsApp abre com o texto escrito; você confere e envia.</p>
+    <section class="card bloco">
+      <div class="tabs" role="group" aria-label="Situação" id="abas"></div>
+      <div class="ct" id="lista-contatos"></div>
+    </section>
+  </section>
+
+  <!-- PRODUTOS -->
+  <section class="pg" data-pg="produtos">
+    <h1>Produtos e <em class="s">atalhos</em></h1>
+    <p class="lede">Preços, checkouts e os painéis que você usa no dia a dia.</p>
+    <section class="card bloco">
+      <h2>Produtos e <em class="s">checkouts</em></h2>
+      <div class="tw"><table><thead><tr><th>Produto</th><th class="n">Cakto</th><th class="n">Hotmart</th><th>Links</th></tr></thead><tbody id="tab-cat"></tbody></table></div>
+    </section>
+    <p class="kick">Atalhos</p>
+    <div class="links" id="links"></div>
+  </section>
+
   <p class="nota" id="rodape"></p>
 </main>
 
@@ -222,7 +320,7 @@ const el = (tag, attrs, ...kids) => { const e = document.createElement(tag); if 
 const aprovada = (r) => r.status === 'aprovada' || r.status === 'recuperado';
 const ROTULO = {aprovada: ['Aprovada', 'st-ok'], recuperado: ['Recuperada', 'st-ok'], reembolsada: ['Reembolsada', 'st-bad'], chargeback: ['Chargeback', 'st-bad'], 'pedido de reembolso': ['Pediu reembolso', 'st-warn'], pendente: ['Aguardando pagamento', 'st-warn'], recusada: ['Recusada', 'st-bad'], cancelada: ['Cancelada', 'st-bad'], expirada: ['Expirada', 'st-warn'], abandono: ['Abandonou o carrinho', 'st-warn']};
 
-let VENDAS = [], TESTES = [], CATALOGO = [], LINKS = [], PLAT = '', ABA = 'compraram', ultimaCarga = null;
+let GASTOS = new Map(), PER_LUCRO = 'mes', PAGINA = 'inicio', VENDAS = [], TESTES = [], CATALOGO = [], LINKS = [], PLAT = '', ABA = 'compraram', ultimaCarga = null;
 try { PLAT = localStorage.getItem('painel_plat') || ''; } catch (e) {}
 
 /* ---------- login ---------- */
@@ -283,10 +381,11 @@ async function iniciar() {
 async function carregar() {
   $('btn-atualizar').disabled = true;
   try {
-    const [v, t, c] = await Promise.all([
+    const [v, t, c, g] = await Promise.all([
       SB.from('vendas').select('id,criado_em,plataforma,produto,status,valor,valor_liquido,metodo,origem,cliente_nome,cliente_email,cliente_telefone,checkout_url').order('criado_em', {ascending: false}).limit(3000),
       SB.from('wisc_testes').select('email,nome,celular,usadas,limite,criado_em').order('criado_em', {ascending: false}).limit(500),
-      SB.from('painel_config').select('chave,valor')
+      SB.from('painel_config').select('chave,valor'),
+      SB.from('gastos_ads').select('dia,valor').order('dia', {ascending: false}).limit(1000)
     ]);
     if (v.error) throw v.error;
     VENDAS = (v.data || []).map((r) => ({
@@ -298,6 +397,7 @@ async function carregar() {
     }));
     TESTES = t.error ? [] : (t.data || []).map((r) => ({...r, usadas: Number(r.usadas) || 0, limite: Number(r.limite) || 2}));
     for (const row of (c.data || [])) { if (row.chave === 'catalogo') CATALOGO = row.valor; if (row.chave === 'links') LINKS = row.valor; }
+    GASTOS = new Map((g && !g.error ? g.data : []).map((r) => [r.dia, Number(r.valor) || 0]));
     ultimaCarga = new Date();
     desenhar();
   } catch (e) {
@@ -309,6 +409,7 @@ function ligarTempoReal() {
   if (canal) return;
   canal = SB.channel('painel-vendas')
     .on('postgres_changes', {event: '*', schema: 'public', table: 'vendas'}, () => { clearTimeout(atraso); atraso = setTimeout(carregar, 800); })
+    .on('postgres_changes', {event: '*', schema: 'public', table: 'gastos_ads'}, () => { clearTimeout(atraso); atraso = setTimeout(carregar, 800); })
     .subscribe((st) => { const on = st === 'SUBSCRIBED'; $('vivo').classList.toggle('on', on); $('vivo').querySelector('span').textContent = on ? 'ao vivo' : 'reconectando'; });
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !$('app').classList.contains('hide') && (!ultimaCarga || Date.now() - ultimaCarga > 60000)) carregar(); });
@@ -351,8 +452,9 @@ function desenhar() {
   const [nT, vT] = soma(aprovada);
   const [nR, vR] = soma((r) => r.status === 'reembolsada' || r.status === 'chargeback');
   $('lede').innerHTML = '';
-  $('lede').append('Hoje: ', el('b', {text: nH + (nH === 1 ? ' venda' : ' vendas')}), ', ', el('b', {text: BRL(vH)}), ' líquidos' + (PLAT ? ' na ' + PLAT : '') + '. Desde o início: ', el('b', {text: BRL(vT)}), ' em ' + plural(nT, 'venda', 'vendas') + '.');
+  $('lede').append('Hoje, ' + new Intl.DateTimeFormat('pt-BR', {timeZone: TZ, day: 'numeric', month: 'long'}).format(new Date()) + ': ', el('b', {text: nH + (nH === 1 ? ' venda' : ' vendas')}), ', ', el('b', {text: BRL(vH)}), ' líquidos' + (PLAT ? ' na ' + PLAT : '') + '. Desde o início: ', el('b', {text: BRL(vT)}), ' em ' + plural(nT, 'venda', 'vendas') + '.');
   $('kpis').replaceChildren(card('Hoje', BRL(vH), plural(nH, 'venda', 'vendas')), card('Últimos 7 dias', BRL(v7), plural(n7, 'venda', 'vendas')), card('Este mês', BRL(vM), plural(nM, 'venda', 'vendas')), card('Desde o início', BRL(vT), plural(nT, 'venda', 'vendas')), card('Reembolsos', BRL(vR), plural(nR, 'devolvida', 'devolvidas'), 'bad'));
+  { const L = calcLucro('mes'); $('kpis').append(card('Lucro do mês', BRL(L.lucro), 'depois de ' + BRL(L.gasto) + ' em anúncios', L.lucro >= 0 ? 'lucro-pos' : 'lucro-neg')); }
 
   // liberação
   const ps = parcelas(vs), d7 = addDias(hoje, 7);
@@ -394,6 +496,8 @@ function desenhar() {
     tu.append(el('tr', null, el('td', {text: q.slice(8, 10) + '/' + q.slice(5, 7) + ' ' + q.slice(11, 16)}), el('td', {text: r.plataforma}), el('td', {text: curto(r.produto)}), el('td', {class: cls, text: rot}), el('td', {text: r.metodo || '—'}), el('td', {class: 'n', text: BRL(r.liquido)}))); }
   if (!vs.length) linhaVazia(tu, 6, 'Nenhuma movimentação.');
 
+  desenharInicio(vs, ps, hoje);
+  desenharLucro();
   desenharContatos();
   desenharCatalogo();
   $('rodape').textContent = 'Atualizado às ' + new Intl.DateTimeFormat('pt-BR', {timeZone: TZ, hour: '2-digit', minute: '2-digit'}).format(ultimaCarga || new Date()) + '. Novas vendas entram sozinhas enquanto o painel está aberto.';
@@ -420,6 +524,84 @@ function desenharGrafico(vs, hoje) {
   });
   $('chart-dia').replaceChildren(svg);
 }
+
+
+/* ---------- início ---------- */
+function desenharInicio(vs, ps, hoje) {
+  const fut = new Map(); for (const p of ps) if (p.data >= hoje) fut.set(p.data, (fut.get(p.data) || 0) + p.valor);
+  const prox = [...fut].sort((a, b) => a[0] < b[0] ? -1 : 1).slice(0, 4);
+  const rs = $('resumo-saque'); rs.replaceChildren();
+  if (!prox.length) rs.append(el('p', {class: 'vazio', text: 'Nada a liberar por enquanto.'}));
+  else {
+    rs.append(el('div', {class: 'big', text: BRL(prox[0][1])}), el('p', {class: 'nota', style: 'margin:2px 0 8px', text: 'libera ' + fmtDia(prox[0][0]).toLowerCase() + ' (estimativa)'}));
+    const ul = el('ul', {class: 'lista'}); for (const [d, v] of prox.slice(1)) ul.append(el('li', null, el('span', {text: fmtDia(d)}), el('span', {class: 'n', text: BRL(v)}))); rs.append(ul);
+  }
+  const at = $('atencao'); at.replaceChildren();
+  const conta = (st) => new Set(doFiltro().filter((r) => st.includes(r.status)).map((r) => r.email || r.id)).size;
+  const itens = [['abandonaram', 'Carrinhos abandonados', conta(['abandono'])], ['pendentes', 'Pix ou boleto sem pagar', conta(['pendente'])], ['reembolsos', 'Reembolsos e recusas (30 dias)', new Set(doFiltro().filter((r) => GRUPO.reembolsos.includes(r.status) && r.quando.slice(0, 10) >= addDias(hoje, -29)).map((r) => r.email || r.id)).size],
+    ['testes', 'Teste grátis sem compra', pessoasDa('testes').filter((p) => !p.comprou).length]];
+  const ul = el('ul', {class: 'lista'});
+  for (const [aba, nome, n] of itens) { const a = el('a', {href: '#clientes', text: nome}); a.onclick = () => { ABA = aba; }; ul.append(el('li', null, a, el('span', {class: 'n', text: String(n)}))); }
+  at.append(ul);
+  const t5 = $('tab-ult5'); t5.replaceChildren();
+  const ult = vs.filter(aprovada).slice(0, 6);
+  if (!ult.length) linhaVazia(t5, 4, 'Nenhuma venda ainda.');
+  for (const r of ult) { const q = r.quando; t5.append(el('tr', null, el('td', {text: fmtDia(q.slice(0, 10)) + ' ' + q.slice(11, 16)}), el('td', {text: curto(r.produto) + (PLAT ? '' : ' · ' + r.plataforma)}), el('td', {class: 'st-ok', text: 'Aprovada'}), el('td', {class: 'n', text: BRL(r.liquido)}))); }
+}
+
+/* ---------- lucro ---------- */
+function janela(per) { const h = hojeYMD(); if (per === 'hoje') return [h, h]; if (per === '7d') return [addDias(h, -6), h]; if (per === '30d') return [addDias(h, -29), h]; return [h.slice(0, 8) + '01', h]; }
+function calcLucro(per) {
+  const [a, b] = janela(per); let rec = 0, n = 0, gasto = 0;
+  for (const r of VENDAS) { if (!aprovada(r)) continue; const d = r.quando.slice(0, 10); if (d >= a && d <= b) { rec += r.liquido; n++; } }
+  for (const [d, v] of GASTOS) if (d >= a && d <= b) gasto += v;
+  return {rec, n, gasto, lucro: rec - gasto, roas: gasto > 0 ? rec / gasto : null, cpa: n ? gasto / n : null};
+}
+const fmtX = (x) => x == null ? '—' : x.toLocaleString('pt-BR', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + 'x';
+function desenharLucro() {
+  document.querySelectorAll('#periodo-lucro button').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.p === PER_LUCRO)); b.onclick = () => { PER_LUCRO = b.dataset.p; desenharLucro(); }; });
+  const L = calcLucro(PER_LUCRO);
+  $('lucro-cards').replaceChildren(
+    card('Lucro real', BRL(L.lucro), L.lucro >= 0 ? 'sobrou no período' : 'faltou no período', 'hero'),
+    card('Receita líquida', BRL(L.rec), plural(L.n, 'venda', 'vendas') + ', já sem as taxas'),
+    card('Gasto no Meta Ads', BRL(L.gasto), L.cpa != null ? BRL(L.cpa) + ' por venda' : 'sem vendas no período'),
+    card('Retorno', fmtX(L.roas), L.roas != null ? 'cada R$ 1 voltou ' + BRL(L.roas) : 'sem gasto no período'));
+  const h = hojeYMD(), tb = $('tab-lucro'); tb.replaceChildren();
+  const dias = new Map();
+  for (let i = 0; i < 30; i++) dias.set(addDias(h, -i), {n: 0, rec: 0});
+  for (const r of VENDAS) { if (!aprovada(r)) continue; const o = dias.get(r.quando.slice(0, 10)); if (o) { o.n++; o.rec += r.liquido; } }
+  let algum = false;
+  for (const [d, o] of dias) {
+    const g = GASTOS.get(d) || 0; if (!o.n && !g) continue; algum = true;
+    const lu = o.rec - g;
+    tb.append(el('tr', {class: d === h ? 'hoje' : ''}, el('td', {text: fmtDia(d)}), el('td', {class: 'n', text: String(o.n)}), el('td', {class: 'n', text: BRL(o.rec)}), el('td', {class: 'n', text: g ? BRL(g) : '—'}),
+      el('td', {class: 'n ' + (lu >= 0 ? 'st-ok' : 'st-bad'), text: BRL(lu)}), el('td', {class: 'n', text: g ? fmtX(o.rec / g) : '—'})));
+  }
+  if (!algum) linhaVazia(tb, 6, 'Sem vendas nem gastos nos últimos 30 dias.');
+  if (!$('g-dia').value) $('g-dia').value = h;
+}
+$('g-dia').addEventListener('change', () => { const v = GASTOS.get($('g-dia').value); $('g-valor').value = v != null ? v.toFixed(2).replace('.', ',') : ''; });
+$('form-gasto').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const dia = $('g-dia').value, valor = Number(String($('g-valor').value).replace(/\./g, '').replace(',', '.')), msg = $('g-msg');
+  if (!dia || !isFinite(valor) || valor < 0) { msg.className = 'erro'; msg.textContent = 'Confira o dia e o valor.'; return; }
+  const {error} = await SB.from('gastos_ads').upsert({dia, plataforma: 'Meta Ads', valor: Math.round(valor * 100) / 100, fonte: 'manual', atualizado_em: new Date().toISOString()});
+  if (error) { msg.className = 'erro'; msg.textContent = 'Não foi possível salvar: ' + error.message; return; }
+  msg.className = 'ok'; msg.textContent = 'Gasto de ' + fmtDia(dia).toLowerCase() + ' salvo: ' + BRL(valor) + '.';
+  await carregar();
+});
+
+/* ---------- navegação ---------- */
+const PAGINAS = ['inicio', 'vendas', 'lucro', 'saques', 'clientes', 'produtos'];
+function irPara() {
+  const h = (location.hash || '').replace('#', ''); PAGINA = PAGINAS.includes(h) ? h : 'inicio';
+  document.querySelectorAll('.pg').forEach((s) => s.classList.toggle('ativa', s.dataset.pg === PAGINA));
+  document.querySelectorAll('#nav a').forEach((a) => { if (a.dataset.pg === PAGINA) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (PAGINA === 'clientes' && VENDAS.length) desenharContatos();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', irPara);
+irPara();
 
 /* ---------- contatos ---------- */
 const CORRIGIR = 'netto01.github.io/wisc-iv-express/corrigir';

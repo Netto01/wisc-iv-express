@@ -112,6 +112,24 @@ tr.passado td{opacity:.55}
 @media (max-width:760px){.nav a span{font-size:10.5px}}
 #kpis{grid-template-columns:repeat(3,1fr)}
 @media (max-width:560px){#kpis{grid-template-columns:1fr 1fr}}
+.periodo{display:none;margin-top:12px;gap:10px;align-items:center;flex-wrap:wrap}
+body.com-periodo .periodo{display:flex}
+.periodo .seg{overflow-x:auto;max-width:100%;scrollbar-width:none}
+.periodo .seg button{white-space:nowrap}
+.datas{display:none;gap:8px}
+.datas.on{display:flex}
+.datas label{margin:0;display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-family:var(--text);font-size:13px;color:var(--mute)}
+.datas input{padding:8px 10px;font-size:15px;width:auto}
+.per-txt{margin:0;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.lucro-box{margin-top:18px;background:var(--green);color:#fff;display:grid;grid-template-columns:auto 1fr;gap:18px 28px;align-items:center}
+.lucro-box .k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+.lucro-box .v{font-family:var(--disp);font-weight:800;letter-spacing:-.045em;font-size:clamp(34px,8vw,52px);line-height:1;color:var(--lime);margin-top:6px;white-space:nowrap}
+.lucro-box .v.neg{color:#ffd2c7}
+.lucro-box .conta{display:grid;grid-template-columns:1fr auto;gap:6px 18px;font-size:14px;max-width:420px}
+.lucro-box .conta span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.lucro-box .conta .tot{border-top:1px solid rgba(255,255,255,.35);padding-top:6px;font-weight:800;color:var(--lime)}
+.lucro-box .rod{grid-column:1/-1;font-size:12px;color:rgba(255,255,255,.78);margin:0}
+@media (max-width:620px){.lucro-box{grid-template-columns:1fr}.datas.on{display:grid;grid-template-columns:1fr 1fr;width:100%}.datas label{flex-direction:column;align-items:stretch;gap:3px}.datas input{width:100%;min-width:0}}
 /* login */
 #login{min-height:100vh;display:grid;place-items:center;padding:20px}
 .lbox{width:100%;max-width:380px;background:var(--card);border-radius:22px;padding:26px 24px;box-shadow:0 4px 0 rgba(21,20,15,.07),0 22px 40px rgba(21,20,15,.12),inset 0 0 0 1px rgba(21,20,15,.05);position:relative}
@@ -180,13 +198,28 @@ input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--green)}
     <button class="btn" type="button" id="btn-atualizar">Atualizar</button>
     <span class="vivo" id="vivo"><i></i><span>conectando</span></span>
   </div>
+  <div class="periodo" id="periodo">
+    <div class="seg" role="group" aria-label="Período" id="per-preset">
+      <button type="button" data-p="hoje">Hoje</button>
+      <button type="button" data-p="ontem">Ontem</button>
+      <button type="button" data-p="7d">7 dias</button>
+      <button type="button" data-p="mes">Este mês</button>
+      <button type="button" data-p="mespass">Mês passado</button>
+      <button type="button" data-p="custom">Escolher</button>
+    </div>
+    <div class="datas" id="per-datas">
+      <label><span>Dia</span><input type="date" id="per-de"></label>
+      <label><span>até (opcional)</span><input type="date" id="per-ate"></label>
+    </div>
+    <p class="per-txt" id="per-txt"></p>
+  </div>
 
   <!-- INÍCIO -->
   <section class="pg" data-pg="inicio">
     <h1>Olá, <em class="s">Arlindo</em></h1>
     <p class="lede" id="lede">Carregando…</p>
-    <p class="kick">Vendas</p>
-    <div class="cards" id="kpis"></div>
+    <section class="card lucro-box" id="lucro-inicio"></section>
+    <div class="cards bloco" id="kpis"></div>
     <div class="grid2">
       <section class="card">
         <h2>Próximo <em class="s">saque</em></h2>
@@ -200,8 +233,8 @@ input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--green)}
       </section>
     </div>
     <section class="card bloco">
-      <h2>Últimas <em class="s">vendas</em></h2>
-      <div class="tw"><table><thead><tr><th>Quando</th><th>Produto</th><th>Situação</th><th class="n">Líquido</th></tr></thead><tbody id="tab-ult5"></tbody></table></div>
+      <h2>Vendas do <em class="s">período</em></h2>
+      <div class="tw"><table><thead><tr><th>Quando</th><th>Produto</th><th>Pagamento</th><th class="n">Preço</th><th class="n">Taxa</th><th class="n">Líquido</th></tr></thead><tbody id="tab-ult5"></tbody></table></div>
       <a class="mais" href="#vendas">Ver todas →</a>
     </section>
   </section>
@@ -239,17 +272,11 @@ input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--green)}
   <!-- LUCRO -->
   <section class="pg" data-pg="lucro">
     <h1>Lucro <em class="s">real</em></h1>
-    <p class="lede">O que sobra das vendas depois das taxas das plataformas e do que foi gasto no Meta Ads. Considera Cakto e Hotmart juntos.</p>
-    <div class="seg bloco" role="group" aria-label="Período" id="periodo-lucro">
-      <button type="button" data-p="hoje" aria-pressed="false">Hoje</button>
-      <button type="button" data-p="7d" aria-pressed="false">7 dias</button>
-      <button type="button" data-p="30d" aria-pressed="false">30 dias</button>
-      <button type="button" data-p="mes" aria-pressed="true">Este mês</button>
-    </div>
+    <p class="lede">O que sobra das vendas depois das taxas das plataformas e do que foi gasto no Meta Ads, no período escolhido acima. Considera Cakto e Hotmart juntos.</p>
     <div class="cards bloco" id="lucro-cards"></div>
     <section class="card bloco">
       <h2>Dia a <em class="s">dia</em></h2>
-      <div class="tw"><table><thead><tr><th>Dia</th><th class="n">Vendas</th><th class="n">Receita líquida</th><th class="n">Meta Ads</th><th class="n">Lucro</th><th class="n">Retorno</th></tr></thead><tbody id="tab-lucro"></tbody></table></div>
+      <div class="tw"><table><thead><tr><th>Dia</th><th class="n">Vendas</th><th class="n">Vendido</th><th class="n">Taxas</th><th class="n">Meta Ads</th><th class="n">Lucro</th><th class="n">Retorno</th></tr></thead><tbody id="tab-lucro"></tbody></table></div>
       <p class="nota">Retorno = receita líquida dividida pelo gasto (2,0x quer dizer que cada R$ 1 em anúncio voltou R$ 2). O gasto vem do relatório do Gerenciador de Anúncios, sem os impostos que o Meta cobra à parte na fatura. O gasto de hoje vai mudando ao longo do dia: atualize abaixo quando quiser.</p>
     </section>
     <section class="card bloco">
@@ -320,8 +347,8 @@ const el = (tag, attrs, ...kids) => { const e = document.createElement(tag); if 
 const aprovada = (r) => r.status === 'aprovada' || r.status === 'recuperado';
 const ROTULO = {aprovada: ['Aprovada', 'st-ok'], recuperado: ['Recuperada', 'st-ok'], reembolsada: ['Reembolsada', 'st-bad'], chargeback: ['Chargeback', 'st-bad'], 'pedido de reembolso': ['Pediu reembolso', 'st-warn'], pendente: ['Aguardando pagamento', 'st-warn'], recusada: ['Recusada', 'st-bad'], cancelada: ['Cancelada', 'st-bad'], expirada: ['Expirada', 'st-warn'], abandono: ['Abandonou o carrinho', 'st-warn']};
 
-let GASTOS = new Map(), PER_LUCRO = 'mes', PAGINA = 'inicio', VENDAS = [], TESTES = [], CATALOGO = [], LINKS = [], PLAT = '', ABA = 'compraram', ultimaCarga = null;
-try { PLAT = localStorage.getItem('painel_plat') || ''; } catch (e) {}
+let GASTOS = new Map(), PER = {p: 'hoje', de: '', ate: ''}, PAGINA = 'inicio', VENDAS = [], TESTES = [], CATALOGO = [], LINKS = [], PLAT = '', ABA = 'compraram', ultimaCarga = null;
+try { PLAT = localStorage.getItem('painel_plat') || ''; const sp = JSON.parse(localStorage.getItem('painel_per') || 'null'); if (sp && sp.p) PER = sp; } catch (e) {}
 
 /* ---------- login ---------- */
 function mostrarLogin(modo) {
@@ -391,7 +418,7 @@ async function carregar() {
     VENDAS = (v.data || []).map((r) => ({
       id: r.id, quando: fmtQuando.format(new Date(r.criado_em)).replace(' ', 'T'), plataforma: r.plataforma,
       produto: (String(r.produto || '').split(' |')[0] || '(sem nome)').trim(), status: r.status,
-      liquido: Math.round(Number(r.valor_liquido != null ? r.valor_liquido : r.valor || 0) * 100) / 100,
+      liquido: Math.round(Number(r.valor_liquido != null ? r.valor_liquido : r.valor || 0) * 100) / 100, valor: r.valor == null ? null : Number(r.valor),
       metodo: r.metodo || '', origem: /^(facebook|fb|instagram|ig|meta)$/i.test(r.origem || '') ? 'Meta Ads' : (r.origem || 'Direto'),
       nome: r.cliente_nome || '', email: r.cliente_email || '', telefone: r.cliente_telefone || '', checkout: r.checkout_url || ''
     }));
@@ -453,8 +480,7 @@ function desenhar() {
   const [nR, vR] = soma((r) => r.status === 'reembolsada' || r.status === 'chargeback');
   $('lede').innerHTML = '';
   $('lede').append('Hoje, ' + new Intl.DateTimeFormat('pt-BR', {timeZone: TZ, day: 'numeric', month: 'long'}).format(new Date()) + ': ', el('b', {text: nH + (nH === 1 ? ' venda' : ' vendas')}), ', ', el('b', {text: BRL(vH)}), ' líquidos' + (PLAT ? ' na ' + PLAT : '') + '. Desde o início: ', el('b', {text: BRL(vT)}), ' em ' + plural(nT, 'venda', 'vendas') + '.');
-  $('kpis').replaceChildren(card('Hoje', BRL(vH), plural(nH, 'venda', 'vendas')), card('Últimos 7 dias', BRL(v7), plural(n7, 'venda', 'vendas')), card('Este mês', BRL(vM), plural(nM, 'venda', 'vendas')), card('Desde o início', BRL(vT), plural(nT, 'venda', 'vendas')), card('Reembolsos', BRL(vR), plural(nR, 'devolvida', 'devolvidas'), 'bad'));
-  { const L = calcLucro('mes'); $('kpis').append(card('Lucro do mês', BRL(L.lucro), 'depois de ' + BRL(L.gasto) + ' em anúncios', L.lucro >= 0 ? 'lucro-pos' : 'lucro-neg')); }
+  desenharPeriodo(vs);
 
   // liberação
   const ps = parcelas(vs), d7 = addDias(hoje, 7);
@@ -543,41 +569,104 @@ function desenharInicio(vs, ps, hoje) {
   const ul = el('ul', {class: 'lista'});
   for (const [aba, nome, n] of itens) { const a = el('a', {href: '#clientes', text: nome}); a.onclick = () => { ABA = aba; }; ul.append(el('li', null, a, el('span', {class: 'n', text: String(n)}))); }
   at.append(ul);
-  const t5 = $('tab-ult5'); t5.replaceChildren();
-  const ult = vs.filter(aprovada).slice(0, 6);
-  if (!ult.length) linhaVazia(t5, 4, 'Nenhuma venda ainda.');
-  for (const r of ult) { const q = r.quando; t5.append(el('tr', null, el('td', {text: fmtDia(q.slice(0, 10)) + ' ' + q.slice(11, 16)}), el('td', {text: curto(r.produto) + (PLAT ? '' : ' · ' + r.plataforma)}), el('td', {class: 'st-ok', text: 'Aprovada'}), el('td', {class: 'n', text: BRL(r.liquido)}))); }
 }
 
 /* ---------- lucro ---------- */
-function janela(per) { const h = hojeYMD(); if (per === 'hoje') return [h, h]; if (per === '7d') return [addDias(h, -6), h]; if (per === '30d') return [addDias(h, -29), h]; return [h.slice(0, 8) + '01', h]; }
-function calcLucro(per) {
-  const [a, b] = janela(per); let rec = 0, n = 0, gasto = 0;
-  for (const r of VENDAS) { if (!aprovada(r)) continue; const d = r.quando.slice(0, 10); if (d >= a && d <= b) { rec += r.liquido; n++; } }
+/* ---------- período ---------- */
+function intervalo() {
+  const h = hojeYMD();
+  switch (PER.p) {
+    case 'ontem': return [addDias(h, -1), addDias(h, -1)];
+    case '7d': return [addDias(h, -6), h];
+    case 'mes': return [h.slice(0, 8) + '01', h];
+    case 'mespass': { const ini = addDias(h.slice(0, 8) + '01', -1).slice(0, 8) + '01'; return [ini, addDias(h.slice(0, 8) + '01', -1)]; }
+    case 'custom': { let a = PER.de || h, b = PER.ate || a; if (b < a) [a, b] = [b, a]; return [a, b]; }
+    default: return [h, h];
+  }
+}
+const fmtCurta = (ymd) => ymd.slice(8, 10) + '/' + ymd.slice(5, 7) + (ymd.slice(0, 4) !== hojeYMD().slice(0, 4) ? '/' + ymd.slice(0, 4) : '');
+function textoPeriodo() { const [a, b] = intervalo(); return a === b ? fmtDia(a) + (['Hoje', 'Ontem', 'Amanhã'].includes(fmtDia(a)) ? ', ' + fmtCurta(a) : '') : fmtCurta(a) + ' a ' + fmtCurta(b); }
+function montarPeriodo() {
+  const [a, b] = intervalo();
+  document.querySelectorAll('#per-preset button').forEach((bt) => {
+    bt.setAttribute('aria-pressed', String(bt.dataset.p === PER.p));
+    bt.onclick = () => { PER = bt.dataset.p === 'custom' ? {p: 'custom', de: a, ate: b} : {p: bt.dataset.p, de: '', ate: ''}; salvarPeriodo(); };
+  });
+  $('per-datas').classList.toggle('on', PER.p === 'custom');
+  $('per-de').value = a; $('per-ate').value = b; $('per-de').max = $('per-ate').max = hojeYMD();
+  $('per-txt').textContent = textoPeriodo();
+}
+function salvarPeriodo() { try { localStorage.setItem('painel_per', JSON.stringify(PER)); } catch (e) {} montarPeriodo(); if (VENDAS.length) desenhar(); }
+$('per-de').addEventListener('change', () => { const de = $('per-de').value; PER = {p: 'custom', de, ate: de}; salvarPeriodo(); });
+$('per-ate').addEventListener('change', () => { PER = {p: 'custom', de: $('per-de').value || $('per-ate').value, ate: $('per-ate').value}; salvarPeriodo(); });
+
+/* preço cheio e taxa de cada venda */
+function bruto(r) {
+  if (r.plataforma === 'Hotmart') return r.valor != null && r.valor >= r.liquido ? r.valor : r.liquido;
+  const tp = tipoPag(r.metodo), base = r.liquido + 2.49;
+  let v = tp === 'pix' ? base : String(r.metodo).toLowerCase().includes('parcel') ? base / 0.9101 : base / 0.9501;
+  const v1 = Math.round(v * 10) / 10; if (Math.abs(v - v1) < 0.025) v = v1;
+  return Math.round(v * 100) / 100;
+}
+const taxaDe = (r) => Math.max(0, bruto(r) - r.liquido);
+
+function calcPeriodo(vendas) {
+  const [a, b] = intervalo(); let n = 0, vend = 0, liq = 0, tx = 0, gasto = 0, nR = 0, vR = 0;
+  for (const r of vendas) { const d = r.quando.slice(0, 10); if (d < a || d > b) continue;
+    if (aprovada(r)) { n++; liq += r.liquido; const br = bruto(r); vend += br; tx += br - r.liquido; }
+    else if (r.status === 'reembolsada' || r.status === 'chargeback') { nR++; vR += r.liquido; } }
   for (const [d, v] of GASTOS) if (d >= a && d <= b) gasto += v;
-  return {rec, n, gasto, lucro: rec - gasto, roas: gasto > 0 ? rec / gasto : null, cpa: n ? gasto / n : null};
+  return {a, b, n, vend, liq, tx, gasto, lucro: liq - gasto, nR, vR, roas: gasto > 0 ? liq / gasto : null, cpa: n ? gasto / n : null};
 }
 const fmtX = (x) => x == null ? '—' : x.toLocaleString('pt-BR', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + 'x';
+
+function desenharPeriodo(vs) {
+  montarPeriodo();
+  const P = calcPeriodo(vs), T = calcPeriodo(VENDAS);
+  const box = $('lucro-inicio'); box.replaceChildren();
+  const esq = el('div', null, el('div', {class: 'k', text: 'Lucro real · ' + textoPeriodo()}), el('div', {class: 'v' + (T.lucro < 0 ? ' neg' : ''), text: BRL(T.lucro)}));
+  const conta = el('div', {class: 'conta'},
+    el('span', {text: 'Vendido (' + plural(T.n, 'venda', 'vendas') + ')'}), el('span', {text: BRL(T.vend)}),
+    el('span', {text: '− Taxas da Cakto e Hotmart'}), el('span', {text: BRL(T.tx)}),
+    el('span', {text: '− Tráfego (Meta Ads)'}), el('span', {text: BRL(T.gasto)}),
+    el('span', {class: 'tot', text: '= Lucro real'}), el('span', {class: 'tot', text: BRL(T.lucro)}));
+  box.append(esq, conta, el('p', {class: 'rod', text: 'Soma Cakto e Hotmart, sem os reembolsos. Taxas estimadas pela tabela de cada plataforma; tráfego pelo Gerenciador de Anúncios, sem os impostos da fatura do Meta.'}));
+  $('kpis').replaceChildren(
+    card('Vendas', String(P.n), BRL(P.vend) + ' vendidos' + (PLAT ? ' na ' + PLAT : '')),
+    card('Receita líquida', BRL(P.liq), 'o que cai na conta'),
+    card('Taxas', BRL(P.tx), 'Cakto e Hotmart'),
+    card('Tráfego', BRL(T.gasto), T.cpa != null ? BRL(T.cpa) + ' por venda' : 'Meta Ads'),
+    card('Retorno', fmtX(T.roas), T.roas != null ? 'cada R$ 1 voltou ' + BRL(T.roas) : 'sem gasto no período'),
+    card('Reembolsos', BRL(P.vR), plural(P.nR, 'devolvida', 'devolvidas'), P.nR ? 'bad' : ''));
+  const t5 = $('tab-ult5'); t5.replaceChildren();
+  const lista = vs.filter((r) => aprovada(r) && r.quando.slice(0, 10) >= P.a && r.quando.slice(0, 10) <= P.b);
+  if (!lista.length) linhaVazia(t5, 6, 'Nenhuma venda em ' + textoPeriodo().toLowerCase() + '.');
+  for (const r of lista.slice(0, 60)) { const q = r.quando, br = bruto(r);
+    t5.append(el('tr', null, el('td', {text: (P.a === P.b ? '' : fmtCurta(q.slice(0, 10)) + ' ') + q.slice(11, 16)}), el('td', {text: curto(r.produto) + (PLAT ? '' : ' · ' + r.plataforma)}), el('td', {text: r.metodo || '—'}),
+      el('td', {class: 'n', text: BRL(br)}), el('td', {class: 'n', text: BRL(br - r.liquido)}), el('td', {class: 'n'}, el('b', {text: BRL(r.liquido)})))); }
+  if (lista.length > 60) t5.append(el('tr', null, el('td', {colspan: '6', class: 'vazio', text: 'Mostrando 60 de ' + lista.length + ' vendas.'})));
+}
+
 function desenharLucro() {
-  document.querySelectorAll('#periodo-lucro button').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.p === PER_LUCRO)); b.onclick = () => { PER_LUCRO = b.dataset.p; desenharLucro(); }; });
-  const L = calcLucro(PER_LUCRO);
+  const L = calcPeriodo(VENDAS);
   $('lucro-cards').replaceChildren(
-    card('Lucro real', BRL(L.lucro), L.lucro >= 0 ? 'sobrou no período' : 'faltou no período', 'hero'),
-    card('Receita líquida', BRL(L.rec), plural(L.n, 'venda', 'vendas') + ', já sem as taxas'),
-    card('Gasto no Meta Ads', BRL(L.gasto), L.cpa != null ? BRL(L.cpa) + ' por venda' : 'sem vendas no período'),
+    card('Lucro real', BRL(L.lucro), textoPeriodo(), 'hero'),
+    card('Vendido', BRL(L.vend), plural(L.n, 'venda', 'vendas')),
+    card('Taxas das plataformas', BRL(L.tx), 'Cakto e Hotmart'),
+    card('Tráfego (Meta Ads)', BRL(L.gasto), L.cpa != null ? BRL(L.cpa) + ' por venda' : 'sem vendas no período'),
     card('Retorno', fmtX(L.roas), L.roas != null ? 'cada R$ 1 voltou ' + BRL(L.roas) : 'sem gasto no período'));
   const h = hojeYMD(), tb = $('tab-lucro'); tb.replaceChildren();
   const dias = new Map();
-  for (let i = 0; i < 30; i++) dias.set(addDias(h, -i), {n: 0, rec: 0});
-  for (const r of VENDAS) { if (!aprovada(r)) continue; const o = dias.get(r.quando.slice(0, 10)); if (o) { o.n++; o.rec += r.liquido; } }
+  for (let d = L.b, i = 0; d >= L.a && i < 400; d = addDias(d, -1), i++) dias.set(d, {n: 0, vend: 0, tx: 0, liq: 0});
+  for (const r of VENDAS) { if (!aprovada(r)) continue; const o = dias.get(r.quando.slice(0, 10)); if (o) { const br = bruto(r); o.n++; o.vend += br; o.tx += br - r.liquido; o.liq += r.liquido; } }
   let algum = false;
   for (const [d, o] of dias) {
     const g = GASTOS.get(d) || 0; if (!o.n && !g) continue; algum = true;
-    const lu = o.rec - g;
-    tb.append(el('tr', {class: d === h ? 'hoje' : ''}, el('td', {text: fmtDia(d)}), el('td', {class: 'n', text: String(o.n)}), el('td', {class: 'n', text: BRL(o.rec)}), el('td', {class: 'n', text: g ? BRL(g) : '—'}),
-      el('td', {class: 'n ' + (lu >= 0 ? 'st-ok' : 'st-bad'), text: BRL(lu)}), el('td', {class: 'n', text: g ? fmtX(o.rec / g) : '—'})));
+    const lu = o.liq - g;
+    tb.append(el('tr', {class: d === h ? 'hoje' : ''}, el('td', {text: fmtDia(d)}), el('td', {class: 'n', text: String(o.n)}), el('td', {class: 'n', text: BRL(o.vend)}), el('td', {class: 'n', text: BRL(o.tx)}), el('td', {class: 'n', text: g ? BRL(g) : '—'}),
+      el('td', {class: 'n ' + (lu >= 0 ? 'st-ok' : 'st-bad'), text: BRL(lu)}), el('td', {class: 'n', text: g ? fmtX(o.liq / g) : '—'})));
   }
-  if (!algum) linhaVazia(tb, 6, 'Sem vendas nem gastos nos últimos 30 dias.');
+  if (!algum) linhaVazia(tb, 7, 'Sem vendas nem gastos em ' + textoPeriodo().toLowerCase() + '.');
   if (!$('g-dia').value) $('g-dia').value = h;
 }
 $('g-dia').addEventListener('change', () => { const v = GASTOS.get($('g-dia').value); $('g-valor').value = v != null ? v.toFixed(2).replace('.', ',') : ''; });
@@ -596,6 +685,7 @@ const PAGINAS = ['inicio', 'vendas', 'lucro', 'saques', 'clientes', 'produtos'];
 function irPara() {
   const h = (location.hash || '').replace('#', ''); PAGINA = PAGINAS.includes(h) ? h : 'inicio';
   document.querySelectorAll('.pg').forEach((s) => s.classList.toggle('ativa', s.dataset.pg === PAGINA));
+  document.body.classList.toggle('com-periodo', PAGINA === 'inicio' || PAGINA === 'lucro');
   document.querySelectorAll('#nav a').forEach((a) => { if (a.dataset.pg === PAGINA) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (PAGINA === 'clientes' && VENDAS.length) desenharContatos();
   window.scrollTo(0, 0);

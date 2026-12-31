@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2f6b31">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Painel">
+<title>Painel · NeuroAcervo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@500&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#efe7d2;--card:#f7f1de;--ink:#15140f;--mute:#5a5448;--green:#2f6b31;--green2:#488b49;--lime:#dafeaa;--red:#c2412f;--warn:#8a5317;
+--disp:'Inter Tight',system-ui,sans-serif;--serif:'Playfair Display',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,monospace;--text:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:15px;line-height:1.45;
+background-image:radial-gradient(circle at 8% 4%,rgba(106,92,56,.10) 0,transparent 38%),radial-gradient(circle at 94% 90%,rgba(106,92,56,.10) 0,transparent 40%);background-attachment:fixed;min-height:100vh}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px 48px}
+.marca{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:16px;letter-spacing:-.02em}
+.marca svg{height:30px;width:24px;color:var(--green)}
+h1{font-family:var(--disp);font-weight:800;letter-spacing:-.045em;line-height:1;font-size:clamp(30px,7vw,46px);margin:14px 0 8px}
+h2{font-family:var(--disp);font-weight:800;letter-spacing:-.03em;font-size:20px;margin:0 0 12px}
+em.s{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--green);letter-spacing:-.01em}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:10px;margin:26px 0 10px}
+.kick::before{content:'';width:28px;height:2px;background:currentColor}
+.lede{color:var(--mute);margin:0;max-width:62ch}
+.lede b{color:var(--ink)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.seg{display:inline-flex;background:var(--card);border-radius:999px;padding:3px;box-shadow:inset 0 0 0 1px rgba(21,20,15,.14)}
+.seg button{border:0;background:transparent;color:var(--mute);padding:7px 14px;border-radius:999px;font-weight:600;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--lime);color:var(--ink)}
+.btn{border:0;background:var(--ink);color:var(--paper);border-radius:999px;padding:9px 16px;font-family:var(--disp);font-weight:700;font-size:13px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(21,20,15,.25)}
+.vivo{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);display:inline-flex;align-items:center;gap:6px}
+.vivo i{width:8px;height:8px;border-radius:50%;background:#b9b29f;display:inline-block}
+.vivo.on i{background:var(--green2);box-shadow:0 0 0 3px rgba(72,139,73,.2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}
+.card{background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:0 3px 0 rgba(21,20,15,.06),0 12px 24px rgba(21,20,15,.08),inset 0 0 0 1px rgba(21,20,15,.05);min-width:0}
+.card .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.card .v{font-family:var(--disp);font-weight:800;letter-spacing:-.04em;font-size:clamp(23px,5.5vw,31px);margin-top:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.card .sub{font-size:12.5px;color:var(--mute);margin-top:2px}
+.card.hero{background:var(--green);color:#fff}
+.card.hero .k,.card.hero .sub{color:rgba(255,255,255,.82)}
+.card.hero .v{color:var(--lime)}
+.card.bad .v{color:var(--red)}
+.bloco{margin-top:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-top:14px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-family:var(--mono);font-weight:500;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:8px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+td{padding:8px;border-bottom:1px dashed rgba(21,20,15,.18);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.p{color:var(--mute);font-size:12.5px}
+tr.hoje td{background:rgba(218,254,170,.5)}
+tr.passado td{opacity:.55}
+.st-ok{color:var(--green);font-weight:600}.st-bad{color:var(--red);font-weight:600}.st-warn{color:var(--warn);font-weight:600}
+.nota{font-size:12px;color:var(--mute);margin:10px 0 0;line-height:1.5}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-bottom:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{font-family:var(--text);font-size:15px;fill:var(--mute)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:0;background:transparent;color:var(--mute);box-shadow:inset 0 0 0 1px rgba(21,20,15,.2);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.tabs button[aria-pressed="true"]{background:var(--green);color:#fff;box-shadow:none}
+.tabs button span{opacity:.75;font-weight:500}
+.ct{display:flex;flex-direction:column;gap:10px}
+.ci{background:#fbf7ea;border-radius:14px;padding:12px 14px;box-shadow:inset 0 0 0 1px rgba(21,20,15,.08);display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start}
+.ci .nm{font-weight:700}
+.ci .mt{font-size:12.5px;color:var(--mute)}
+.ci .bt{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ci .bt a{background:var(--lime);color:var(--ink);text-decoration:none;font-weight:700;font-size:13px;border-radius:999px;padding:7px 12px;white-space:nowrap}
+.ci details{grid-column:1/-1;font-size:13px}
+.ci summary{cursor:pointer;color:var(--green);font-weight:600}
+.ci details p{white-space:pre-wrap;margin:6px 0 0}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.lk{display:block;text-decoration:none;background:var(--card);border-radius:14px;padding:12px 14px;box-shadow:inset 0 0 0 1px rgba(21,20,15,.08)}
+.lk em{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.lk b{display:block;font-family:var(--disp);font-size:15px;letter-spacing:-.01em;margin-top:2px}
+.lk span{display:block;font-size:12.5px;color:var(--mute)}
+.vazio{color:var(--mute);font-size:13.5px;padding:6px 0}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.lbox{width:100%;max-width:380px;background:var(--card);border-radius:22px;padding:26px 24px;box-shadow:0 4px 0 rgba(21,20,15,.07),0 22px 40px rgba(21,20,15,.12),inset 0 0 0 1px rgba(21,20,15,.05);position:relative}
+.lbox::before{content:'';position:absolute;top:-12px;left:34px;width:110px;height:30px;background:var(--lime);opacity:.85;transform:rotate(-5deg)}
+.lbox h1{font-size:34px}
+label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:14px 0 6px}
+input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:0;background:#fffdf5;box-shadow:inset 0 0 0 1.5px rgba(21,20,15,.18);color:var(--ink)}
+input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--green)}
+.lbox .btn{width:100%;margin-top:18px;padding:13px;font-size:15px}
+.lbox .alt{display:block;margin:14px auto 0;background:none;border:0;color:var(--green);font-weight:600;font-size:13.5px;text-decoration:underline}
+.erro{color:var(--red);font-size:13.5px;margin:12px 0 0;min-height:1em}
+.ok{color:var(--green);font-size:13.5px;margin:12px 0 0}
+.hide{display:none!important}
+.skel{color:transparent!important;background:linear-gradient(90deg,rgba(21,20,15,.06),rgba(21,20,15,.12),rgba(21,20,15,.06));border-radius:8px;min-width:90px;display:inline-block}
+@media (max-width:560px){.cards{grid-template-columns:1fr 1fr}.card{padding:13px 14px}.ci{grid-template-columns:1fr}.ci .bt{justify-content:flex-start}.top .btn{padding:8px 12px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 1344 1728"><path fill="currentColor" d="M713 1704C707 1702 696 1697 685 1690C682 1688 678 1685 674 1683C671 1681 665 1678 662 1675C658 1672 653 1670 651 1668C649 1668 644 1664 640 1662C635 1659 627 1654 622 1650C616 1647 608 1642 602 1638C598 1635 591 1631 588 1629C570 1619 563 1614 558 1612C553 1608 530 1593 515 1584C486 1567 479 1563 478 1562C477 1561 474 1559 470 1557C467 1555 461 1552 458 1549C454 1546 449 1544 447 1542C445 1542 440 1538 436 1536C431 1533 423 1528 418 1524C412 1521 403 1516 398 1512C394 1509 387 1505 384 1503C367 1493 359 1488 354 1486C348 1481 335 1473 318 1462C309 1458 296 1450 289 1445C282 1440 271 1434 265 1430C260 1427 253 1423 251 1421C248 1420 245 1418 243 1416C241 1416 236 1412 232 1410C227 1407 219 1402 214 1398C208 1395 199 1390 194 1386C190 1383 183 1379 180 1377C162 1367 155 1362 150 1360C144 1355 122 1342 111 1335C102 1330 85 1319 74 1312C71 1310 65 1306 62 1305C51 1299 40 1290 35 1284C33 1281 30 1275 28 1271L24 1264L24 666C24 123 24 69 26 64C30 49 40 37 54 30C59 28 65 26 68 25C75 23 87 24 94 27C100 30 117 39 129 47C134 50 139 54 141 54C143 55 150 60 156 64C162 68 170 73 173 74C184 82 228 110 240 117C247 121 257 128 264 132C270 136 281 143 288 147C294 151 301 156 304 157C306 158 313 163 320 167C326 171 332 175 334 176C345 183 363 194 372 200C378 204 386 209 390 212C395 214 400 218 402 219C404 220 408 223 412 225C415 227 422 231 428 235C453 251 462 257 466 259C468 260 475 265 481 269C507 285 511 288 518 290C527 294 533 294 544 289C553 285 559 279 562 272L564 266L565 168L566 68L568 61C572 51 574 47 583 38C589 33 592 31 599 28C607 25 608 24 619 25C632 25 638 26 648 33C651 35 657 39 661 41C672 48 687 57 698 64C703 68 709 72 711 72C713 73 720 78 726 82C732 86 740 91 743 92C763 105 799 128 805 132C809 134 816 139 820 142C831 148 842 155 858 165C864 169 871 174 873 174C875 175 882 180 888 184C894 188 902 193 904 194C910 198 929 210 940 216C944 219 951 224 956 226C960 229 966 233 970 236C985 245 1000 255 1008 259C1013 262 1018 266 1020 267C1022 268 1027 272 1031 274C1035 276 1044 282 1050 286C1057 290 1066 296 1071 299C1076 302 1088 310 1096 315C1105 321 1114 326 1117 328C1133 338 1139 342 1150 349C1156 353 1165 358 1170 361C1175 364 1180 367 1182 369C1183 370 1189 374 1195 377C1207 384 1219 392 1233 401C1238 404 1249 411 1257 416C1265 421 1274 427 1276 428C1279 430 1284 433 1288 435C1303 445 1310 453 1316 466L1320 474L1320 1069L1320 1664L1316 1672C1306 1695 1285 1707 1260 1704C1252 1704 1242 1699 1225 1689C1218 1684 1207 1678 1201 1674C1196 1670 1187 1665 1182 1662C1177 1659 1169 1654 1165 1652C1160 1649 1153 1644 1148 1641C1143 1638 1137 1634 1134 1633C1126 1628 1114 1620 1103 1613C1098 1610 1089 1605 1084 1602C1079 1598 1069 1592 1063 1588C1056 1584 1046 1578 1041 1575C1035 1572 1028 1567 1025 1565C1022 1563 1017 1560 1014 1558C1010 1556 1006 1553 1003 1552C1000 1550 996 1547 992 1545C989 1543 983 1540 980 1537C976 1534 971 1532 969 1530C967 1530 962 1526 958 1524C953 1521 945 1516 940 1512C934 1509 926 1504 920 1500C916 1497 909 1493 906 1491C888 1481 881 1476 876 1474C870 1470 850 1457 840 1451C828 1444 820 1441 813 1441C805 1442 794 1448 788 1454C779 1463 780 1454 779 1564L778 1660L776 1668C766 1695 742 1709 713 1704Z"/></symbol></svg>
+
+<section id="login" class="hide">
+  <form class="lbox" id="form-login" autocomplete="on">
+    <div class="marca"><svg><use href="#logo"/></svg>NeuroAcervo</div>
+    <h1>Painel de <em class="s">vendas</em></h1>
+    <p class="lede" id="login-lede">Entre com o mesmo e-mail e senha da sua conta do Neurotestes.</p>
+    <label for="email">E-mail</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <div id="campo-senha">
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" autocomplete="current-password" required>
+    </div>
+    <button class="btn" type="submit" id="btn-entrar">Entrar</button>
+    <p class="erro" id="login-erro" role="alert"></p>
+    <button class="alt" type="button" id="btn-esqueci">Esqueci a senha</button>
+  </form>
+  <form class="lbox hide" id="form-nova">
+    <div class="marca"><svg><use href="#logo"/></svg>NeuroAcervo</div>
+    <h1>Nova <em class="s">senha</em></h1>
+    <label for="nova">Nova senha</label>
+    <input id="nova" type="password" autocomplete="new-password" minlength="8" required>
+    <button class="btn" type="submit">Salvar senha</button>
+    <p class="erro" id="nova-erro" role="alert"></p>
+  </form>
+</section>
+
+<main id="app" class="wrap hide">
+  <header class="top">
+    <div class="marca"><svg><use href="#logo"/></svg>NeuroAcervo</div>
+    <button class="btn ghost" type="button" id="btn-sair">Sair</button>
+  </header>
+  <h1>Painel de <em class="s">vendas</em></h1>
+  <p class="lede" id="lede">Carregando…</p>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Plataforma" id="filtro">
+      <button type="button" data-plat="" aria-pressed="true">Combinado</button>
+      <button type="button" data-plat="Cakto" aria-pressed="false">Cakto</button>
+      <button type="button" data-plat="Hotmart" aria-pressed="false">Hotmart</button>
+    </div>
+    <button class="btn" type="button" id="btn-atualizar">Atualizar</button>
+    <span class="vivo" id="vivo"><i></i><span>conectando</span></span>
+  </div>
+
+  <p class="kick">Vendas</p>
+  <div class="cards" id="kpis"></div>
+
+  <p class="kick">Quando posso sacar</p>
+  <div class="cards" id="saque"></div>
+  <section class="card bloco">
+    <h2>Agenda de <em class="s">liberação</em></h2>
+    <div class="tw"><table><thead><tr><th>Data</th><th class="n">Cakto</th><th class="n">Hotmart</th><th class="n">Total</th><th>De onde vem</th></tr></thead><tbody id="tab-lib"></tbody></table></div>
+    <p class="nota">Estimativa pelos prazos públicos. Cakto: Pix em 1 dia (10% fica na reserva por 35 dias), boleto em 3 dias, cartão e Pix parcelado em 15 dias (20% na reserva por 35 dias). Hotmart: Pix e boleto em 2 dias, cartão em 30 dias. Se a sua conta tiver outro prazo ou antecipação, o valor exato está em Financeiro na Cakto e em Carteira na Hotmart. Saques já feitos não aparecem aqui.</p>
+  </section>
+
+  <section class="card bloco">
+    <h2>Vendas de <em class="s">cada dia</em></h2>
+    <div class="tw"><table><thead><tr><th>Dia</th><th class="n">Vendas</th><th class="n">Líquido</th><th>O que vendeu</th></tr></thead><tbody id="tab-dia"></tbody></table></div>
+  </section>
+
+  <section class="card bloco">
+    <h2>Receita por dia · <em class="s">30 dias</em></h2>
+    <div class="legend" id="legenda"></div>
+    <div class="chart" id="chart-dia" role="img" aria-label="Barras com a receita líquida de cada dia dos últimos 30 dias"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>Por <em class="s">produto</em></h2>
+      <div class="tw"><table><thead><tr><th>Produto</th><th class="n">Vendas</th><th class="n">Líquido</th></tr></thead><tbody id="tab-prod"></tbody></table></div>
+    </section>
+    <section class="card">
+      <h2>De onde <em class="s">vieram</em></h2>
+      <div class="tw"><table><thead><tr><th>Origem</th><th class="n">Vendas</th><th class="n">Líquido</th></tr></thead><tbody id="tab-orig"></tbody></table></div>
+    </section>
+  </div>
+
+  <section class="card bloco">
+    <h2>Contatos e <em class="s">mensagens</em></h2>
+    <p class="nota" style="margin:0 0 12px">O botão do WhatsApp abre a conversa com o texto pronto; você confere e envia.</p>
+    <div class="tabs" role="group" aria-label="Situação" id="abas"></div>
+    <div class="ct" id="lista-contatos"></div>
+  </section>
+
+  <section class="card bloco">
+    <h2>Últimas <em class="s">movimentações</em></h2>
+    <div class="tw"><table><thead><tr><th>Quando</th><th>Plataforma</th><th>Produto</th><th>Situação</th><th>Pagamento</th><th class="n">Líquido</th></tr></thead><tbody id="tab-ult"></tbody></table></div>
+  </section>
+
+  <section class="card bloco">
+    <h2>Produtos e <em class="s">checkouts</em></h2>
+    <div class="tw"><table><thead><tr><th>Produto</th><th class="n">Cakto</th><th class="n">Hotmart</th><th>Links</th></tr></thead><tbody id="tab-cat"></tbody></table></div>
+  </section>
+
+  <p class="kick">Atalhos</p>
+  <div class="links" id="links"></div>
+  <p class="nota" id="rodape"></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script>
+(function () {
+'use strict';
+const SB = supabase.createClient('https://nvkwvxdjerbrggbblkow.supabase.co', 'sb_publishable_whCl1jbFYoxyk_GWtEmirA_hBMqlBdd', {auth: {persistSession: true, autoRefreshToken: true, detectSessionInUrl: true}});
+const $ = (id) => document.getElementById(id);
+const TZ = 'America/Araguaina';
+const plural = (n, um, varios) => n + ' ' + (n === 1 ? um : varios);
+const BRL = (v) => (v || 0).toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'});
+const hojeYMD = () => new Intl.DateTimeFormat('en-CA', {timeZone: TZ}).format(new Date());
+const addDias = (ymd, n) => { const d = new Date(ymd + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const fmtQuando = new Intl.DateTimeFormat('sv-SE', {timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false});
+const SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+const fmtDia = (ymd) => { const h = hojeYMD(); if (ymd === h) return 'Hoje'; if (ymd === addDias(h, 1)) return 'Amanhã'; if (ymd === addDias(h, -1)) return 'Ontem';
+  return SEMANA[new Date(ymd + 'T12:00:00Z').getUTCDay()] + ', ' + ymd.slice(8, 10) + '/' + ymd.slice(5, 7); };
+const curto = (p) => String(p || '').replace(/\s+Express$/, '');
+const el = (tag, attrs, ...kids) => { const e = document.createElement(tag); if (attrs) for (const [k, v] of Object.entries(attrs)) { if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else e.setAttribute(k, v); } for (const c of kids) if (c != null) e.append(c); return e; };
+const aprovada = (r) => r.status === 'aprovada' || r.status === 'recuperado';
+const ROTULO = {aprovada: ['Aprovada', 'st-ok'], recuperado: ['Recuperada', 'st-ok'], reembolsada: ['Reembolsada', 'st-bad'], chargeback: ['Chargeback', 'st-bad'], 'pedido de reembolso': ['Pediu reembolso', 'st-warn'], pendente: ['Aguardando pagamento', 'st-warn'], recusada: ['Recusada', 'st-bad'], cancelada: ['Cancelada', 'st-bad'], expirada: ['Expirada', 'st-warn'], abandono: ['Abandonou o carrinho', 'st-warn']};
+
+let VENDAS = [], TESTES = [], CATALOGO = [], LINKS = [], PLAT = '', ABA = 'compraram', ultimaCarga = null;
+try { PLAT = localStorage.getItem('painel_plat') || ''; } catch (e) {}
+
+/* ---------- login ---------- */
+function mostrarLogin(modo) {
+  $('app').classList.add('hide'); $('login').classList.remove('hide');
+  $('form-login').classList.toggle('hide', modo === 'nova'); $('form-nova').classList.toggle('hide', modo !== 'nova');
+}
+function mostrarApp() { $('login').classList.add('hide'); $('app').classList.remove('hide'); }
+let modoEsqueci = false;
+$('btn-esqueci').addEventListener('click', () => {
+  modoEsqueci = !modoEsqueci;
+  $('campo-senha').classList.toggle('hide', modoEsqueci); $('senha').required = !modoEsqueci;
+  $('btn-entrar').textContent = modoEsqueci ? 'Enviar link para trocar a senha' : 'Entrar';
+  $('btn-esqueci').textContent = modoEsqueci ? 'Voltar para o login' : 'Esqueci a senha';
+  $('login-erro').textContent = ''; $('login-erro').className = 'erro';
+});
+$('form-login').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const email = $('email').value.trim(), box = $('login-erro');
+  box.className = 'erro'; box.textContent = ''; $('btn-entrar').disabled = true;
+  try {
+    if (modoEsqueci) {
+      const {error} = await SB.auth.resetPasswordForEmail(email, {redirectTo: location.origin + location.pathname});
+      if (error) throw error;
+      box.className = 'ok'; box.textContent = 'Se este e-mail tiver acesso, chega um link para criar uma nova senha.';
+    } else {
+      const {error} = await SB.auth.signInWithPassword({email, password: $('senha').value});
+      if (error) throw error;
+      $('senha').value = '';
+    }
+  } catch (e) {
+    box.textContent = /invalid/i.test(e.message || '') ? 'E-mail ou senha incorretos.' : 'Não foi possível entrar: ' + (e.message || e);
+  } finally { $('btn-entrar').disabled = false; }
+});
+$('form-nova').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const {error} = await SB.auth.updateUser({password: $('nova').value});
+  if (error) { $('nova-erro').textContent = 'Não foi possível salvar: ' + error.message; return; }
+  $('nova').value = ''; history.replaceState(null, '', location.pathname); iniciar();
+});
+$('btn-sair').addEventListener('click', async () => { await SB.auth.signOut(); VENDAS = []; TESTES = []; mostrarLogin(); });
+
+SB.auth.onAuthStateChange((evento, sessao) => {
+  if (evento === 'PASSWORD_RECOVERY') { mostrarLogin('nova'); return; }
+  if (evento === 'SIGNED_IN' && sessao) iniciar();
+  if (evento === 'SIGNED_OUT') mostrarLogin();
+});
+
+async function iniciar() {
+  const {data: {session}} = await SB.auth.getSession();
+  if (!session) { mostrarLogin(); return; }
+  const {data: adm} = await SB.from('painel_admins').select('user_id').eq('user_id', session.user.id).maybeSingle();
+  if (!adm) { await SB.auth.signOut(); mostrarLogin(); $('login-erro').textContent = 'Esta conta não tem acesso ao painel.'; return; }
+  mostrarApp(); montarFiltros(); await carregar(); ligarTempoReal();
+}
+
+/* ---------- dados ---------- */
+async function carregar() {
+  $('btn-atualizar').disabled = true;
+  try {
+    const [v, t, c] = await Promise.all([
+      SB.from('vendas').select('id,criado_em,plataforma,produto,status,valor,valor_liquido,metodo,origem,cliente_nome,cliente_email,cliente_telefone,checkout_url').order('criado_em', {ascending: false}).limit(3000),
+      SB.from('wisc_testes').select('email,nome,celular,usadas,limite,criado_em').order('criado_em', {ascending: false}).limit(500),
+      SB.from('painel_config').select('chave,valor')
+    ]);
+    if (v.error) throw v.error;
+    VENDAS = (v.data || []).map((r) => ({
+      id: r.id, quando: fmtQuando.format(new Date(r.criado_em)).replace(' ', 'T'), plataforma: r.plataforma,
+      produto: (String(r.produto || '').split(' |')[0] || '(sem nome)').trim(), status: r.status,
+      liquido: Math.round(Number(r.valor_liquido != null ? r.valor_liquido : r.valor || 0) * 100) / 100,
+      metodo: r.metodo || '', origem: /^(facebook|fb|instagram|ig|meta)$/i.test(r.origem || '') ? 'Meta Ads' : (r.origem || 'Direto'),
+      nome: r.cliente_nome || '', email: r.cliente_email || '', telefone: r.cliente_telefone || '', checkout: r.checkout_url || ''
+    }));
+    TESTES = t.error ? [] : (t.data || []).map((r) => ({...r, usadas: Number(r.usadas) || 0, limite: Number(r.limite) || 2}));
+    for (const row of (c.data || [])) { if (row.chave === 'catalogo') CATALOGO = row.valor; if (row.chave === 'links') LINKS = row.valor; }
+    ultimaCarga = new Date();
+    desenhar();
+  } catch (e) {
+    $('lede').textContent = 'Não foi possível carregar as vendas: ' + (e.message || e);
+  } finally { $('btn-atualizar').disabled = false; }
+}
+let canal = null, atraso = null;
+function ligarTempoReal() {
+  if (canal) return;
+  canal = SB.channel('painel-vendas')
+    .on('postgres_changes', {event: '*', schema: 'public', table: 'vendas'}, () => { clearTimeout(atraso); atraso = setTimeout(carregar, 800); })
+    .subscribe((st) => { const on = st === 'SUBSCRIBED'; $('vivo').classList.toggle('on', on); $('vivo').querySelector('span').textContent = on ? 'ao vivo' : 'reconectando'; });
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !$('app').classList.contains('hide') && (!ultimaCarga || Date.now() - ultimaCarga > 60000)) carregar(); });
+$('btn-atualizar').addEventListener('click', carregar);
+
+function montarFiltros() {
+  document.querySelectorAll('#filtro button').forEach((b) => {
+    b.setAttribute('aria-pressed', String((b.dataset.plat || '') === PLAT));
+    b.onclick = () => { PLAT = b.dataset.plat || ''; try { localStorage.setItem('painel_plat', PLAT); } catch (e) {} montarFiltros(); desenhar(); };
+  });
+}
+const doFiltro = () => VENDAS.filter((r) => !PLAT || r.plataforma === PLAT);
+
+/* ---------- prazos de liberação ---------- */
+const PRAZOS = {Cakto: {pix: [[1, .9], [35, .1]], boleto: [[3, 1]], cartao: [[15, .8], [35, .2]], carteira: [[30, .8], [35, .2]]},
+  Hotmart: {pix: [[2, 1]], boleto: [[2, 1]], cartao: [[30, 1]], carteira: [[30, 1]]}};
+const tipoPag = (m) => { const t = String(m || '').toLowerCase(); if (t.includes('parcel')) return 'cartao'; if (t.includes('pix')) return 'pix'; if (t.includes('boleto')) return 'boleto'; if (t.includes('apple') || t.includes('google')) return 'carteira'; return 'cartao'; };
+const NOME_TIPO = {pix: 'Pix', boleto: 'boleto', cartao: 'cartão', carteira: 'Apple/Google Pay'};
+function parcelas(vendas) {
+  const out = [];
+  for (const r of vendas) {
+    if (!aprovada(r) || !r.liquido) continue;
+    const regra = PRAZOS[r.plataforma]; if (!regra) continue;
+    const tp = tipoPag(r.metodo), dia = r.quando.slice(0, 10);
+    for (const [d, f] of regra[tp]) out.push({data: addDias(dia, d), valor: r.liquido * f, plataforma: r.plataforma, desc: (f < 1 && d >= 30 ? 'reserva ' : '') + NOME_TIPO[tp] + ' de ' + dia.slice(8, 10) + '/' + dia.slice(5, 7)});
+  }
+  return out;
+}
+
+/* ---------- desenho ---------- */
+function card(k, v, sub, cls) { return el('div', {class: 'card' + (cls ? ' ' + cls : '')}, el('div', {class: 'k', text: k}), el('div', {class: 'v', text: v}), el('div', {class: 'sub', text: sub})); }
+function linhaVazia(tb, n, txt) { tb.append(el('tr', null, el('td', {colspan: String(n), class: 'vazio', text: txt}))); }
+
+function desenhar() {
+  const vs = doFiltro(), hoje = hojeYMD(), ini7 = addDias(hoje, -6), mes = hoje.slice(0, 7);
+  const soma = (f) => { const a = vs.filter(f); return [a.length, a.reduce((s, r) => s + r.liquido, 0)]; };
+  const [nH, vH] = soma((r) => aprovada(r) && r.quando.slice(0, 10) === hoje);
+  const [n7, v7] = soma((r) => aprovada(r) && r.quando.slice(0, 10) >= ini7);
+  const [nM, vM] = soma((r) => aprovada(r) && r.quando.slice(0, 7) === mes);
+  const [nT, vT] = soma(aprovada);
+  const [nR, vR] = soma((r) => r.status === 'reembolsada' || r.status === 'chargeback');
+  $('lede').innerHTML = '';
+  $('lede').append('Hoje: ', el('b', {text: nH + (nH === 1 ? ' venda' : ' vendas')}), ', ', el('b', {text: BRL(vH)}), ' líquidos' + (PLAT ? ' na ' + PLAT : '') + '. Desde o início: ', el('b', {text: BRL(vT)}), ' em ' + plural(nT, 'venda', 'vendas') + '.');
+  $('kpis').replaceChildren(card('Hoje', BRL(vH), plural(nH, 'venda', 'vendas')), card('Últimos 7 dias', BRL(v7), plural(n7, 'venda', 'vendas')), card('Este mês', BRL(vM), plural(nM, 'venda', 'vendas')), card('Desde o início', BRL(vT), plural(nT, 'venda', 'vendas')), card('Reembolsos', BRL(vR), plural(nR, 'devolvida', 'devolvidas'), 'bad'));
+
+  // liberação
+  const ps = parcelas(vs), d7 = addDias(hoje, 7);
+  let lh = 0, l7 = 0, lf = 0, ll = 0;
+  for (const p of ps) { if (p.data === hoje) lh += p.valor; if (p.data <= hoje) ll += p.valor; else { lf += p.valor; if (p.data <= d7) l7 += p.valor; } }
+  $('saque').replaceChildren(card('Libera hoje', BRL(lh), 'estimado, já sem as taxas', 'hero'), card('Próximos 7 dias', BRL(l7), 'de amanhã a ' + fmtDia(d7).toLowerCase()), card('Ainda vai liberar', BRL(lf), 'tudo que está retido'), card('Já liberado', BRL(ll), 'desde o início, antes dos saques'));
+  const ag = new Map();
+  for (const p of ps) { if (p.data < addDias(hoje, -3)) continue; const o = ag.get(p.data) || {data: p.data, Cakto: 0, Hotmart: 0, desc: new Set()}; o[p.plataforma] += p.valor; o.desc.add(p.desc); ag.set(p.data, o); }
+  const tl = $('tab-lib'); tl.replaceChildren();
+  const rowsL = [...ag.values()].sort((a, b) => a.data < b.data ? -1 : 1).slice(0, 30);
+  if (!rowsL.length) linhaVazia(tl, 5, 'Nada a liberar por enquanto.');
+  for (const o of rowsL) {
+    const ds = [...o.desc];
+    tl.append(el('tr', {class: o.data === hoje ? 'hoje' : (o.data < hoje ? 'passado' : '')},
+      el('td', {text: fmtDia(o.data) + (o.data < hoje ? ' · liberado' : '')}), el('td', {class: 'n', text: o.Cakto ? BRL(o.Cakto) : '—'}), el('td', {class: 'n', text: o.Hotmart ? BRL(o.Hotmart) : '—'}),
+      el('td', {class: 'n'}, el('b', {text: BRL(o.Cakto + o.Hotmart)})), el('td', {class: 'p', text: ds.slice(0, 4).join(', ') + (ds.length > 4 ? ' e mais ' + (ds.length - 4) : '')})));
+  }
+
+  // vendas por dia
+  const pd = new Map(), ini30 = addDias(hoje, -29);
+  for (const r of vs) { if (!aprovada(r)) continue; const dia = r.quando.slice(0, 10); if (dia < ini30) continue;
+    const o = pd.get(dia) || {dia, n: 0, v: 0, p: new Map()}; o.n++; o.v += r.liquido; const nome = curto(r.produto) + (PLAT ? '' : ' (' + r.plataforma + ')'); o.p.set(nome, (o.p.get(nome) || 0) + 1); pd.set(dia, o); }
+  const td = $('tab-dia'); td.replaceChildren();
+  const rowsD = [...pd.values()].sort((a, b) => a.dia < b.dia ? 1 : -1);
+  if (!rowsD.length) linhaVazia(td, 4, 'Nenhuma venda nos últimos 30 dias.');
+  for (const o of rowsD) td.append(el('tr', {class: o.dia === hoje ? 'hoje' : ''}, el('td', {text: fmtDia(o.dia)}), el('td', {class: 'n', text: String(o.n)}), el('td', {class: 'n', text: BRL(o.v)}), el('td', {class: 'p', text: [...o.p].map(([n, c]) => (c > 1 ? c + 'x ' : '') + n).join(', ')})));
+
+  desenharGrafico(vs, hoje);
+
+  // produto e origem
+  const agrupa = (campo, tb) => { const m = new Map(); for (const r of vs) { if (!aprovada(r)) continue; const k = campo === 'produto' ? curto(r.produto) : r.origem; const o = m.get(k) || [0, 0]; o[0]++; o[1] += r.liquido; m.set(k, o); }
+    const t = $(tb); t.replaceChildren(); const rows = [...m].sort((a, b) => b[1][1] - a[1][1]); if (!rows.length) linhaVazia(t, 3, 'Sem vendas.');
+    for (const [k, [n, v]] of rows) t.append(el('tr', null, el('td', {text: k}), el('td', {class: 'n', text: String(n)}), el('td', {class: 'n', text: BRL(v)}))); };
+  agrupa('produto', 'tab-prod'); agrupa('origem', 'tab-orig');
+
+  // últimas
+  const tu = $('tab-ult'); tu.replaceChildren();
+  for (const r of vs.slice(0, 20)) { const [rot, cls] = ROTULO[r.status] || [r.status, '']; const q = r.quando;
+    tu.append(el('tr', null, el('td', {text: q.slice(8, 10) + '/' + q.slice(5, 7) + ' ' + q.slice(11, 16)}), el('td', {text: r.plataforma}), el('td', {text: curto(r.produto)}), el('td', {class: cls, text: rot}), el('td', {text: r.metodo || '—'}), el('td', {class: 'n', text: BRL(r.liquido)}))); }
+  if (!vs.length) linhaVazia(tu, 6, 'Nenhuma movimentação.');
+
+  desenharContatos();
+  desenharCatalogo();
+  $('rodape').textContent = 'Atualizado às ' + new Intl.DateTimeFormat('pt-BR', {timeZone: TZ, hour: '2-digit', minute: '2-digit'}).format(ultimaCarga || new Date()) + '. Novas vendas entram sozinhas enquanto o painel está aberto.';
+}
+
+const CORES = {Cakto: '#2f6b31', Hotmart: '#8fbf5a'};
+function desenharGrafico(vs, hoje) {
+  const dias = []; for (let i = 29; i >= 0; i--) dias.push({dia: addDias(hoje, -i), Cakto: 0, Hotmart: 0});
+  const idx = new Map(dias.map((d) => [d.dia, d]));
+  for (const r of vs) { if (!aprovada(r)) continue; const o = idx.get(r.quando.slice(0, 10)); if (o && o[r.plataforma] != null) o[r.plataforma] += r.liquido; }
+  const series = PLAT ? [PLAT] : ['Cakto', 'Hotmart'];
+  $('legenda').replaceChildren(...series.map((s) => el('span', null, (() => { const i = el('i'); i.style.background = CORES[s]; return i; })(), s)));
+  const W = 640, H = 260, L = 52, B = 24, T = 10, max = Math.max(50, ...dias.map((d) => series.reduce((a, s) => a + d[s], 0)));
+  const passo = [50, 100, 200, 250, 500, 1000, 2000].find((p) => max / p <= 4) || 5000, topo = Math.ceil(max / passo) * passo;
+  const y = (v) => T + (H - T - B) * (1 - v / topo), bw = (W - L) / dias.length;
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const add = (tag, a, txt) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.append(e); return e; };
+  for (let v = 0; v <= topo; v += passo) { add('line', {x1: L, x2: W, y1: y(v), y2: y(v), stroke: 'rgba(21,20,15,.12)', 'stroke-dasharray': v ? '3 4' : ''}); add('text', {x: L - 6, y: y(v) + 4, 'text-anchor': 'end'}, v >= 1000 ? (v / 1000) + 'k' : v); }
+  dias.forEach((d, i) => {
+    let base = 0;
+    for (const s of series) { const v = d[s]; if (v > 0) { const r = add('rect', {x: L + i * bw + 1.5, y: y(base + v), width: Math.max(2, bw - 3), height: y(base) - y(base + v), rx: 3, fill: CORES[s]}); const tt = document.createElementNS(NS, 'title'); tt.textContent = fmtDia(d.dia) + ' · ' + s + ': ' + BRL(v); r.append(tt); } base += v; }
+    if (i % 5 === 4 || i === 29) add('text', {x: L + i * bw + bw / 2, y: H - 6, 'text-anchor': 'middle'}, d.dia.slice(8, 10) + '/' + d.dia.slice(5, 7));
+  });
+  $('chart-dia').replaceChildren(svg);
+}
+
+/* ---------- contatos ---------- */
+const CORRIGIR = 'netto01.github.io/wisc-iv-express/corrigir';
+const primeiro = (n) => { const p = String(n || '').trim().split(/\s+/)[0] || ''; return p ? p.charAt(0).toUpperCase() + p.slice(1).toLowerCase() : ''; };
+const zap = (tel) => { let d = String(tel || '').replace(/\D/g, ''); if (!d) return null; if (d.length <= 11) d = '55' + d; return d.length >= 12 ? d : null; };
+const emailOk = (e) => /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(String(e || ''));
+const checkoutDe = (produto, plat) => { const c = CATALOGO.find((x) => x.produto === produto); return c ? (plat === 'Hotmart' ? c.hotmart_checkout : c.cakto_checkout) : ''; };
+const GRUPO = {compraram: ['aprovada', 'recuperado'], abandonaram: ['abandono'], pendentes: ['pendente'], reembolsos: ['reembolsada', 'chargeback', 'pedido de reembolso', 'recusada', 'cancelada', 'expirada']};
+const ABAS = [['compraram', 'Compraram'], ['abandonaram', 'Abandonaram o carrinho'], ['pendentes', 'Aguardando pagamento'], ['reembolsos', 'Reembolsos e recusas'], ['testes', 'Teste grátis']];
+function mensagem(tipo, p) {
+  const oi = 'Oi' + (p.nome ? ', ' + p.nome : '') + '! Aqui é o Arlindo, da NeuroAcervo.', prod = p.produtos;
+  if (tipo === 'compraram') { const w = /WISC/i.test(prod) ? ' A correção online fica em ' + CORRIGIR + ': entre com o e-mail da compra e o CPF' + (p.plataforma === 'Hotmart' ? ' ou o código da compra (HP...)' : '') + '.' : '';
+    return oi + ' Obrigado pela compra do ' + prod + '. O acesso já foi enviado para o seu e-mail' + (p.email ? ' (' + p.email + ')' : '') + '.' + w + ' Se precisar de ajuda para abrir ou usar, é só me chamar por aqui.'; }
+  if (tipo === 'abandonaram') return oi + ' Vi que você começou a compra do ' + prod + ' e não chegou a finalizar. Ficou alguma dúvida que eu possa responder?' + (p.link ? ' Se quiser concluir, o link é este: ' + p.link : '');
+  if (tipo === 'pendentes') return oi + ' O pagamento do ' + prod + ' foi gerado, mas ainda não apareceu como pago.' + (p.link ? ' Se precisar, você pode finalizar por aqui: ' + p.link + '.' : '') + ' Qualquer dúvida, me chama.';
+  if (tipo === 'reembolsos') { if (p.status === 'recusada') return oi + ' O pagamento do ' + prod + ' não foi aprovado pela operadora.' + (p.link ? ' Se quiser tentar de novo, com outro cartão ou no Pix: ' + p.link : '') + ' Se precisar de ajuda, me chama.';
+    return oi + ' Vi que você pediu o reembolso do ' + prod + ', sem problema nenhum. Se puder me contar o que não atendeu, isso me ajuda muito a melhorar o material.'; }
+  if (p.comprou) return oi + ' Vi que você testou a correção online e depois comprou a planilha. Obrigado pela confiança! Se precisar de qualquer ajuda, é só me chamar.';
+  if (p.usadas <= 0) return oi + ' Vi que você se cadastrou para testar a correção online do WISC-IV. Suas 2 correções grátis estão em ' + CORRIGIR + '. Se tiver alguma dificuldade para usar, me chama.';
+  if (p.usadas < p.limite) return oi + ' Vi que você já fez ' + p.usadas + ' correção no teste grátis e ainda tem mais ' + (p.limite - p.usadas) + '. O que achou? Se quiser corrigir sem limite, a WISC-IV Express sai por R$ 197,90' + (p.link ? ': ' + p.link : '.');
+  return oi + ' Vi que você usou as ' + p.limite + ' correções grátis. O que achou? Se quiser seguir corrigindo sem limite, a WISC-IV Express sai por R$ 197,90 e já inclui a correção online' + (p.link ? ': ' + p.link : '.');
+}
+function pessoasDa(aba) {
+  if (aba === 'testes') {
+    const compradores = new Set(VENDAS.filter(aprovada).map((r) => r.email.toLowerCase()).filter(Boolean));
+    return TESTES.map((r) => { const comprou = compradores.has(String(r.email || '').toLowerCase()); const d = new Date(r.criado_em);
+      return {nome: primeiro(r.nome), nomeCompleto: r.nome, email: r.email, telefone: r.celular, usadas: r.usadas, limite: r.limite, comprou, link: checkoutDe('WISC-IV Express', 'Cakto'),
+        meta: r.usadas + ' de ' + r.limite + ' correções usadas · cadastro ' + new Intl.DateTimeFormat('pt-BR', {timeZone: TZ, day: '2-digit', month: '2-digit'}).format(d) + (comprou ? ' · já comprou' : '')}; });
+  }
+  const m = new Map();
+  for (const r of doFiltro()) {
+    if (!GRUPO[aba].includes(r.status)) continue;
+    const k = (r.email || r.nome || r.id) + '|' + r.status;
+    const o = m.get(k) || {nome: primeiro(r.nome), nomeCompleto: r.nome, email: r.email, telefone: r.telefone, plataforma: r.plataforma, status: r.status, quando: r.quando, prods: [], link: ''};
+    if (!o.prods.includes(r.produto)) o.prods.push(r.produto);
+    if (!o.telefone && r.telefone) o.telefone = r.telefone;
+    o.link = o.link || r.checkout || checkoutDe(r.produto, r.plataforma);
+    m.set(k, o);
+  }
+  return [...m.values()].map((o) => { const q = o.quando; o.produtos = o.prods.length > 1 ? o.prods.slice(0, -1).join(', ') + ' e ' + o.prods[o.prods.length - 1] : o.prods[0];
+    o.meta = o.produtos + ' · ' + o.plataforma + ' · ' + q.slice(8, 10) + '/' + q.slice(5, 7) + ' ' + q.slice(11, 16) + (ROTULO[o.status] ? ' · ' + ROTULO[o.status][0] : ''); return o; });
+}
+function desenharContatos() {
+  $('abas').replaceChildren(...ABAS.map(([id, nome]) => { const n = pessoasDa(id).length; const b = el('button', {type: 'button', 'aria-pressed': String(id === ABA)}, nome + ' ', el('span', {text: '(' + n + ')'}));
+    b.onclick = () => { ABA = id; desenharContatos(); }; return b; }));
+  const lista = $('lista-contatos'); lista.replaceChildren();
+  const ps = pessoasDa(ABA);
+  if (!ps.length) { lista.append(el('p', {class: 'vazio', text: ABA === 'abandonaram' ? 'Nenhum carrinho abandonado registrado ainda.' : 'Ninguém nesta situação.'})); return; }
+  for (const p of ps) {
+    const txt = mensagem(ABA, p), num = zap(p.telefone);
+    const bt = el('div', {class: 'bt'});
+    if (num) bt.append(el('a', {href: 'https://wa.me/' + num + '?text=' + encodeURIComponent(txt), target: '_blank', rel: 'noopener', text: 'WhatsApp'}));
+    if (emailOk(p.email)) bt.append(el('a', {href: 'mailto:' + p.email + '?subject=' + encodeURIComponent('NeuroAcervo') + '&body=' + encodeURIComponent(txt), text: 'E-mail'}));
+    lista.append(el('div', {class: 'ci'},
+      el('div', null, el('div', {class: 'nm', text: p.nomeCompleto || p.email || '(sem nome)'}), el('div', {class: 'mt', text: p.meta}), el('div', {class: 'mt', text: [p.telefone || 'sem telefone', p.email].filter(Boolean).join(' · ')})),
+      bt, el('details', null, el('summary', {text: 'Ver mensagem'}), el('p', {text: txt}))));
+  }
+}
+
+/* ---------- catálogo e links ---------- */
+const seguro = (u) => /^https:\/\//.test(String(u || '')) ? u : null;
+function lnk(u, t) { const s = seguro(u); return s ? el('a', {href: s, target: '_blank', rel: 'noopener', text: t}) : null; }
+function desenharCatalogo() {
+  const tb = $('tab-cat'); tb.replaceChildren();
+  for (const c of CATALOGO) {
+    const links = el('td', {class: 'p'});
+    [[c.cakto_pagina, 'página'], [c.cakto_checkout, 'checkout Cakto'], [c.hotmart_checkout, 'checkout Hotmart'], [c.hotmart_afiliado, 'afiliados Hotmart']].forEach(([u, t], i) => { const a = lnk(u, t); if (a) { if (links.childNodes.length) links.append(' · '); links.append(a); } });
+    tb.append(el('tr', null, el('td', {text: curto(c.produto)}), el('td', {class: 'n', text: BRL(c.cakto_preco)}), el('td', {class: 'n', text: BRL(c.hotmart_preco)}), links));
+  }
+  if (!CATALOGO.length) linhaVazia(tb, 4, 'Catálogo indisponível.');
+  $('links').replaceChildren(...LINKS.filter((l) => seguro(l.url)).map((l) => el('a', {class: 'lk', href: l.url, target: '_blank', rel: 'noopener'}, el('em', {text: l.grupo}), el('b', {text: l.nome}), el('span', {text: l.para}))));
+}
+
+iniciar();
+})();
+</script>
+</body>
+</html>
